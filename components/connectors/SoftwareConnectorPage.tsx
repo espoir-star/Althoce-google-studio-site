@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, BookOpen, FileSpreadsheet, Monitor, PenLine, ScanSearch, ShieldCheck, Link2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, BookOpen, Check, FileSpreadsheet, Minus, Monitor, PenLine, ScanSearch, ShieldCheck, Link2 } from 'lucide-react';
 import { FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
 import { BrandMark } from './BrandMark';
@@ -8,6 +8,11 @@ import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
 
 const useIcons = [ScanSearch, PenLine, Link2, FileSpreadsheet];
+
+function Cell({ value, althoce }: { value: boolean | string; althoce?: boolean }) {
+  const cls = `${althoce ? s.compareAlthoce : ''} ${value === false ? s.cellNo : typeof value === 'string' ? s.cellText : s.cellYes}`;
+  return <td className={cls}>{value === true ? <><Check size={20} aria-hidden="true" /><span className={s.srOnly}>Oui</span></> : value === false ? <><Minus size={20} aria-hidden="true" /><span className={s.srOnly}>Non</span></> : value}</td>;
+}
 
 /** Gabarit des pages /connecteurs/<logiciel>/ (production comptable). */
 export default function SoftwareConnectorPage({ connector: c }: { connector: SoftwareConnector }) {
@@ -38,6 +43,18 @@ export default function SoftwareConnectorPage({ connector: c }: { connector: Sof
       </aside>
     </div></section>
 
+    {c.official && <section className={b.section} aria-labelledby="officiel-title"><div className={b.container}>
+      <div className={s.sectionHeading}><h2 id="officiel-title">{c.official.heading}<br /><span>{c.official.headingSpan}</span></h2><p>{c.official.text}</p></div>
+      <div className={s.tableWrap}>
+        <table className={s.compare}>
+          <caption className={s.srOnly}>Comparaison du {c.official.column} et du connecteur Althoce</caption>
+          <thead><tr><th scope="col">Ce que votre IA peut faire</th><th scope="col">{c.official.column}</th><th scope="col" className={s.compareAlthoce}>Connecteur Althoce</th></tr></thead>
+          <tbody>{c.official.rows.map(row => <tr key={row.label}><th scope="row">{row.label}</th><Cell value={row.official} /><Cell value={row.althoce} althoce /></tr>)}</tbody>
+        </table>
+      </div>
+      <p className={s.brandNote}>{c.official.note}</p>
+    </div></section>}
+
     <section id="capacites" className={`${b.section} ${b.soft}`} aria-labelledby="capacites-title"><div className={b.container}>
       <div className={s.sectionHeading}><h2 id="capacites-title">Ce que fait<br /><span>le connecteur.</span></h2><p>Votre IA ne voit et ne fait que ce que votre accès {c.short === 'le logiciel' ? 'au logiciel' : `à ${c.short}`} permet.</p></div>
       <div className={s.capabilities}>
@@ -67,7 +84,7 @@ export default function SoftwareConnectorPage({ connector: c }: { connector: Sof
       <ol className={s.steps}>{c.steps.map((st, i) => <li key={st.title}><span>{String(i + 1).padStart(2, '0')}</span><h3>{st.title}</h3><p>{st.desc}</p></li>)}</ol>
     </div></section>
 
-    <SurfacesSection soft />
+    <SurfacesSection soft current={c.slug === 'quadratus-coala-indy' ? undefined : { name: c.short, logo: c.logo }} />
     <SecuritySection />
     <ConnectorPagesMarquee current={c.slug} soft />
 

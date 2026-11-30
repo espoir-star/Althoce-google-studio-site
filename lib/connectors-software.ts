@@ -24,6 +24,18 @@ export interface SoftwareConnector {
   write?: string[];
   /** À défaut d'écriture par connecteur : ce que l'IA fait dans le logiciel, à l'écran. */
   onScreen?: string;
+  /**
+   * Quand l'éditeur propose déjà son MCP : ce que le connecteur Althoce ajoute. Sources vérifiées sur le site
+   * de l'éditeur le 30/11/2026 (myu.fr, fulll.fr/mcp). Une cellule est un oui/non ou une courte précision.
+   */
+  official?: {
+    heading: string;
+    headingSpan: string;
+    text: string;
+    column: string;
+    rows: { label: string; official: boolean | string; althoce: boolean | string }[];
+    note: string;
+  };
   limit: string;
   cover: string;
   access: string;
@@ -82,6 +94,18 @@ export const softwareConnectors: SoftwareConnector[] = [
     keywords: ['connecteur MyUnisoft', 'MyUnisoft IA', 'MyUnisoft Claude', 'MyUnisoft ChatGPT', 'MCP MyUnisoft'],
     read: ['Dossiers et exercices', 'Journaux et plan de comptes', 'TVA', 'FEC', 'Pièces en attente', 'Portefeuilles'],
     write: ['Écritures, sur votre accord'],
+    official: {
+      heading: 'Le MCP officiel lit.', headingSpan: 'Le connecteur Althoce écrit aussi.',
+      text: 'MyUnisoft propose son propre MCP, en lecture seule à ce jour sur la production comptable. Votre IA peut alors interroger un dossier et dire ce qu’il faut faire. Le connecteur Althoce ajoute l’écriture : votre IA prépare les écritures dans le dossier, et vous validez.',
+      column: 'MCP officiel de MyUnisoft',
+      rows: [
+        { label: 'Interroger la comptabilité, la TVA et les dossiers', official: true, althoce: true },
+        { label: 'Passer des écritures, sur votre accord', official: false, althoce: true },
+        { label: 'Faire arriver les pièces par WhatsApp, mail ou dépôt', official: false, althoce: true },
+        { label: 'Relier aussi vos autres logiciels et les portails officiels', official: false, althoce: true },
+      ],
+      note: 'Source : myu.fr, page du MCP MyUnisoft, consultée le 30 novembre 2026. Les deux se complètent : le MCP officiel consulte aussi la GED, que MyUnisoft n’ouvre pas aux éditeurs tiers.',
+    },
     limit: 'La GED de MyUnisoft est fermée aux éditeurs tiers. Et MyUnisoft ne donne pas accès aux temps ni aux honoraires.',
     cover: 'Les pièces arrivent par la collecte Althoce (WhatsApp, mail ou dépôt), ou s’ouvrent directement dans MyUnisoft : votre IA y travaille à l’écran, comme un collaborateur. Les temps et les honoraires se suivent dans La Centrale.',
     access: 'Le cabinet ouvre son accès MyUnisoft au connecteur.',
@@ -93,7 +117,8 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
     steps: commonSteps('Le cabinet ouvre son accès MyUnisoft au connecteur, avec le conseiller.'),
     faq: [
-      { q: 'Votre IA peut-elle lire les pièces de la GED ?', a: 'La GED de MyUnisoft est fermée aux éditeurs tiers. Les pièces arrivent donc par la collecte Althoce (WhatsApp, mail ou dépôt), ou votre IA les ouvre directement dans MyUnisoft, à l’écran.' },
+      { q: 'Quelle différence avec le MCP officiel de MyUnisoft ?', a: 'MyUnisoft propose son propre MCP, en lecture seule à ce jour sur la production comptable (source : myu.fr, consulté le 30 novembre 2026). Le connecteur Althoce ajoute l’écriture, toujours sur votre accord, et relie aussi vos autres logiciels. Les deux se complètent.' },
+      { q: 'Votre IA peut-elle lire les pièces de la GED ?', a: 'La GED de MyUnisoft est fermée aux éditeurs tiers : pour la consulter, le MCP officiel de MyUnisoft est la bonne voie. Avec le connecteur Althoce, les nouvelles pièces arrivent par la collecte (WhatsApp, mail ou dépôt), ou votre IA les ouvre directement dans MyUnisoft, à l’écran.' },
       { q: 'Et les temps et les honoraires ?', a: 'MyUnisoft ne les ouvre pas aux tiers. Ils se suivent dans La Centrale, la plateforme IA d’Althoce.' },
     ],
   },
@@ -216,12 +241,23 @@ export const softwareConnectors: SoftwareConnector[] = [
   {
     slug: 'isacompta', logo: '/logos/connecteurs/agiris.svg', name: 'Isacompta · Fulll', short: 'Isacompta',
     h1: 'Votre IA branchée sur Isacompta.', h1Span: 'Dès aujourd’hui, par le FEC.',
-    lead: 'Agiris ouvre l’accès à son API cabinet par cabinet, à la demande de celui-ci. En attendant, votre IA lit déjà votre comptabilité Isacompta ou Fulll par le FEC.',
+    lead: 'Agiris ouvre l’accès à son API cabinet par cabinet, à la demande de celui-ci. En attendant, votre IA lit déjà votre comptabilité Isacompta ou Fulll par le FEC, et peut y travailler avec vous.',
     metaTitle: 'Isacompta et Fulll : votre IA branchée sur votre comptabilité',
     metaDescription: 'Branchez Claude, ChatGPT, Copilot ou La Centrale sur Isacompta et Fulll (Agiris) : comptabilité par le FEC dès aujourd’hui, API dès que le cabinet obtient son accès.',
     keywords: ['Isacompta IA', 'Fulll IA', 'Agiris IA', 'connecteur Isacompta', 'Isacompta Claude'],
     read: ['Toute la comptabilité, par le fichier FEC', 'Balance', 'Grand livre', 'Journaux'],
     onScreen: 'Pour consulter et saisir, votre IA peut aussi travailler directement dans le logiciel, à l’écran. Chaque saisie passe par votre accord.',
+    official: {
+      heading: 'Le MCP officiel de Fulll interroge.', headingSpan: 'Le connecteur Althoce agit aussi.',
+      text: 'Fulll propose son propre MCP pour interroger et analyser vos données. Si vous utilisez Fulll, commencez par lui. Le connecteur Althoce le complète : votre IA peut aussi saisir dans le logiciel, sur votre accord, et travailler avec vos autres outils. Isacompta, lui, n’a pas de MCP officiel à notre connaissance.',
+      column: 'MCP officiel de Fulll',
+      rows: [
+        { label: 'Interroger vos données', official: 'Comptabilité, paie, pilotage', althoce: 'Comptabilité, par le FEC' },
+        { label: 'Saisir dans le logiciel, sur votre accord', official: false, althoce: 'À l’écran' },
+        { label: 'Relier aussi vos autres logiciels et les portails officiels', official: false, althoce: true },
+      ],
+      note: 'Source : fulll.fr/mcp, consulté le 30 novembre 2026. D’après cette page, le MCP de Fulll sert à interroger et analyser les données auxquelles le collaborateur a accès.',
+    },
     limit: 'L’accès à l’API est ouvert cabinet par cabinet, à la demande du cabinet.',
     cover: `Le FEC dès aujourd’hui. Pour consulter et saisir, ${screen}. L’API prend le relais dès que le cabinet obtient son accès.`,
     access: 'Le cabinet exporte le FEC, et peut demander son accès API à Agiris.',
@@ -232,6 +268,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
     steps: commonSteps('Le cabinet exporte le FEC dans un dossier partagé. S’il le souhaite, il demande aussi son accès API à Agiris.'),
     faq: [
+      { q: 'Fulll a déjà son MCP. À quoi sert le connecteur Althoce ?', a: 'Le MCP de Fulll sert à interroger et analyser vos données (source : fulll.fr/mcp, consulté le 30 novembre 2026). Le connecteur Althoce le complète : votre IA peut aussi saisir dans le logiciel, à l’écran et sur votre accord, et travailler avec vos autres logiciels et les portails officiels.' },
       { q: 'Comment obtenir l’accès API d’Agiris ?', a: 'Agiris l’ouvre cabinet par cabinet, à la demande du cabinet. En attendant, votre IA lit la comptabilité par le FEC.' },
     ],
   },

@@ -35,9 +35,12 @@ export function ConnectorPagesMarquee({ current, soft = false }: { current?: str
 
 /** Où s'utilise un connecteur : vos logiciels, le connecteur Althoce, puis votre IA ; La Centrale en bandeau compact. */
 const flowSoftware = [
-  { name: 'Pennylane', logo: '/logos/connecteurs/pennylane.svg' },
-  { name: 'ACD', logo: '/logos/connecteurs/acd.webp' },
-  { name: 'Sage', logo: '/logos/connecteurs/sage.svg' },
+  { name: 'Pennylane', logo: '/logos/connecteurs/pennylane.svg', kind: 'Comptabilité' },
+  { name: 'ACD', logo: '/logos/connecteurs/acd.webp', kind: 'Comptabilité' },
+  { name: 'Sage', logo: '/logos/connecteurs/sage.svg', kind: 'Gestion' },
+  { name: 'Silae', logo: '/logos/connecteurs/silae.svg', kind: 'Paie' },
+  { name: 'Dext', logo: '/logos/connecteurs/dext.svg', kind: 'Collecte' },
+  { name: 'Urssaf', logo: '/logos/connecteurs/urssaf.svg', kind: 'Démarches officielles' },
 ];
 const flowAi = [
   { name: 'Claude', logo: '/logos/claude.svg' },
@@ -45,31 +48,46 @@ const flowAi = [
   { name: 'Copilot', logo: '/logos/copilot.svg' },
 ];
 
-export function SurfacesSection({ id = 'utiliser', soft = false }: { id?: string; soft?: boolean }) {
+/* Géométrie du schéma (px), partagée avec le CSS par des variables : une ligne par logiciel, une par IA. */
+const IN = { h: 46, gap: 8, count: flowSoftware.length + 1 };
+const OUT = { h: 58, gap: 14, count: flowAi.length + 1 };
+const span = (g: typeof IN) => g.count * g.h + (g.count - 1) * g.gap;
+const FLOW_H = Math.max(span(IN), span(OUT));
+const FLOW_W = 320;
+const rowY = (g: typeof IN, i: number) => (FLOW_H - span(g)) / 2 + i * (g.h + g.gap) + g.h / 2;
+const inPaths = Array.from({ length: IN.count }, (_, i) => `M0 ${rowY(IN, i)} C ${FLOW_W * 0.26} ${rowY(IN, i)}, ${FLOW_W * 0.2} ${FLOW_H / 2}, ${FLOW_W / 2} ${FLOW_H / 2}`);
+const outPaths = Array.from({ length: OUT.count }, (_, i) => `M${FLOW_W / 2} ${FLOW_H / 2} C ${FLOW_W * 0.8} ${FLOW_H / 2}, ${FLOW_W * 0.74} ${rowY(OUT, i)}, ${FLOW_W} ${rowY(OUT, i)}`);
+
+export function SurfacesSection({ id = 'utiliser', soft = false, current }: { id?: string; soft?: boolean; current?: { name: string; logo?: string } }) {
+  const software = current
+    ? [{ ...current, kind: 'Votre logiciel', current: true }, ...flowSoftware.filter(x => !current.name.startsWith(x.name)).slice(0, flowSoftware.length - 1).map(x => ({ ...x, current: false }))]
+    : flowSoftware.map(x => ({ ...x, current: false }));
+  const vars = { ['--flow-h' as string]: `${FLOW_H}px`, ['--in-h' as string]: `${IN.h}px`, ['--in-gap' as string]: `${IN.gap}px`, ['--out-h' as string]: `${OUT.h}px`, ['--out-gap' as string]: `${OUT.gap}px` };
   return <section className={`${b.section} ${soft ? b.soft : ''}`} aria-labelledby={`${id}-title`}><div className={b.container}>
-    <div className={s.sectionHeading}><h2 id={`${id}-title`}>Utilisez-le<br /><span>là où vous travaillez.</span></h2><p>Un même connecteur relie vos logiciels à l’IA de vos équipes : Claude, ChatGPT, Copilot ou toute autre IA agentique.</p></div>
-    <div className={s.flow}>
-      <div className={s.flowCol}>
-        <p className={s.flowLabel}>Vos logiciels</p>
-        <ul className={s.flowList}>
-          {flowSoftware.map(x => <li key={x.name}><BrandMark name={x.name} logo={x.logo} /></li>)}
-          <li className={s.flowMore}>Et les vôtres</li>
-        </ul>
-      </div>
+    <div className={s.sectionHeading}><h2 id={`${id}-title`}>Utilisez-le<br /><span>là où vous travaillez.</span></h2><p>Un même connecteur relie tous vos logiciels à l’IA de vos équipes : Claude, ChatGPT, Copilot ou toute autre IA agentique.</p></div>
+    <div className={s.flow} style={vars}>
+      <p className={`${s.flowLabel} ${s.flowLabelIn}`}>Vos logiciels</p>
+      <p className={`${s.flowLabel} ${s.flowLabelOut}`}>Votre IA</p>
+      <ul className={`${s.flowList} ${s.flowIn}`}>
+        {software.map(x => <li key={x.name} className={x.current ? s.flowCurrent : undefined}>{x.logo && <span className={s.srOnly}>{x.name}</span>}<BrandMark name={x.name} logo={x.logo} /><span className={s.flowKind}>{x.kind}</span></li>)}
+        <li className={s.flowMore}><span>Et les vôtres</span><span className={s.flowKind}>CRM, ERP, logiciel métier</span></li>
+      </ul>
       <div className={s.flowHub} aria-hidden="true">
+        <svg className={s.flowSvg} viewBox={`0 0 ${FLOW_W} ${FLOW_H}`} preserveAspectRatio="none">
+          {[...inPaths, ...outPaths].map(d => <path key={d} className={s.flowTrack} d={d} />)}
+          {inPaths.map((d, i) => <path key={d} className={s.flowPulse} d={d} style={{ animationDelay: `${-i * 0.37}s` }} />)}
+          {outPaths.map((d, i) => <path key={d} className={s.flowPulse} d={d} style={{ animationDelay: `${-0.9 - i * 0.41}s` }} />)}
+        </svg>
         <span className={s.flowLine} />
-        <span className={s.flowNode}><Plug size={22} /></span>
+        <span className={s.flowNode}><Plug size={24} /></span>
         <span className={s.flowNodeLabel}>Connecteur Althoce</span>
         <span className={s.flowLine} />
       </div>
-      <div className={s.flowCol}>
-        <p className={s.flowLabel}>Votre IA</p>
-        <ul className={`${s.flowList} ${s.flowAi}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {flowAi.map(x => <li key={x.name}><img src={x.logo} alt="" width={22} height={22} /><span>{x.name}</span></li>)}
-          <li><span className={s.flowBot}><Bot size={16} aria-hidden="true" /></span><span>Autres IA agentiques</span></li>
-        </ul>
-      </div>
+      <ul className={`${s.flowList} ${s.flowOut}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {flowAi.map(x => <li key={x.name}><img src={x.logo} alt="" width={24} height={24} /><span>{x.name}</span></li>)}
+        <li><span className={s.flowBot}><Bot size={16} aria-hidden="true" /></span><span>Autres IA agentiques</span></li>
+      </ul>
     </div>
     <div className={s.centraleBand}>
       <p className={s.centraleSign}>La Centrale <span>by Althoce</span></p>

@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
-import { ConnectorPagesMarquee, SurfacesSection } from './ConnectorBits';
+import { ConnectorPagesMarquee, SecuritySection, SurfacesSection } from './ConnectorBits';
 import { portalGroups, portalGuardrails, portalsFaq } from '@/lib/connectors-catalog';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
@@ -40,7 +40,8 @@ export default function OfficialPortalsPage() {
     </div></section>
 
     <SurfacesSection />
-    <ConnectorPagesMarquee current="demarches-officielles" soft />
+    <SecuritySection soft />
+    <ConnectorPagesMarquee current="demarches-officielles" />
 
     <FaqSection id="faq-demarches" title="Vos questions sur les démarches officielles." description="Ce que votre IA fait, et ce qu’elle ne fait pas." items={portalsFaq} showContactLink={false} />
 
