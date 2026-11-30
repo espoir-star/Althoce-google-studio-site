@@ -91,7 +91,7 @@ for route in ROUTES:
         if href.startswith('/') or href.startswith('#'):
             u = urlsplit(href)
             target = (u.path or route).rstrip('/')+'/'
-            assert target in known or target in ['/mentions-legales/','/confidentialite/','/connecteurs/cgv/'], (route,'broken route',href)
+            assert target in known or target in ['/mentions-legales/','/confidentialite/','/connecteur-mcp/cgv/'], (route,'broken route',href)
             if u.fragment and file_for(target).exists():
                 assert unquote(u.fragment) in page_for(target).ids, (route,'missing anchor',href)
             link_count += 1

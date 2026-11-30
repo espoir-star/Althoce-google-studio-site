@@ -2,12 +2,12 @@ import { pennylane } from '@/lib/connectors-content';
 import { hubFaq } from '@/lib/connectors-catalog';
 import { softwareConnectors } from '@/lib/connectors-software';
 
-const HUB_URL = 'https://althoce.com/connecteurs/';
+const HUB_URL = 'https://althoce.com/connecteur-mcp/';
 const org = { '@type': 'Organization', '@id': 'https://althoce.com/#organization', name: 'Althoce', url: 'https://althoce.com/' };
 const faqPage = (items: { q: string; a: string }[]) => ({ '@type': 'FAQPage', mainEntity: items.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) });
 const crumbs = (extra?: { name: string; item: string }) => ({ '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://althoce.com/' },
-  { '@type': 'ListItem', position: 2, name: 'Connecteurs', item: HUB_URL },
+  { '@type': 'ListItem', position: 2, name: 'Connecteurs MCP', item: HUB_URL },
   ...(extra ? [{ '@type': 'ListItem', position: 3, ...extra }] : []),
 ] });
 
@@ -18,7 +18,7 @@ export default function ConnectorSchema({ page }: { page: 'hub' | 'pennylane' })
         { '@type': 'CollectionPage', '@id': `${HUB_URL}#collection`, name: 'Connecteurs MCP Althoce', url: HUB_URL },
         { '@type': 'ItemList', name: 'Connecteurs Althoce', itemListElement: [
           { name: pennylane.name, url: pennylane.url },
-          ...softwareConnectors.map(c => ({ name: `Connecteur ${c.name}`, url: `${HUB_URL}${c.slug}/` })),
+          ...softwareConnectors.map(c => ({ name: `Connecteur MCP ${c.name}`, url: `${HUB_URL}${c.slug}/` })),
           { name: 'Démarches et portails officiels', url: `${HUB_URL}demarches-officielles/` },
         ].map((item, i) => ({ '@type': 'ListItem', position: i + 1, ...item })) },
         crumbs(),

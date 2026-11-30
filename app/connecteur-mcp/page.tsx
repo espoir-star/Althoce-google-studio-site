@@ -3,9 +3,9 @@ import Footer from '@/components/Footer';
 import ConnectorsHub from '@/components/connectors/ConnectorsHub';
 import ConnectorSchema from '@/components/connectors/ConnectorSchema';
 
-const title = 'Connecteurs IA sur mesure : vos logiciels branchés sur l’IA';
-const description = 'Althoce branche vos logiciels sur l’IA, avec ou sans API : comptabilité, paie, banque, CRM, ERP, logiciel métier. Utilisables dans Claude, ChatGPT, Copilot ou La Centrale.';
-const url = 'https://althoce.com/connecteurs/';
+const title = 'Connecteur MCP sur mesure : vos logiciels branchés sur l’IA';
+const description = 'Althoce crée le connecteur MCP qui branche votre logiciel sur l’IA, avec ou sans API : comptabilité, paie, CRM, ERP, logiciel métier. Pour Claude, ChatGPT, Copilot ou La Centrale.';
+const url = 'https://althoce.com/connecteur-mcp/';
 
 export const metadata: Metadata = {
   title,

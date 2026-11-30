@@ -8,7 +8,7 @@ import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
 
 /**
- * Page /connecteurs/ : volontairement simple (demande d'Espoir, 30/11/2026). Avec API, nous construisons le
+ * Page /connecteur-mcp/ : volontairement simple (demande d'Espoir, 30/11/2026). Avec API, nous construisons le
  * connecteur ; sans API, Althoce sait quand même brancher le logiciel. Un seul mur de logos sans cases
  * (familles en filtres), sans statut, et un seul bandeau bleu en fin de page (le pied de page n'ajoute pas le sien).
  */
@@ -16,10 +16,10 @@ export default function ConnectorsHub() {
   return <main className={b.page}>
     <section className={s.hero} aria-labelledby="connecteurs-title"><div className={`${b.container} ${s.heroGrid}`}>
       <div>
-        <Breadcrumb label="Connecteurs" />
-        <p className={s.eyebrow}>Connecteurs IA sur mesure</p>
+        <Breadcrumb label="Connecteurs MCP" />
+        <p className={s.eyebrow}>Connecteurs MCP sur mesure</p>
         <h1 id="connecteurs-title">Vos logiciels, branchés sur l’IA.<br /><span>Même ceux qui n’ont pas de connecteur.</span></h1>
-        <p className={b.lead}>Althoce crée les connecteurs qui permettent à votre IA de travailler dans vos outils : logiciel comptable, CRM, ERP, logiciel métier. Vous l’utilisez depuis Claude, ChatGPT, Copilot, La Centrale ou toute autre solution d’IA agentique.</p>
+        <p className={b.lead}>Althoce crée les connecteurs MCP qui permettent à votre IA de travailler dans vos outils : logiciel comptable, CRM, ERP, logiciel métier. Vous l’utilisez depuis Claude, ChatGPT, Copilot, La Centrale ou toute autre solution d’IA agentique.</p>
         <div className={s.heroActions}>
           <BookingLink connector="hub" placement="hero" className={b.primary}>Parlons de vos logiciels<ArrowUpRight size={18} aria-hidden="true" /></BookingLink>
           <a className={s.heroLink} href="#catalogue">Voir les logiciels branchés<ArrowDown size={18} aria-hidden="true" /></a>
@@ -64,7 +64,7 @@ export default function ConnectorsHub() {
 
     <ConnectorPagesMarquee soft />
 
-    <FaqSection id="faq-connecteurs" title="Vos questions sur les connecteurs." description="L’essentiel avant de brancher votre IA sur vos outils." items={hubFaq} showContactLink={false} />
+    <FaqSection id="faq-connecteurs" title="Vos questions sur les connecteurs MCP." description="L’essentiel avant de brancher votre IA sur vos outils." items={hubFaq} showContactLink={false} />
 
     <section className={b.callSection} aria-labelledby="hub-cta-title"><div className={`${b.container} ${b.callContent}`}>
       <div><h2 id="hub-cta-title">Votre logiciel,<br />branché sur votre IA.</h2><p>Dites-nous quels outils vous utilisez. Nous vous montrons comment les brancher, avec ou sans API.</p></div>

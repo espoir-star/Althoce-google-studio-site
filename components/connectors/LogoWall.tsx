@@ -43,7 +43,7 @@ function WallRow({ items, reverse, duration }: { items: LogoItem[]; reverse?: bo
 }
 
 /**
- * Mur de logos de la page /connecteurs/ : logos sans cases, deux rangées qui défilent en sens inverse,
+ * Mur de logos de la page /connecteur-mcp/ : logos sans cases, deux rangées qui défilent en sens inverse,
  * familles en filtres. Pause au survol ; immobile et replié si le visiteur réduit les animations.
  */
 export default function LogoWall() {

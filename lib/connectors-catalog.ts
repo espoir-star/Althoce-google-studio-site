@@ -1,9 +1,9 @@
 /**
- * Catalogue des connecteurs Althoce : page /connecteurs/ et page /connecteurs/demarches-officielles/.
+ * Catalogue des connecteurs Althoce : page /connecteur-mcp/ et page /connecteur-mcp/demarches-officielles/.
  * Source : document « Les logiciels d'un cabinet, et comment on les branche » (prestataire technique,
  * état au 20 octobre 2026). Le prestataire n'est pas nommé sur le site (CGV : identité communiquée sur demande).
  * Règles d'Espoir (30/11/2026) :
- * - la page /connecteurs/ reste simple : avec API, on construit le connecteur ; sans API, Althoce sait quand
+ * - la page /connecteur-mcp/ reste simple : avec API, on construit le connecteur ; sans API, Althoce sait quand
  *   même brancher le logiciel. Le détail se découvre en rendez-vous ;
  * - aucun statut (disponible, prêt, sur étude) sur le site : l'information ne concerne pas le client ;
  * - un seul mur de logos sans cases (deux rangées qui défilent en sens inverse), familles en filtres ;
@@ -35,33 +35,33 @@ export const catalogFamilies: CatalogFamily[] = [
     id: 'production-comptable', title: 'Production comptable', short: 'Comptabilité',
     text: 'Votre IA travaille dans les dossiers : écritures, lettrage, révision, pièces.',
     items: [
-      { name: 'Pennylane', logo: L('pennylane.svg'), href: '/connecteurs/pennylane/' },
-      { name: 'ACD', logo: L('acd.webp'), caption: 'i-Suite', href: '/connecteurs/acd/' },
-      { name: 'MyUnisoft', logo: L('myunisoft.svg'), href: '/connecteurs/myunisoft/' },
-      { name: 'Cegid Loop', logo: L('cegid.svg'), caption: 'Loop', href: '/connecteurs/cegid-loop/' },
-      { name: 'Cegid Quadra', logo: L('cegid.svg'), caption: 'Quadra', href: '/connecteurs/cegid-quadra/' },
-      { name: 'Sage', logo: L('sage.svg'), href: '/connecteurs/sage/' },
-      { name: 'Inqom', logo: L('inqom.svg'), href: '/connecteurs/inqom/' },
-      { name: 'Tiime', logo: L('tiime.svg'), href: '/connecteurs/tiime/' },
-      { name: 'Isacompta', logo: L('agiris.svg'), caption: 'Isacompta', href: '/connecteurs/isacompta/' },
-      { name: 'Fulll', logo: L('fulll.webp'), href: '/connecteurs/isacompta/' },
-      { name: 'Quadratus', href: '/connecteurs/quadratus-coala-indy/' },
-      { name: 'Coala', href: '/connecteurs/quadratus-coala-indy/' },
-      { name: 'Indy', logo: L('indy.webp'), href: '/connecteurs/quadratus-coala-indy/' },
+      { name: 'Pennylane', logo: L('pennylane.svg'), href: '/connecteur-mcp/pennylane/' },
+      { name: 'ACD', logo: L('acd.webp'), caption: 'i-Suite', href: '/connecteur-mcp/acd/' },
+      { name: 'MyUnisoft', logo: L('myunisoft.svg'), href: '/connecteur-mcp/myunisoft/' },
+      { name: 'Cegid Loop', logo: L('cegid.svg'), caption: 'Loop', href: '/connecteur-mcp/cegid-loop/' },
+      { name: 'Cegid Quadra', logo: L('cegid.svg'), caption: 'Quadra', href: '/connecteur-mcp/cegid-quadra/' },
+      { name: 'Sage', logo: L('sage.svg'), href: '/connecteur-mcp/sage/' },
+      { name: 'Inqom', logo: L('inqom.svg'), href: '/connecteur-mcp/inqom/' },
+      { name: 'Tiime', logo: L('tiime.svg'), href: '/connecteur-mcp/tiime/' },
+      { name: 'Isacompta', logo: L('agiris.svg'), caption: 'Isacompta', href: '/connecteur-mcp/isacompta/' },
+      { name: 'Fulll', logo: L('fulll.webp'), href: '/connecteur-mcp/isacompta/' },
+      { name: 'Quadratus', href: '/connecteur-mcp/quadratus-coala-indy/' },
+      { name: 'Coala', href: '/connecteur-mcp/quadratus-coala-indy/' },
+      { name: 'Indy', logo: L('indy.webp'), href: '/connecteur-mcp/quadratus-coala-indy/' },
       { name: 'Horus', logo: L('horus.svg') },
       { name: 'Marosoft' },
     ],
     pages: [
-      { label: 'Pennylane', href: '/connecteurs/pennylane/' },
-      { label: 'ACD', href: '/connecteurs/acd/' },
-      { label: 'MyUnisoft', href: '/connecteurs/myunisoft/' },
-      { label: 'Cegid Loop', href: '/connecteurs/cegid-loop/' },
-      { label: 'Cegid Quadra', href: '/connecteurs/cegid-quadra/' },
-      { label: 'Sage', href: '/connecteurs/sage/' },
-      { label: 'Inqom', href: '/connecteurs/inqom/' },
-      { label: 'Tiime', href: '/connecteurs/tiime/' },
-      { label: 'Isacompta · Fulll', href: '/connecteurs/isacompta/' },
-      { label: 'Quadratus · Coala · Indy', href: '/connecteurs/quadratus-coala-indy/' },
+      { label: 'Pennylane', href: '/connecteur-mcp/pennylane/' },
+      { label: 'ACD', href: '/connecteur-mcp/acd/' },
+      { label: 'MyUnisoft', href: '/connecteur-mcp/myunisoft/' },
+      { label: 'Cegid Loop', href: '/connecteur-mcp/cegid-loop/' },
+      { label: 'Cegid Quadra', href: '/connecteur-mcp/cegid-quadra/' },
+      { label: 'Sage', href: '/connecteur-mcp/sage/' },
+      { label: 'Inqom', href: '/connecteur-mcp/inqom/' },
+      { label: 'Tiime', href: '/connecteur-mcp/tiime/' },
+      { label: 'Isacompta · Fulll', href: '/connecteur-mcp/isacompta/' },
+      { label: 'Quadratus · Coala · Indy', href: '/connecteur-mcp/quadratus-coala-indy/' },
     ],
   },
   {
@@ -95,28 +95,28 @@ export const catalogFamilies: CatalogFamily[] = [
     id: 'demarches', title: 'Démarches et portails officiels', short: 'Démarches officielles',
     text: 'Vos espaces officiels consultés chaque jour. Rien n’est payé, déclaré ni signé sans vous.',
     items: [
-      { name: 'Urssaf', logo: L('urssaf.svg'), href: '/connecteurs/demarches-officielles/' },
-      { name: 'net-entreprises', logo: L('net-entreprises.webp'), href: '/connecteurs/demarches-officielles/' },
-      { name: 'INPI', logo: L('inpi.svg'), href: '/connecteurs/demarches-officielles/' },
-      { name: 'impots.gouv', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Facturation électronique', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Infogreffe', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Juriactes', href: '/connecteurs/demarches-officielles/' },
-      { name: 'jedeclare', href: '/connecteurs/demarches-officielles/' },
-      { name: 'JeSignExpert', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Chorus Pro', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Urssaf', logo: L('urssaf.svg'), href: '/connecteur-mcp/demarches-officielles/' },
+      { name: 'net-entreprises', logo: L('net-entreprises.webp'), href: '/connecteur-mcp/demarches-officielles/' },
+      { name: 'INPI', logo: L('inpi.svg'), href: '/connecteur-mcp/demarches-officielles/' },
+      { name: 'impots.gouv', href: '/connecteur-mcp/demarches-officielles/' },
+      { name: 'Facturation électronique', href: '/connecteur-mcp/demarches-officielles/' },
+      { name: 'Infogreffe', href: '/connecteur-mcp/demarches-officielles/' },
+      { name: 'Juriactes', href: '/connecteur-mcp/demarches-officielles/' },
+      { name: 'jedeclare', href: '/connecteur-mcp/demarches-officielles/' },
+      { name: 'JeSignExpert', href: '/connecteur-mcp/demarches-officielles/' },
+      { name: 'Chorus Pro', href: '/connecteur-mcp/demarches-officielles/' },
     ],
-    pages: [{ label: 'Démarches et portails officiels', href: '/connecteurs/demarches-officielles/' }],
+    pages: [{ label: 'Démarches et portails officiels', href: '/connecteur-mcp/demarches-officielles/' }],
   },
 ];
 
 export const hubFaq = [
-  { q: 'Qu’est-ce qu’un connecteur ?', a: 'Un lien entre votre IA et votre logiciel. Votre IA peut alors consulter vos données et, si vous l’autorisez, agir dans le logiciel, dans la limite des accès que vous lui donnez.' },
+  { q: 'Qu’est-ce qu’un connecteur MCP ?', a: 'MCP (Model Context Protocol) est le standard qui permet à une IA de se brancher sur un logiciel. Un connecteur MCP est donc le lien entre votre IA et votre logiciel : votre IA peut consulter vos données et, si vous l’autorisez, agir dans le logiciel, dans la limite des accès que vous lui donnez.' },
   { q: 'Mon logiciel n’a pas d’API. Est-ce possible quand même ?', a: 'Oui, c’est souvent possible. Althoce sait brancher des logiciels fermés, installés sur vos postes ou utilisés à distance. Nous regardons votre logiciel ensemble lors du rendez-vous.' },
   { q: 'Avec quelles IA fonctionnent les connecteurs ?', a: 'Avec Claude, ChatGPT, Copilot et les autres solutions d’IA agentique compatibles. Ils fonctionnent aussi dans La Centrale, la plateforme IA d’Althoce, qui réunit vos agents, vos accès et vos règles.' },
   { q: 'Que peut faire l’IA sans mon accord ?', a: 'Ce que vous autorisez, et rien de plus. Chaque type d’action se règle : autorisé, soumis à votre accord, ou bloqué. Sur les portails officiels, l’IA ne paie, ne déclare et ne signe jamais sans vous.' },
   { q: 'Mon logiciel n’est pas dans la liste.', a: 'Il peut sans doute être branché aussi : logiciel métier, CRM, ERP, outil interne. Prenons rendez-vous pour regarder votre cas.' },
-  { q: 'Combien coûte un connecteur ?', a: 'Le prix dépend du logiciel, du nombre de comptes et de la façon de le brancher. Il est fixé dans l’offre remise après le rendez-vous.' },
+  { q: 'Combien coûte un connecteur MCP ?', a: 'Le prix dépend du logiciel, du nombre de comptes et de la façon de le brancher. Il est fixé dans l’offre remise après le rendez-vous.' },
 ];
 
 /* ---------- Démarches et portails officiels ---------- */

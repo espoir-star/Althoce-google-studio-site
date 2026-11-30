@@ -82,7 +82,7 @@ const articles: { id: string; title: string; body: ReactNode }[] = [
 export default function CgvConnecteurs() {
   return <main className={b.page}>
     <section className={s.cgv} aria-labelledby="cgv-title"><div className={s.cgvInner}>
-      <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/connecteurs/">Connecteurs</a><span aria-hidden="true">/</span><span aria-current="page">CGV</span></nav>
+      <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/connecteur-mcp/">Connecteurs MCP</a><span aria-hidden="true">/</span><span aria-current="page">CGV</span></nav>
       <h1 id="cgv-title">Conditions générales de vente<br /><span>des connecteurs Althoce.</span></h1>
       <p className={s.cgvDate}>Dernière mise à jour : {CGV_UPDATED}</p>
       <nav className={s.cgvToc} aria-label="Sommaire des CGV">{articles.map((a, i) => <a key={a.id} href={`#${a.id}`}>{i + 1}. {a.title}</a>)}</nav>

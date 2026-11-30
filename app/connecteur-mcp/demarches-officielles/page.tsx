@@ -6,7 +6,7 @@ import { portalsFaq } from '@/lib/connectors-catalog';
 
 const title = 'Démarches officielles et IA : impots.gouv, Urssaf, DSN, INPI';
 const description = 'Votre IA consulte chaque jour impots.gouv, l’Urssaf, net-entreprises et l’INPI, prépare vos démarches et cite ses sources. Elle ne paie, ne déclare et ne signe jamais sans vous.';
-const url = 'https://althoce.com/connecteurs/demarches-officielles/';
+const url = 'https://althoce.com/connecteur-mcp/demarches-officielles/';
 
 export const metadata: Metadata = {
   title,
