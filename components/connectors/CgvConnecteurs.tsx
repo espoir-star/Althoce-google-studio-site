@@ -5,17 +5,17 @@ import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
 
 /*
- * CGV de l'abonnement au connecteur Pennylane (clients professionnels).
+ * CGV de l'abonnement aux connecteurs Althoce (clients professionnels). Généralisées le 30/11/2026 (avant : connecteur Pennylane seul).
  * Faits de l'offre : lib/connectors-content.ts. Société : mentions légales du site.
  * Toute modification de l'offre (prix, essai, résiliation) doit être reportée ici.
  */
-export const CGV_UPDATED = '20 novembre 2026';
+export const CGV_UPDATED = '30 novembre 2026';
 
 const mail = <a href="mailto:espoir@contact.althoce.com">espoir@contact.althoce.com</a>;
 
 const articles: { id: string; title: string; body: ReactNode }[] = [
   { id: 'objet', title: 'Objet et champ d’application', body: <>
-    <p>Les présentes conditions générales de vente (les « CGV ») encadrent la vente de l’abonnement au connecteur Pennylane (le « Service ») par ALTHOCE CONSEIL à ses clients professionnels (le « Client »).</p>
+    <p>Les présentes conditions générales de vente (les « CGV ») encadrent la vente de l’abonnement aux connecteurs Althoce (le « Service ») par ALTHOCE CONSEIL à ses clients professionnels (le « Client »).</p>
     <p>Le Service est réservé aux professionnels. Il est proposé sur rendez-vous avec un conseiller d’ALTHOCE CONSEIL. La souscription vaut acceptation des CGV en vigueur à cette date. Elles prévalent sur les conditions d’achat du Client.</p>
     <p>L’offre remise au Client à la suite du rendez-vous (nombre de comptes, logiciels, prix) forme les conditions particulières. Elle complète les CGV et prévaut sur elles en cas de différence.</p>
   </> },
@@ -23,14 +23,14 @@ const articles: { id: string; title: string; body: ReactNode }[] = [
     <p>{legal.name}, société par actions simplifiée (SAS), immatriculée au RCS de {legal.rcs} sous le numéro SIREN {legal.siren}, dont le siège est situé {legal.street}, {legal.postalCode} {legal.city}, France. Numéro de TVA intracommunautaire : {legal.vat}. Représentée par {legal.director}, président. Contact : {mail}.</p>
   </> },
   { id: 'service', title: 'Description du Service', body: <>
-    <p>Le Service est un connecteur MCP qui relie les dossiers Pennylane du Client à l’intelligence artificielle de son choix : Claude, ChatGPT ou une autre IA compatible MCP.</p>
-    <p>En lecture, le Service donne accès aux dossiers, transactions, factures, écritures et FEC. En écriture, il permet de catégoriser une transaction, affecter un tiers, ventiler une facture fournisseur, lettrer, rapprocher et passer des écritures.</p>
-    <p>Le Service n’agit que dans la limite de l’accès Pennylane du Client, ouvert par la clé API que le Client crée et fournit. Le nombre de comptes est fixé dans l’offre, avec un lien de connexion par compte.</p>
-    <p>Ne sont pas inclus : l’abonnement à l’IA choisie par le Client et l’abonnement Pennylane. Le Client les souscrit et les règle directement auprès de ces éditeurs.</p>
+    <p>Le Service est un ou plusieurs connecteurs qui relient les logiciels du Client à l’intelligence artificielle de son choix : Claude, ChatGPT, Copilot, La Centrale ou une autre solution d’IA compatible.</p>
+    <p>Les logiciels connectés, les fonctions de lecture et d’écriture ouvertes et la façon de brancher chaque logiciel sont précisés dans l’offre. Pour le connecteur Pennylane, le Service donne accès en lecture aux dossiers, transactions, factures, écritures et FEC, et permet en écriture de catégoriser une transaction, affecter un tiers, ventiler une facture fournisseur, lettrer, rapprocher et passer des écritures.</p>
+    <p>Le Service n’agit que dans la limite des accès que le Client ouvre à ses logiciels (clé API, compte dédié, fichier exporté ou autre accès prévu dans l’offre). Le nombre de comptes est fixé dans l’offre, avec un lien de connexion par compte.</p>
+    <p>Ne sont pas inclus : l’abonnement à l’IA choisie par le Client et les abonnements aux logiciels connectés. Le Client les souscrit et les règle directement auprès de ces éditeurs.</p>
   </> },
   { id: 'souscription', title: 'Souscription et mise en service', body: <>
     <p>Le Client prend rendez-vous avec un conseiller d’ALTHOCE CONSEIL. À la suite de ce rendez-vous, il souscrit selon les modalités de l’offre, notamment sur la page de paiement sécurisée de notre prestataire de paiement Stripe, où il enregistre sa carte bancaire.</p>
-    <p>La mise en service se fait avec le conseiller, en visio : le Client crée la clé API Pennylane du cabinet, puis crée un lien par compte et l’ajoute dans son IA.</p>
+    <p>La mise en service se fait avec le conseiller, en visio : le Client ouvre les accès prévus à ses logiciels, puis ajoute le connecteur dans son IA ou dans La Centrale.</p>
   </> },
   { id: 'essai', title: 'Période d’essai', body: <>
     <p>Une période d’essai gratuite peut être proposée dans l’offre, qui en précise la durée. La carte bancaire est alors enregistrée à la souscription et aucun prélèvement n’a lieu pendant l’essai.</p>
@@ -48,28 +48,28 @@ const articles: { id: string; title: string; body: ReactNode }[] = [
     <p>À la fin de l’abonnement, les liens de connexion sont désactivés. En cas de manquement grave du Client aux CGV, ALTHOCE CONSEIL peut suspendre ou résilier l’abonnement après une mise en demeure restée sans effet pendant 15 jours.</p>
   </> },
   { id: 'client', title: 'Engagements du Client', body: <>
-    <p>Le Client fournit une clé API Pennylane valide et choisit les droits qu’elle ouvre. Il garde ses liens de connexion confidentiels : chaque lien donne accès à ses dossiers. Il prévient ALTHOCE CONSEIL sans délai en cas de perte ou d’usage non autorisé.</p>
+    <p>Le Client fournit des accès valides à ses logiciels et choisit les droits qu’ils ouvrent. Il garde ses liens de connexion confidentiels : chaque lien donne accès à ses données. Il prévient ALTHOCE CONSEIL sans délai en cas de perte ou d’usage non autorisé.</p>
     <p>Le Client règle les autorisations de son IA. Nous lui conseillons d’exiger une validation pour toutes les écritures (réglage « validation requise » dans Claude).</p>
     <p>Le Client utilise le Service dans le respect de la loi et de ses obligations professionnelles et déontologiques.</p>
   </> },
   { id: 'validation', title: 'Utilisation du Service et responsabilité', body: <>
     <p>Le Client est seul responsable de l’utilisation qu’il fait du Service et du connecteur MCP : choix de son IA, réglages des autorisations, demandes faites à l’IA, actions qu’il autorise ou valide, et leurs conséquences. ALTHOCE CONSEIL n’est pas responsable de cette utilisation.</p>
-    <p>L’IA propose, le Client valide. Les propositions de l’IA peuvent contenir des erreurs. Le Client vérifie chaque action avant de la valider et reste seul responsable des écritures passées dans Pennylane et de ses obligations comptables, fiscales et sociales.</p>
-    <p>ALTHOCE CONSEIL n’est responsable ni des propositions de l’IA, ni des écritures passées dans Pennylane, ni des décisions prises par le Client. Pour le reste, elle est tenue d’une obligation de moyens. Sa responsabilité ne peut être engagée qu’en cas de faute prouvée de sa part et est limitée, tous préjudices confondus, aux sommes payées par le Client au titre du Service pendant les 12 mois précédant le fait générateur. Elle ne couvre pas les préjudices indirects, comme une perte de chiffre d’affaires, de clientèle ou de données.</p>
+    <p>L’IA propose, le Client valide. Les propositions de l’IA peuvent contenir des erreurs. Le Client vérifie chaque action avant de la valider et reste seul responsable des actions passées dans ses logiciels, notamment des écritures, et de ses obligations comptables, fiscales et sociales.</p>
+    <p>ALTHOCE CONSEIL n’est responsable ni des propositions de l’IA, ni des actions passées dans les logiciels du Client, ni des décisions prises par le Client. Pour le reste, elle est tenue d’une obligation de moyens. Sa responsabilité ne peut être engagée qu’en cas de faute prouvée de sa part et est limitée, tous préjudices confondus, aux sommes payées par le Client au titre du Service pendant les 12 mois précédant le fait générateur. Elle ne couvre pas les préjudices indirects, comme une perte de chiffre d’affaires, de clientèle ou de données.</p>
   </> },
   { id: 'disponibilite', title: 'Disponibilité du Service', body: <>
-    <p>Le Service dépend de l’API de Pennylane et de l’IA choisie par le Client. Une évolution ou une interruption de ces services peut limiter le Service, sans engager la responsabilité d’ALTHOCE CONSEIL.</p>
+    <p>Le Service dépend des logiciels connectés et de l’IA choisie par le Client. Une évolution ou une interruption de ces services peut limiter le Service, sans engager la responsabilité d’ALTHOCE CONSEIL.</p>
     <p>Le Service peut être interrompu pour maintenance. ALTHOCE CONSEIL s’efforce de limiter ces interruptions.</p>
   </> },
   { id: 'donnees', title: 'Données personnelles et confidentialité', body: <>
-    <p>Le Client est responsable du traitement des données contenues dans ses dossiers Pennylane. Pour les traitements réalisés par le connecteur, ALTHOCE CONSEIL agit comme sous-traitant, au sens de l’article 28 du RGPD, sur les seules instructions du Client et pour fournir le Service.</p>
+    <p>Le Client est responsable du traitement des données contenues dans ses logiciels. Pour les traitements réalisés par le connecteur, ALTHOCE CONSEIL agit comme sous-traitant, au sens de l’article 28 du RGPD, sur les seules instructions du Client et pour fournir le Service.</p>
     <p>ALTHOCE CONSEIL fait appel à un prestataire technique, sous-traitant ultérieur, pour faire fonctionner le connecteur. Son identité est communiquée au Client sur simple demande. ALTHOCE CONSEIL garde confidentielles les données du Client et met en œuvre des mesures de sécurité adaptées.</p>
     <p>Les données transmises à l’IA relèvent du contrat entre le Client et l’éditeur de cette IA. Si les dossiers contiennent des données personnelles, nous conseillons une offre professionnelle, comme Claude Team, dont le contrat de traitement des données est inclus.</p>
     <p>À la fin de l’abonnement, ALTHOCE CONSEIL supprime ou restitue, au choix du Client, les données traitées pour son compte, sauf obligation légale de conservation. Les données de facturation du Client sont traitées selon notre <a href="/confidentialite/">politique de confidentialité</a>.</p>
   </> },
   { id: 'propriete', title: 'Propriété intellectuelle et marques', body: <>
     <p>Le Service et ses éléments restent la propriété d’ALTHOCE CONSEIL ou de ses prestataires. Le Client dispose d’un droit d’utilisation personnel et non exclusif, pour la durée de l’abonnement. Les données du Client restent sa propriété.</p>
-    <p>Pennylane est une marque de Pennylane SAS, Claude un produit d’Anthropic et ChatGPT un produit d’OpenAI. ALTHOCE CONSEIL n’est affiliée à aucune de ces sociétés.</p>
+    <p>Les noms des logiciels et des IA cités (notamment Pennylane, Claude, ChatGPT et Copilot) sont des marques de leurs éditeurs respectifs. ALTHOCE CONSEIL n’est affiliée à aucun de ces éditeurs.</p>
   </> },
   { id: 'modification', title: 'Modification des CGV', body: <>
     <p>ALTHOCE CONSEIL peut modifier les CGV. Le Client est informé par mail au moins 30 jours avant leur application et peut résilier avant cette date. La version applicable est celle publiée sur cette page.</p>
@@ -83,7 +83,7 @@ export default function CgvConnecteurs() {
   return <main className={b.page}>
     <section className={s.cgv} aria-labelledby="cgv-title"><div className={s.cgvInner}>
       <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/connecteurs/">Connecteurs</a><span aria-hidden="true">/</span><span aria-current="page">CGV</span></nav>
-      <h1 id="cgv-title">Conditions générales de vente<br /><span>du connecteur Pennylane.</span></h1>
+      <h1 id="cgv-title">Conditions générales de vente<br /><span>des connecteurs Althoce.</span></h1>
       <p className={s.cgvDate}>Dernière mise à jour : {CGV_UPDATED}</p>
       <nav className={s.cgvToc} aria-label="Sommaire des CGV">{articles.map((a, i) => <a key={a.id} href={`#${a.id}`}>{i + 1}. {a.title}</a>)}</nav>
       {articles.map((a, i) => <section key={a.id} id={a.id} className={s.cgvArticle} aria-labelledby={`${a.id}-title`}>

@@ -32,6 +32,7 @@ export default function CentralePage() {
         <div className={s.unified}><h3>Avec vos agents sur mesure</h3><ul><li><Plug size={20} aria-hidden="true" />Les informations utiles rassemblées</li><li><Network size={20} aria-hidden="true" />Des dossiers préparés selon vos règles</li><li><ShieldCheck size={20} aria-hidden="true" />Des propositions que vos équipes valident</li></ul></div>
       </div>
       <p className={s.scopeNote}>Les connexions et les données accessibles sont définies avec vous, selon vos outils et vos règles métier.</p>
+      <a href="/connecteurs/" className={s.exploreLink}>Voir les logiciels que nous branchons<ArrowUpRight size={16} aria-hidden="true" /></a>
     </div></section>
 
     <section id="centrale-usages" className={`${b.section} ${s.usesSection}`} aria-labelledby="centrale-usages-title"><div className={b.container}>
