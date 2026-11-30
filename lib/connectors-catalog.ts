@@ -1,135 +1,110 @@
 /**
  * Catalogue des connecteurs Althoce : page /connecteurs/ et page /connecteurs/demarches-officielles/.
  * Source : document « Les logiciels d'un cabinet, et comment on les branche » (prestataire technique,
- * état au 20 octobre 2026), validé par Espoir le 30/11/2026. Le prestataire n'est pas nommé sur le site
- * (CGV : identité communiquée sur demande).
- * Statuts du document : EN SERVICE → « disponible », PRÊT → « pret », SUR DEMANDE → « etude ».
- * Règle éditoriale (Espoir, 30/11/2026) : la page /connecteurs/ reste simple. Avec API, on construit le
- * connecteur ; sans API, Althoce sait quand même brancher le logiciel. Le détail se découvre en rendez-vous.
+ * état au 20 octobre 2026). Le prestataire n'est pas nommé sur le site (CGV : identité communiquée sur demande).
+ * Règles d'Espoir (30/11/2026) :
+ * - la page /connecteurs/ reste simple : avec API, on construit le connecteur ; sans API, Althoce sait quand
+ *   même brancher le logiciel. Le détail se découvre en rendez-vous ;
+ * - aucun statut (disponible, prêt, sur étude) sur le site : l'information ne concerne pas le client ;
+ * - logos qui défilent par famille, chaque logo menant à sa page quand elle existe ;
+ * - seulement les logiciels difficiles à brancher : pas de solution qui a déjà un bon MCP (Stripe, Qonto…),
+ *   ni bureautique, ni sources officielles, ni WhatsApp.
+ * Logos : sites des éditeurs, ou Wikimedia Commons (Sage, ADP, PayFit), dans public/logos/connecteurs/.
+ * Pas de logo pour les portails publics (bloc Marianne réservé à l'État) : le nom s'affiche à la place.
  */
-
-export type ConnectorStatus = 'disponible' | 'pret' | 'etude';
-
-export const statusLabel: Record<ConnectorStatus, string> = {
-  disponible: 'Disponible',
-  pret: 'Prêt à activer',
-  etude: 'Sur étude',
-};
-
-export const statusMeaning: Record<ConnectorStatus, string> = {
-  disponible: 'Déjà en service chez au moins un client.',
-  pret: 'Le connecteur existe : il s’active dès que vous donnez votre accès.',
-  etude: 'La voie est identifiée : nous l’ouvrons avec vous.',
-};
 
 /** Là où le connecteur s'utilise (demande d'Espoir, 30/11/2026). */
 export const aiSurfaces = ['Claude', 'ChatGPT', 'Copilot', 'La Centrale', 'Autres IA agentiques'];
 
-export interface CatalogItem { name: string; status: ConnectorStatus; href?: string; note?: string }
-export interface CatalogFamily { id: string; title: string; text: string; href?: string; linkLabel?: string; items: CatalogItem[] }
+export interface LogoItem {
+  name: string;
+  /** Logo dans public/logos/connecteurs/. Sans logo, le nom s'affiche en toutes lettres. */
+  logo?: string;
+  /** Précision sous le logo (« Loop », « Paie »…). */
+  caption?: string;
+  href?: string;
+}
+export interface CatalogFamily { id: string; title: string; text: string; items: LogoItem[]; pages?: { label: string; href: string }[]; more?: string }
+
+const L = (file: string) => `/logos/connecteurs/${file}`;
 
 export const catalogFamilies: CatalogFamily[] = [
   {
     id: 'production-comptable', title: 'Production comptable',
-    text: 'Votre IA travaille dans les dossiers du cabinet : écritures, lettrage, révision, pièces.',
+    text: 'Votre IA travaille dans les dossiers : écritures, lettrage, révision, pièces.',
     items: [
-      { name: 'Pennylane', status: 'disponible', href: '/connecteurs/pennylane/' },
-      { name: 'ACD (i-Suite)', status: 'disponible', href: '/connecteurs/acd/' },
-      { name: 'MyUnisoft', status: 'disponible', href: '/connecteurs/myunisoft/' },
-      { name: 'Cegid Loop', status: 'pret', href: '/connecteurs/cegid-loop/' },
-      { name: 'Sage Génération Experts', status: 'pret', href: '/connecteurs/sage/' },
-      { name: 'Inqom', status: 'pret', href: '/connecteurs/inqom/' },
-      { name: 'Cegid Quadra', status: 'etude', href: '/connecteurs/cegid-quadra/' },
-      { name: 'Sage 100 · Sage 50', status: 'etude', href: '/connecteurs/sage/' },
-      { name: 'Tiime', status: 'etude', href: '/connecteurs/tiime/' },
-      { name: 'Isacompta · Fulll', status: 'etude', href: '/connecteurs/isacompta/' },
-      { name: 'Quadratus · Coala · Indy', status: 'etude', href: '/connecteurs/quadratus-coala-indy/' },
-      { name: 'Horus', status: 'disponible', note: 'Belgique' },
-      { name: 'Marosoft', status: 'pret', note: 'Maroc' },
+      { name: 'Pennylane', logo: L('pennylane.svg'), href: '/connecteurs/pennylane/' },
+      { name: 'ACD', logo: L('acd.png'), caption: 'i-Suite', href: '/connecteurs/acd/' },
+      { name: 'MyUnisoft', logo: L('myunisoft.svg'), href: '/connecteurs/myunisoft/' },
+      { name: 'Cegid Loop', logo: L('cegid.svg'), caption: 'Loop', href: '/connecteurs/cegid-loop/' },
+      { name: 'Cegid Quadra', logo: L('cegid.svg'), caption: 'Quadra', href: '/connecteurs/cegid-quadra/' },
+      { name: 'Sage', logo: L('sage.svg'), href: '/connecteurs/sage/' },
+      { name: 'Inqom', logo: L('inqom.svg'), href: '/connecteurs/inqom/' },
+      { name: 'Tiime', logo: L('tiime.svg'), href: '/connecteurs/tiime/' },
+      { name: 'Isacompta', logo: L('agiris.svg'), caption: 'Isacompta', href: '/connecteurs/isacompta/' },
+      { name: 'Fulll', logo: L('fulll.png'), href: '/connecteurs/isacompta/' },
+      { name: 'Quadratus', href: '/connecteurs/quadratus-coala-indy/' },
+      { name: 'Coala', href: '/connecteurs/quadratus-coala-indy/' },
+      { name: 'Indy', logo: L('indy.png'), href: '/connecteurs/quadratus-coala-indy/' },
+      { name: 'Horus', logo: L('horus.svg'), caption: 'Belgique' },
+      { name: 'Marosoft', caption: 'Maroc' },
+    ],
+    pages: [
+      { label: 'Pennylane', href: '/connecteurs/pennylane/' },
+      { label: 'ACD', href: '/connecteurs/acd/' },
+      { label: 'MyUnisoft', href: '/connecteurs/myunisoft/' },
+      { label: 'Cegid Loop', href: '/connecteurs/cegid-loop/' },
+      { label: 'Cegid Quadra', href: '/connecteurs/cegid-quadra/' },
+      { label: 'Sage', href: '/connecteurs/sage/' },
+      { label: 'Inqom', href: '/connecteurs/inqom/' },
+      { label: 'Tiime', href: '/connecteurs/tiime/' },
+      { label: 'Isacompta · Fulll', href: '/connecteurs/isacompta/' },
+      { label: 'Quadratus · Coala · Indy', href: '/connecteurs/quadratus-coala-indy/' },
     ],
   },
   {
     id: 'collecte', title: 'Pré-comptabilité, collecte, conformité',
     text: 'Les pièces, les relances et la conformité, sans ressaisie.',
     items: [
-      { name: 'MEG', status: 'disponible' },
-      { name: 'Kanta', status: 'disponible' },
-      { name: 'WhatsApp', status: 'disponible' },
-      { name: 'Dext', status: 'pret' },
-      { name: 'Agicap', status: 'pret' },
-      { name: 'Expensya', status: 'pret' },
-      { name: 'Abby', status: 'pret' },
-      { name: 'Yooz', status: 'etude' },
+      { name: 'MEG', logo: L('rca.svg'), caption: 'MEG' },
+      { name: 'Kanta', logo: L('kanta.svg'), caption: 'Kanta' },
+      { name: 'Dext', logo: L('dext.svg') },
+      { name: 'Yooz', logo: L('yooz.svg') },
+      { name: 'Agicap', logo: L('agicap.svg') },
+      { name: 'Expensya', logo: L('expensya.svg') },
+      { name: 'Abby', logo: L('abby.svg') },
     ],
+    more: 'Un autre outil de collecte ou de pré-comptabilité ? Nous le branchons aussi.',
   },
   {
     id: 'paie', title: 'Paie et social',
     text: 'Bulletins, salariés, absences et DSN, avec vos règles de validation.',
     items: [
-      { name: 'ACD Paie', status: 'disponible' },
-      { name: 'Silae', status: 'pret' },
-      { name: 'PayFit', status: 'pret' },
-      { name: 'OpenPaye', status: 'pret' },
-      { name: 'France Travail', status: 'pret' },
-      { name: 'ADP · Nibelis', status: 'etude' },
+      { name: 'ACD Paie', logo: L('acd.png'), caption: 'Paie' },
+      { name: 'Silae', logo: L('silae.svg') },
+      { name: 'PayFit', logo: L('payfit.png') },
+      { name: 'OpenPaye', logo: L('openpaye.png') },
+      { name: 'ADP', logo: L('adp.png') },
+      { name: 'Nibelis', logo: L('nibelis.png') },
     ],
+    more: 'Un autre logiciel de paie ? Nous le branchons aussi.',
   },
   {
     id: 'demarches', title: 'Démarches et portails officiels',
     text: 'Vos espaces officiels consultés chaque jour. Rien n’est payé, déclaré ni signé sans vous.',
-    href: '/connecteurs/demarches-officielles/', linkLabel: 'Découvrir les démarches officielles',
     items: [
-      { name: 'impots.gouv', status: 'disponible' },
-      { name: 'Urssaf', status: 'disponible' },
-      { name: 'INPI · RNE', status: 'disponible' },
-      { name: 'Infogreffe', status: 'disponible' },
-      { name: 'Juriactes', status: 'disponible' },
-      { name: 'net-entreprises', status: 'pret' },
-      { name: 'jedeclare · jefacture', status: 'pret' },
-      { name: 'Facturation électronique', status: 'pret' },
-      { name: 'JeSignExpert', status: 'pret' },
-      { name: 'Chorus Pro', status: 'etude' },
+      { name: 'impots.gouv', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Urssaf', href: '/connecteurs/demarches-officielles/' },
+      { name: 'net-entreprises', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Facturation électronique', href: '/connecteurs/demarches-officielles/' },
+      { name: 'INPI', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Infogreffe', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Juriactes', href: '/connecteurs/demarches-officielles/' },
+      { name: 'jedeclare', href: '/connecteurs/demarches-officielles/' },
+      { name: 'JeSignExpert', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Chorus Pro', href: '/connecteurs/demarches-officielles/' },
     ],
-  },
-  {
-    id: 'banque', title: 'Banque, paiement, signature',
-    text: 'Transactions, encaissements et signatures, pour rapprocher et suivre.',
-    items: [
-      { name: 'Qonto', status: 'pret' },
-      { name: 'Stripe', status: 'pret' },
-      { name: 'GoCardless', status: 'pret' },
-      { name: 'Yousign', status: 'pret' },
-      { name: 'Universign', status: 'pret' },
-      { name: 'Autres banques', status: 'etude' },
-      { name: 'DocuSign', status: 'etude' },
-    ],
-  },
-  {
-    id: 'bureautique', title: 'Bureautique, stockage, messagerie',
-    text: 'Vos mails, vos fichiers et vos agendas, là où vous travaillez déjà.',
-    items: [
-      { name: 'Microsoft 365', status: 'disponible' },
-      { name: 'Gmail', status: 'disponible' },
-      { name: 'kDrive', status: 'disponible' },
-      { name: 'Tally', status: 'disponible' },
-      { name: 'Word · Excel · PDF', status: 'disponible' },
-      { name: 'Google Drive · Agenda', status: 'pret' },
-      { name: 'Noota', status: 'pret' },
-      { name: 'NotebookLM', status: 'pret' },
-      { name: 'Dropbox', status: 'etude' },
-    ],
-  },
-  {
-    id: 'sources', title: 'Sources officielles',
-    text: 'Doctrine, textes et données publiques, cités à chaque réponse.',
-    items: [
-      { name: 'BOFiP · BOSS', status: 'disponible' },
-      { name: 'Légifrance', status: 'disponible' },
-      { name: 'Veille réglementaire', status: 'disponible' },
-      { name: 'SIRENE · BODACC · TVA', status: 'disponible' },
-      { name: 'INSEE', status: 'disponible' },
-      { name: 'Francis Lefebvre · Dalloz', status: 'disponible', note: 'avec votre abonnement' },
-    ],
+    pages: [{ label: 'Démarches et portails officiels', href: '/connecteurs/demarches-officielles/' }],
   },
 ];
 
@@ -144,43 +119,43 @@ export const hubFaq = [
 
 /* ---------- Démarches et portails officiels ---------- */
 
-export interface PortalItem { name: string; status: ConnectorStatus; text: string; limit?: string }
+export interface PortalItem { name: string; text: string; limit?: string }
 export interface PortalGroup { id: string; title: string; items: PortalItem[] }
 
 export const portalGroups: PortalGroup[] = [
   {
     id: 'fiscal-social', title: 'Fiscal et social',
     items: [
-      { name: 'impots.gouv professionnel', status: 'disponible', text: 'Messagerie sécurisée, avis (CFE, foncier), compte fiscal, synthèse des dettes et échéances, consultés chaque jour.', limit: 'Payer, déclarer et adhérer restent exclus. La double authentification est faite par une personne.' },
-      { name: 'Urssaf', status: 'disponible', text: 'Compte employeur et indépendants : accès, alertes, comptes suivis sous mandat. Dépôt d’une DPAE sur votre accord, vérification d’une attestation de vigilance par son code.', limit: 'Délivrer l’attestation de vigilance d’un client n’est pas ouvert aux cabinets.' },
-      { name: 'net-entreprises (DSN)', status: 'pret', text: 'Dépôt des DSN sur votre accord, accusés de réception, bilans d’anomalies, comptes rendus des organismes.', limit: 'Une DSN déposée ne se retire pas : elle se corrige par une DSN « annule et remplace ».' },
-      { name: 'jedeclare · jefacture', status: 'pret', text: 'Contrôle des accès, alertes et suivi des échéances.' },
+      { name: 'impots.gouv professionnel', text: 'Messagerie sécurisée, avis (CFE, foncier), compte fiscal, synthèse des dettes et échéances, consultés chaque jour.', limit: 'Payer, déclarer et adhérer restent exclus. La double authentification est faite par une personne.' },
+      { name: 'Urssaf', text: 'Compte employeur et indépendants : accès, alertes, comptes suivis sous mandat. Dépôt d’une DPAE sur votre accord, vérification d’une attestation de vigilance par son code.', limit: 'Délivrer l’attestation de vigilance d’un client n’est pas ouvert aux cabinets.' },
+      { name: 'net-entreprises (DSN)', text: 'Dépôt des DSN sur votre accord, accusés de réception, bilans d’anomalies, comptes rendus des organismes.', limit: 'Une DSN déposée ne se retire pas : elle se corrige par une DSN « annule et remplace ».' },
+      { name: 'jedeclare · jefacture', text: 'Contrôle des accès, alertes et suivi des échéances.' },
     ],
   },
   {
     id: 'facturation', title: 'Facturation',
     items: [
-      { name: 'Facturation électronique', status: 'pret', text: 'Dépôt et lecture des factures, suivi de leur cycle de vie, e-reporting, annuaire des destinataires. Un seul connecteur pour toutes les plateformes agréées, grâce à leur norme commune.' },
-      { name: 'Chorus Pro', status: 'etude', text: 'Dépôt et suivi des factures adressées au secteur public.' },
+      { name: 'Facturation électronique', text: 'Dépôt et lecture des factures, suivi de leur cycle de vie, e-reporting, annuaire des destinataires. Un seul connecteur pour toutes les plateformes agréées, grâce à leur norme commune.' },
+      { name: 'Chorus Pro', text: 'Dépôt et suivi des factures adressées au secteur public.' },
     ],
   },
   {
     id: 'juridique', title: 'Juridique et entreprises',
     items: [
-      { name: 'INPI · RNE', status: 'disponible', text: 'Fiches RNE, comptes annuels et actes, recherche de marques, paiements et reçus du compte du cabinet.', limit: 'Payer ou déposer une formalité reste exclu.' },
-      { name: 'Infogreffe', status: 'disponible', text: 'Actes, comptes déposés, annonces et procédures collectives.' },
-      { name: 'Juriactes', status: 'disponible', text: 'Dossiers, sociétés, missions, formalités et leurs délais, documents.', limit: 'L’IA ne déclenche aucun acte d’elle-même : un acte se prépare sur votre accord.' },
-      { name: 'JeSignExpert · extranet de l’Ordre', status: 'pret', text: 'Transactions de signature et leur statut, documents signés et preuves, attestations et appels de cotisation.', limit: 'Lancer ou signer une transaction reste exclu.' },
+      { name: 'INPI · RNE', text: 'Fiches RNE, comptes annuels et actes, recherche de marques, paiements et reçus du compte du cabinet.', limit: 'Payer ou déposer une formalité reste exclu.' },
+      { name: 'Infogreffe', text: 'Actes, comptes déposés, annonces et procédures collectives.' },
+      { name: 'Juriactes', text: 'Dossiers, sociétés, missions, formalités et leurs délais, documents.', limit: 'L’IA ne déclenche aucun acte d’elle-même : un acte se prépare sur votre accord.' },
+      { name: 'JeSignExpert · extranet de l’Ordre', text: 'Transactions de signature et leur statut, documents signés et preuves, attestations et appels de cotisation.', limit: 'Lancer ou signer une transaction reste exclu.' },
     ],
   },
   {
     id: 'sources', title: 'Sources officielles, citées à chaque réponse',
     items: [
-      { name: 'BOFiP · BOSS', status: 'disponible', text: 'La doctrine fiscale et sociale, citée paragraphe par paragraphe.' },
-      { name: 'Légifrance', status: 'disponible', text: 'Codes, Journal officiel, conventions collectives, accords d’entreprise, jurisprudence, plan comptable.' },
-      { name: 'Veille réglementaire', status: 'disponible', text: 'BOFiP, BOSS, Journal officiel et ANC relevés chaque matin, chaque nouveauté lue avec sa source.' },
-      { name: 'Données d’entreprises', status: 'disponible', text: 'SIRENE, BODACC, TVA intracommunautaire et Service-public : fiche entreprise, convention collective, annonces et procédures.' },
-      { name: 'INSEE', status: 'disponible', text: 'Indicateurs, climat des affaires et santé des entreprises par secteur.' },
+      { name: 'BOFiP · BOSS', text: 'La doctrine fiscale et sociale, citée paragraphe par paragraphe.' },
+      { name: 'Légifrance', text: 'Codes, Journal officiel, conventions collectives, accords d’entreprise, jurisprudence, plan comptable.' },
+      { name: 'Veille réglementaire', text: 'BOFiP, BOSS, Journal officiel et ANC relevés chaque matin, chaque nouveauté lue avec sa source.' },
+      { name: 'Données d’entreprises', text: 'SIRENE, BODACC, TVA intracommunautaire et Service-public : fiche entreprise, convention collective, annonces et procédures.' },
+      { name: 'INSEE', text: 'Indicateurs, climat des affaires et santé des entreprises par secteur.' },
     ],
   },
 ];

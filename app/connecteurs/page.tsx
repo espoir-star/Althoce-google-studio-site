@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <><ConnectorSchema page="hub" /><ConnectorsHub /><Footer /></>;
+  return <><ConnectorSchema page="hub" /><ConnectorsHub /><Footer showCta={false} /></>;
 }

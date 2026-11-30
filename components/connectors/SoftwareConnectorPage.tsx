@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight, BookOpen, FileSpreadsheet, Monitor, PenLine, ScanSearch, ShieldCheck, Link2 } from 'lucide-react';
 import { FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
-import { OtherConnectors, RightsSection, StatusBadge, SurfacesSection } from './ConnectorBits';
+import { BrandMark, ConnectorPagesMarquee, RightsSection, SurfacesSection } from './ConnectorBits';
 import { commonConnectorFaq, type SoftwareConnector } from '@/lib/connectors-software';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
@@ -25,10 +25,10 @@ export default function SoftwareConnectorPage({ connector: c }: { connector: Sof
         </div>
       </div>
       <aside className={s.permissionPanel} aria-labelledby="bref-title">
+        <div className={s.panelBrand}><BrandMark name={c.name} logo={c.logo} /></div>
         <p className={s.panelLabel}>En bref</p>
         <h2 id="bref-title">{c.name}</h2>
         <ul>
-          {c.status.map(st => <li key={st.label}><span>{st.label}</span><StatusBadge value={st.value} /></li>)}
           <li><span>Votre IA lit</span><strong className={s.settingOpen}>Oui</strong></li>
           <li><span>Votre IA agit</span><strong className={s.settingReview}>{c.write ? 'Sur votre accord' : 'À l’écran, sur accord'}</strong></li>
           <li><span>Utilisable dans</span><strong className={s.settingOpen}>Votre IA ou La Centrale</strong></li>
@@ -68,7 +68,7 @@ export default function SoftwareConnectorPage({ connector: c }: { connector: Sof
 
     <SurfacesSection soft />
     <RightsSection />
-    <OtherConnectors current={c.slug} />
+    <ConnectorPagesMarquee current={c.slug} soft />
 
     <FaqSection id={`faq-${c.slug}`} title={`Vos questions sur le connecteur ${c.name}.`} description="Des réponses courtes pour décider." items={faq} showContactLink={false} />
 

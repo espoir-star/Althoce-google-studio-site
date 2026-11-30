@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight, BookOpen, Check, FileSpreadsheet, Minus, PenLine, ScanSearch, ShieldCheck, Link2, MapPin } from 'lucide-react';
 import { FaqSection } from '../brand/Sections';
-import { OtherConnectors } from './ConnectorBits';
+import { ConnectorPagesMarquee } from './ConnectorBits';
 import { BookingLink } from './BookingLink';
 import { pennylane } from '@/lib/connectors-content';
 import b from '../brand/Brand.module.css';
@@ -83,7 +83,7 @@ export default function PennylanePage() {
       </div>
     </div></section>
 
-    <OtherConnectors current="pennylane" />
+    <ConnectorPagesMarquee current="pennylane" />
 
     <FaqSection id="faq-pennylane" title="Vos questions sur le connecteur Pennylane." description="Des réponses courtes pour décider." items={pennylane.faq} showContactLink={false} />
 

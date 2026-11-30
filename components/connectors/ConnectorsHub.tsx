@@ -1,16 +1,15 @@
 import { ArrowDown, ArrowUpRight, Check, Puzzle, ShieldCheck, Unplug, UserCheck } from 'lucide-react';
 import { Breadcrumb, FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
-import { StatusBadge, SurfacesSection } from './ConnectorBits';
-import { catalogFamilies, hubFaq, statusMeaning, type ConnectorStatus } from '@/lib/connectors-catalog';
+import { ConnectorPagesMarquee, LogoMarquee, SurfacesSection } from './ConnectorBits';
+import { catalogFamilies, hubFaq } from '@/lib/connectors-catalog';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
 
-const legend: ConnectorStatus[] = ['disponible', 'pret', 'etude'];
-
 /**
  * Page /connecteurs/ : volontairement simple (demande d'Espoir, 30/11/2026). Avec API, nous construisons le
- * connecteur ; sans API, Althoce sait quand même brancher le logiciel. Le détail se découvre en rendez-vous.
+ * connecteur ; sans API, Althoce sait quand même brancher le logiciel. Logos qui défilent par famille,
+ * sans statut, et un seul bandeau bleu en fin de page (le pied de page n'ajoute pas le sien).
  */
 export default function ConnectorsHub() {
   return <main className={b.page}>
@@ -22,12 +21,12 @@ export default function ConnectorsHub() {
         <p className={b.lead}>Althoce crée les connecteurs qui permettent à votre IA de travailler dans vos outils : logiciel comptable, CRM, ERP, logiciel métier. Vous l’utilisez depuis Claude, ChatGPT, Copilot, La Centrale ou toute autre solution d’IA agentique.</p>
         <div className={s.heroActions}>
           <BookingLink connector="hub" placement="hero" className={b.primary}>Parlons de vos logiciels<ArrowUpRight size={18} aria-hidden="true" /></BookingLink>
-          <a className={s.heroLink} href="#catalogue">Voir les logiciels déjà branchés<ArrowDown size={18} aria-hidden="true" /></a>
+          <a className={s.heroLink} href="#catalogue">Voir les logiciels branchés<ArrowDown size={18} aria-hidden="true" /></a>
         </div>
       </div>
       <aside className={`${s.permissionPanel} ${s.apiPanel}`} aria-labelledby="api-title">
         <p className={s.panelLabel}>Une seule question</p>
-        <h2 id="api-title">Votre logiciel a‑t‑il une API&nbsp;?</h2>
+        <h2 id="api-title">Votre logiciel a{'‑'}t{'‑'}il une API&nbsp;?</h2>
         <div className={s.apiCase}><span className={s.apiYes}>Oui</span><p><strong>Nous construisons votre connecteur.</strong> Votre IA consulte vos données et agit dans le logiciel, avec vos règles.</p></div>
         <div className={s.apiCase}><span className={s.apiNo}>Non</span><p><strong>Pas d’inquiétude.</strong> Althoce sait aussi brancher les logiciels qui n’ont pas d’API.</p></div>
         <p className={s.panelNote}>Comment ? Nous vous le montrons en rendez-vous, sur votre logiciel.</p>
@@ -41,41 +40,33 @@ export default function ConnectorsHub() {
         <article><Unplug size={24} aria-hidden="true" /><h3>Sans API</h3><p>Logiciel fermé, installé sur vos postes ou utilisé à distance : n’ayez pas peur, nous savons le brancher quand même.</p></article>
         <article><UserCheck size={24} aria-hidden="true" /><h3>Mis en place avec vous</h3><p>Un conseiller Althoce regarde vos outils, choisit la bonne voie et branche le connecteur avec vous.</p></article>
       </div>
+      <div className={s.validation}><ShieldCheck size={28} aria-hidden="true" /><div><h3>Vous gardez la main.</h3><p>Votre IA propose, vous validez. Chaque action se règle : autorisée, soumise à votre accord, ou bloquée. Sur les portails officiels, elle ne paie, ne déclare et ne signe jamais sans vous.</p></div></div>
     </div></section>
 
     <SurfacesSection soft />
 
-    <section className={b.section} aria-labelledby="main-title"><div className={b.container}>
-      <div className={s.validation}><ShieldCheck size={28} aria-hidden="true" /><div><h3 id="main-title">Vous gardez la main.</h3><p>Votre IA propose, vous validez. Chaque action se règle : autorisée, soumise à votre accord, ou bloquée. Sur les portails officiels, elle ne paie, ne déclare et ne signe jamais sans vous.</p></div></div>
+    <section id="catalogue" className={b.section} aria-labelledby="catalogue-title"><div className={b.container}>
+      <div className={s.sectionHeading}><h2 id="catalogue-title">Les logiciels<br /><span>que nous branchons.</span></h2><p>Cliquez sur un logo pour voir ce que votre IA peut faire dans le logiciel. Le vôtre n’y est pas ? Il peut sans doute être branché aussi.</p></div>
+      {catalogFamilies.map(f => <div key={f.id} id={f.id} className={s.familyRow}>
+        <div className={s.familyHead}><h3>{f.title}</h3><p>{f.text}</p></div>
+        <LogoMarquee items={f.items} label={`Logiciels : ${f.title}`} />
+        {f.pages
+          ? <ul className={s.familyPages} aria-label={`Pages : ${f.title}`}>{f.pages.map(p => <li key={p.href}><a href={p.href}>{p.label}<ArrowUpRight size={14} aria-hidden="true" /></a></li>)}</ul>
+          : f.more && <p className={s.familyMore}>{f.more} <BookingLink connector="hub" placement={`famille_${f.id}`} className={s.familyMoreLink}>Parlons-en</BookingLink></p>}
+      </div>)}
+      <article className={s.otherCard}>
+        <div><h3>Et tous les autres logiciels.</h3><p>CRM, ERP, logiciel métier, outil interne, base de données… Votre famille de logiciels n’est pas dans la liste ? Elle peut sans doute être branchée aussi.</p></div>
+        <ul className={s.otherPoints}>
+          <li><Check size={18} aria-hidden="true" />Avec ou sans API</li>
+          <li><Check size={18} aria-hidden="true" />Installé sur vos postes ou en ligne</li>
+          <li><Check size={18} aria-hidden="true" />Nous regardons votre cas pendant l’échange</li>
+        </ul>
+        <BookingLink connector="hub" placement="autres_logiciels" className={b.primary}>Parlons de votre logiciel<ArrowUpRight size={18} aria-hidden="true" /></BookingLink>
+      </article>
+      <p className={s.brandNote}>Les noms et logos cités appartiennent à leurs éditeurs. Althoce n’est affilié à aucun de ces éditeurs.</p>
     </div></section>
 
-    <section id="catalogue" className={`${b.section} ${b.soft}`} aria-labelledby="catalogue-title"><div className={b.container}>
-      <div className={s.sectionHeading}><h2 id="catalogue-title">Des logiciels déjà branchés.<br /><span>Et tous les autres, sur étude.</span></h2><p>Voici les logiciels pour lesquels un connecteur existe déjà ou est prêt à activer. Le vôtre n’y est pas ? Il peut sans doute être branché aussi.</p></div>
-      <ul className={s.legend} aria-label="Statuts des connecteurs">{legend.map(v => <li key={v}><StatusBadge value={v} /><span>{statusMeaning[v]}</span></li>)}</ul>
-      <div className={s.families}>
-        {catalogFamilies.map((f, i) => <article key={f.id} id={f.id} className={`${s.family} ${i === 0 ? s.familyMain : ''}`}>
-          <h3>{f.title}</h3>
-          <p>{f.text}</p>
-          <ul className={s.familyItems}>{f.items.map(item => <li key={item.name}>
-            {item.href
-              ? <a href={item.href}><span className={s.itemName}>{item.name}{item.note && <small>{item.note}</small>}<ArrowUpRight size={14} aria-hidden="true" /></span><StatusBadge value={item.status} /></a>
-              : <span className={s.itemRow}><span className={s.itemName}>{item.name}{item.note && <small>{item.note}</small>}</span><StatusBadge value={item.status} /></span>}
-          </li>)}</ul>
-          {f.href && <a className={s.hubMore} href={f.href}>{f.linkLabel}<ArrowUpRight size={18} aria-hidden="true" /></a>}
-        </article>)}
-        <article className={`${s.family} ${s.familyOther}`}>
-          <h3>Autres logiciels</h3>
-          <p>CRM, ERP, logiciel métier, outil interne, base de données… Votre famille de logiciels n’est pas dans la liste ? Elle peut sans doute être branchée aussi.</p>
-          <ul className={s.otherPoints}>
-            <li><Check size={18} aria-hidden="true" />Avec ou sans API</li>
-            <li><Check size={18} aria-hidden="true" />Installé sur vos postes ou en ligne</li>
-            <li><Check size={18} aria-hidden="true" />Nous regardons votre cas pendant l’échange</li>
-          </ul>
-          <BookingLink connector="hub" placement="autres_logiciels" className={s.hubMore}>Parlons de votre logiciel<ArrowUpRight size={18} aria-hidden="true" /></BookingLink>
-        </article>
-      </div>
-      <p className={s.brandNote}>Les noms cités sont des marques de leurs éditeurs. Althoce n’est affilié à aucun de ces éditeurs.</p>
-    </div></section>
+    <ConnectorPagesMarquee soft />
 
     <FaqSection id="faq-connecteurs" title="Vos questions sur les connecteurs." description="L’essentiel avant de brancher votre IA sur vos outils." items={hubFaq} showContactLink={false} />
 

@@ -5,14 +5,13 @@
  * Ton : accessible, sans jargon (« à l'écran, comme un collaborateur » plutôt que « computer use »).
  * La page Pennylane, plus ancienne, garde son propre composant (components/connectors/PennylanePage.tsx).
  */
-import type { ConnectorStatus } from './connectors-catalog';
-
 export interface SoftwareConnector {
   slug: string;
   name: string;
   /** Nom court pour les phrases (« rien ne part dans ACD sans vous »). */
   short: string;
-  status: { label: string; value: ConnectorStatus }[];
+  /** Logo dans public/logos/connecteurs/ (absent : le nom s'affiche). */
+  logo?: string;
   h1: string;
   h1Span: string;
   lead: string;
@@ -50,8 +49,7 @@ export const commonConnectorFaq = (short: string) => [
 
 export const softwareConnectors: SoftwareConnector[] = [
   {
-    slug: 'acd', name: 'ACD (i-Suite)', short: 'ACD',
-    status: [{ label: 'ACD i-Suite', value: 'disponible' }],
+    slug: 'acd', logo: '/logos/connecteurs/acd.png', name: 'ACD (i-Suite)', short: 'ACD',
     h1: 'Votre IA branchée sur ACD.', h1Span: 'Vos dossiers i-Suite, en lecture et en écriture.',
     lead: 'Le connecteur Althoce relie votre IA aux dossiers ACD du cabinet : balances, grands livres, journaux, tiers, GED et DSN. Elle prépare les écritures et dépose les documents en GED. Vous validez avant chaque envoi.',
     metaTitle: 'Connecteur ACD (i-Suite) pour votre IA : lecture et écriture',
@@ -76,8 +74,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
   },
   {
-    slug: 'myunisoft', name: 'MyUnisoft', short: 'MyUnisoft',
-    status: [{ label: 'MyUnisoft', value: 'disponible' }],
+    slug: 'myunisoft', logo: '/logos/connecteurs/myunisoft.svg', name: 'MyUnisoft', short: 'MyUnisoft',
     h1: 'Votre IA branchée sur MyUnisoft.', h1Span: 'Dossiers, journaux, TVA et pièces en attente.',
     lead: 'Le connecteur Althoce relie votre IA à MyUnisoft : dossiers, exercices, journaux, plan de comptes, TVA, pièces en attente et portefeuilles. Les écritures passent sur votre accord.',
     metaTitle: 'Connecteur MyUnisoft pour votre IA : dossiers, TVA, écritures',
@@ -101,8 +98,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
   },
   {
-    slug: 'cegid-loop', name: 'Cegid Loop', short: 'Cegid Loop',
-    status: [{ label: 'Cegid Loop', value: 'pret' }],
+    slug: 'cegid-loop', logo: '/logos/connecteurs/cegid.svg', name: 'Cegid Loop', short: 'Cegid Loop',
     h1: 'Votre IA branchée sur Cegid Loop.', h1Span: 'Balances, lettrage, écritures et pièces.',
     lead: 'Le connecteur Althoce relie votre IA à Cegid Loop par l’API officielle : plan de comptes, tiers, journaux, balances et lettrage. Elle importe des écritures et dépose des pièces au robot Cegid, sur votre accord.',
     metaTitle: 'Connecteur Cegid Loop pour votre IA : balances, lettrage, écritures',
@@ -126,8 +122,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
   },
   {
-    slug: 'cegid-quadra', name: 'Cegid Quadra', short: 'Quadra',
-    status: [{ label: 'Cegid Quadra', value: 'etude' }],
+    slug: 'cegid-quadra', logo: '/logos/connecteurs/cegid.svg', name: 'Cegid Quadra', short: 'Quadra',
     h1: 'Votre IA branchée sur Cegid Quadra.', h1Span: 'Même sans accès à l’API.',
     lead: 'L’API de Quadra est réservée aux éditeurs agréés par Cegid. Votre IA peut quand même lire toute votre comptabilité et travailler dans Quadra, avec vous.',
     metaTitle: 'Cegid Quadra et IA : votre comptabilité branchée, même sans API',
@@ -151,8 +146,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
   },
   {
-    slug: 'sage', name: 'Sage', short: 'Sage',
-    status: [{ label: 'Sage Génération Experts', value: 'pret' }, { label: 'Sage 100 · Sage 50', value: 'etude' }],
+    slug: 'sage', logo: '/logos/connecteurs/sage.svg', name: 'Sage', short: 'Sage',
     h1: 'Votre IA branchée sur Sage.', h1Span: 'Génération Experts, Sage 100 et Sage 50.',
     lead: 'Avec Sage Génération Experts, le connecteur Althoce passe par Sage Cloud Connector : dossiers, comptes, journaux, écritures, analytique, CRM et temps. Sage 100 et Sage 50 n’ont pas d’API web : votre IA y accède quand même.',
     metaTitle: 'Connecteur Sage pour votre IA : Génération Experts, Sage 100, Sage 50',
@@ -176,8 +170,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
   },
   {
-    slug: 'inqom', name: 'Inqom', short: 'Inqom',
-    status: [{ label: 'Inqom', value: 'pret' }],
+    slug: 'inqom', logo: '/logos/connecteurs/inqom.svg', name: 'Inqom', short: 'Inqom',
     h1: 'Votre IA branchée sur Inqom.', h1Span: 'Toute l’API, de l’écriture à la liasse.',
     lead: 'Le connecteur Althoce ouvre à votre IA toute l’API publique d’Inqom : écritures, lettrage, rapprochement, GED, TVA, liasse, immobilisations et facturation électronique.',
     metaTitle: 'Connecteur Inqom pour votre IA : écritures, lettrage, TVA, liasse',
@@ -200,8 +193,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
   },
   {
-    slug: 'tiime', name: 'Tiime', short: 'Tiime',
-    status: [{ label: 'Tiime', value: 'etude' }],
+    slug: 'tiime', logo: '/logos/connecteurs/tiime.svg', name: 'Tiime', short: 'Tiime',
     h1: 'Votre IA branchée sur Tiime.', h1Span: 'Même sans API publique.',
     lead: 'Tiime n’a pas d’API publique. Le connecteur Althoce passe par l’application Tiime Expert du cabinet pour donner à votre IA les dossiers, les balances, les transactions bancaires et la TVA.',
     metaTitle: 'Tiime et IA : votre IA branchée sur Tiime Expert',
@@ -222,8 +214,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
   },
   {
-    slug: 'isacompta', name: 'Isacompta · Fulll', short: 'Isacompta',
-    status: [{ label: 'Isacompta · Fulll (Agiris)', value: 'etude' }],
+    slug: 'isacompta', logo: '/logos/connecteurs/agiris.svg', name: 'Isacompta · Fulll', short: 'Isacompta',
     h1: 'Votre IA branchée sur Isacompta.', h1Span: 'Dès aujourd’hui, par le FEC.',
     lead: 'Agiris ouvre l’accès à son API cabinet par cabinet, à la demande de celui-ci. En attendant, votre IA lit déjà votre comptabilité Isacompta ou Fulll par le FEC.',
     metaTitle: 'Isacompta et Fulll : votre IA branchée sur votre comptabilité',
@@ -245,8 +236,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
   },
   {
-    slug: 'quadratus-coala-indy', name: 'Quadratus · Coala · Indy', short: 'le logiciel',
-    status: [{ label: 'Quadratus · Coala · Indy', value: 'etude' }],
+    slug: 'quadratus-coala-indy', logo: '/logos/connecteurs/indy.png', name: 'Quadratus · Coala · Indy', short: 'le logiciel',
     h1: 'Quadratus, Coala, Indy.', h1Span: 'Votre IA branchée quand même.',
     lead: 'Ces logiciels n’ouvrent pas d’API aux éditeurs tiers. Votre IA peut quand même lire votre comptabilité et travailler dans le logiciel, avec vous.',
     metaTitle: 'Quadratus, Coala, Indy et IA : branchés même sans API',

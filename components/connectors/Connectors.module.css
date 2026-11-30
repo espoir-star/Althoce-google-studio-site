@@ -137,15 +137,6 @@
 .heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
 .heroActions .heroLink { margin-top: 0; }
 
-/* Statuts */
-.status { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; line-height: 1.5; white-space: nowrap; }
-.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.statusDisponible { background: #e3f3ea; color: #146c43; }
-.statusPret { background: #e5edfc; color: #1540b3; }
-.statusEtude { background: #eef1f5; color: #4b5563; }
-.legend { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 28px; padding: 0; list-style: none; }
-.legend li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #4b5563; }
-
 /* Panneau « votre logiciel a-t-il une API ? » */
 .apiCase { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding-block: 18px; border-top: 1px solid #e4e9f2; }
 .apiCase:first-of-type { margin-top: 18px; }
@@ -155,6 +146,62 @@
 .apiYes { background: #e5edfc; color: #1540b3; }
 .apiNo { background: #173e88; color: #fff; }
 
+/* Logos : monochromes, même teinte pour tous les éditeurs */
+.brandLogo { display: block; height: 30px; width: auto; max-width: 132px; object-fit: contain; filter: brightness(0); opacity: .74; transition: opacity .2s; }
+.wordmark { display: block; font-size: 18px; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; color: #2f3747; text-align: center; white-space: nowrap; }
+
+/* Bandeau défilant */
+.marquee { --marquee-duration: 38s; display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.marqueeTrack { display: flex; flex-shrink: 0; justify-content: space-around; gap: 14px; min-width: 100%; margin: 0; padding: 6px 14px 6px 0; list-style: none; animation: marquee var(--marquee-duration) linear infinite; }
+.marquee:hover .marqueeTrack, .marquee:focus-within .marqueeTrack { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 176px; height: 104px; padding: 16px 14px 12px; border: 1px solid #e4e9f2; border-radius: 16px; background: #fff; color: inherit; transition: border-color .2s, box-shadow .2s, transform .2s; }
+a.tile:hover { border-color: #9bb9ed; box-shadow: 0 14px 34px -22px #214d9666; transform: translateY(-2px); }
+a.tile:hover .brandLogo { opacity: 1; }
+a.tile:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.tileMark { display: flex; align-items: center; justify-content: center; height: 34px; }
+.tileName { font-size: 12px; font-weight: 550; color: #6b7280; line-height: 1.3; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Familles de logiciels */
+.familyRow { padding-block: 34px; border-top: 1px solid #e8edf4; }
+.familyRow:first-of-type { border-top: 0; padding-top: 6px; }
+.familyHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 32px; margin-bottom: 20px; }
+.familyHead h3 { font-size: 24px; }
+.familyHead p { font-size: 15px; max-width: 520px; }
+.familyPages { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.familyPages a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 1px solid #d5e0ef; border-radius: 999px; background: #f6f9fe; color: #1540b3; font-size: 13px; font-weight: 600; transition: border-color .2s, background .2s; }
+.familyPages a:hover { border-color: #9bb9ed; background: #fff; }
+.familyMore { margin-top: 18px !important; font-size: 14px; color: #555d69; }
+.familyMoreLink { color: #2459bd; font-weight: 650; text-decoration: underline !important; text-underline-offset: 4px; }
+
+/* Autres logiciels */
+.otherCard { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 40px; align-items: center; margin-top: 30px; padding: 34px; border-radius: 20px; background: linear-gradient(120deg, #e9f1ff, #f8faff); border: 1px solid #cfddf3; }
+.otherCard h3 { font-size: 24px; }
+.otherCard p { margin-top: 10px !important; font-size: 15px; max-width: 520px; }
+.otherPoints { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.otherPoints li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #283b57; }
+.otherPoints svg { flex-shrink: 0; margin-top: 3px; color: #2563eb; }
+.brandNote { margin-top: 22px !important; font-size: 13px; color: #596a82 !important; }
+
+/* Propositions de pages qui défilent */
+.pagesMarquee .marqueeTrack { justify-content: flex-start; gap: 18px; padding-right: 18px; }
+.pageCard { display: flex; flex-direction: column; align-items: flex-start; width: 272px; min-height: 212px; padding: 24px; border: 1px solid #e4e9f2; border-radius: 18px; background: #fff; color: #101318; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.pageCard:hover { border-color: #9bb9ed; box-shadow: 0 18px 40px -26px #214d9666; transform: translateY(-2px); }
+.pageCard:hover .brandLogo { opacity: 1; }
+.pageCard:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.pageCardMark { display: flex; align-items: center; height: 34px; }
+.pageCardMark .wordmark { text-align: left; }
+.pageCard strong { margin-top: 16px; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
+.pageCardText { margin-top: 6px; font-size: 14px; line-height: 1.55; color: #555d69; }
+.pageCardMore { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; color: #2459bd; font-size: 13px; font-weight: 650; }
+.allLink { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 18px; color: #2459bd; font-size: 14px; font-weight: 650; }
+.allLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Logo dans l'encadré « En bref » */
+.panelBrand { display: flex; align-items: center; height: 40px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid #e4e9f2; box-sizing: content-box; }
+.panelBrand .brandLogo { height: 34px; max-width: 170px; opacity: .85; }
+.panelBrand .wordmark { font-size: 22px; text-align: left; }
+
 /* Où l'utiliser */
 .surfaces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .surfaces article { display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 1px solid #e4e9f2; border-radius: 16px; padding: 26px; }
@@ -162,30 +209,6 @@
 .surfaces p { margin-top: 10px !important; font-size: 15px; }
 .surfaces .aiTools { margin-top: 16px; }
 .surfaceMain { border-color: #2563eb !important; box-shadow: 0 0 0 1px #2563eb, 0 18px 50px #2563eb14; }
-
-/* Catalogue par famille */
-.families { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.family { display: flex; flex-direction: column; background: #fff; border: 1px solid #e4e9f2; border-radius: 20px; padding: 28px; box-shadow: 0 10px 34px #14376409; scroll-margin-top: 100px; }
-.family h3 { font-size: 22px; }
-.family > p { margin-top: 8px !important; font-size: 15px; }
-.familyItems { list-style: none; margin: 18px 0 0; padding: 0; display: grid; column-gap: 32px; }
-.familyItems li { border-top: 1px solid #eef1f6; }
-.familyItems li > a, .itemRow { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; padding-block: 8px; font-size: 15px; color: #283b57; }
-.familyItems li > a { color: #1540b3; font-weight: 600; }
-.familyItems li > a:hover .itemName { text-decoration: underline; text-underline-offset: 4px; }
-.itemName { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
-.itemName small { font-size: 12px; font-weight: 500; color: #6b7280; }
-.familyMain { grid-column: 1 / -1; }
-.familyMain .familyItems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.familyOther { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "title points" "text points" "text cta"; column-gap: 56px; align-content: start; background: linear-gradient(120deg, #e9f1ff, #f8faff); border-color: #cfddf3; }
-.familyOther h3 { grid-area: title; }
-.familyOther > p { grid-area: text; max-width: 520px; }
-.familyOther .otherPoints { grid-area: points; margin-top: 0; }
-.familyOther .hubMore { grid-area: cta; padding-top: 14px; }
-.otherPoints { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
-.otherPoints li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #283b57; }
-.otherPoints svg { flex-shrink: 0; margin-top: 3px; color: #2563eb; }
-.brandNote { margin-top: 22px !important; font-size: 13px; color: #596a82 !important; }
 
 /* Ce que le logiciel ne permet pas / ce que nous faisons */
 .limitCover { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -204,22 +227,27 @@
 .groupTitle { font-size: 20px !important; margin-bottom: 18px !important; }
 .portals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .portal { display: flex; flex-direction: column; background: #fff; border: 1px solid #e4e9f2; border-radius: 16px; padding: 26px; }
-.portal header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .portal h4 { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.35; letter-spacing: -.02em; color: #101318; }
 .portal p { margin-top: 10px !important; font-size: 15px; }
 .portal .portalLimit { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid #eef1f6; font-size: 14px; color: #4b5563; }
 .portalLimit strong { color: #1540b3; }
 
-/* Autres connecteurs */
-.otherLinks { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
-.otherLinks a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border: 1px solid #d5e0ef; border-radius: 999px; background: #fff; color: #1540b3; font-size: 14px; font-weight: 600; }
-.otherLinks a:hover { border-color: #9bb9ed; }
-.otherLinks .otherAll { background: #2563eb; border-color: #2563eb; color: #fff; }
-
-@media (max-width: 900px) { .surfaces, .families, .limitCover, .portals { grid-template-columns: minmax(0, 1fr); } .familyOther { display: flex; } .familyOther .otherPoints { margin-top: 18px; } }
+@media (max-width: 1100px) { .otherCard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .otherCard > a { grid-column: 1 / -1; justify-self: start; } }
+@media (max-width: 900px) { .surfaces, .limitCover, .portals, .otherCard { grid-template-columns: minmax(0, 1fr); } .otherCard { gap: 22px; } }
 @media (max-width: 600px) {
-  .familyMain .familyItems { grid-template-columns: minmax(0, 1fr); }
-  .family, .limitCover article, .portal, .surfaces article { padding: 22px; border-radius: 16px; }
-  .family > p, .surfaces p, .portal p, .otherPoints li { font-size: 16px; }
+  .tile { width: 148px; height: 96px; }
+  .brandLogo { height: 26px; max-width: 112px; }
+  .wordmark { font-size: 16px; }
+  .pageCard { width: 240px; }
+  .familyHead h3, .otherCard h3 { font-size: 21px; }
+  .familyHead p, .surfaces p, .portal p, .otherPoints li, .otherCard p { font-size: 16px; }
+  .limitCover article, .portal, .surfaces article, .otherCard { padding: 22px; border-radius: 16px; }
   .apiCase { grid-template-columns: 46px 1fr; }
+  .otherCard > a { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marqueeTrack { animation: none; }
+  .marqueeTrack[aria-hidden="true"] { display: none; }
+  .tile, .pageCard, .brandLogo { transition: none; }
 }

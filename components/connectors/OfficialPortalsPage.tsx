@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
-import { OtherConnectors, StatusBadge, SurfacesSection } from './ConnectorBits';
+import { ConnectorPagesMarquee, SurfacesSection } from './ConnectorBits';
 import { portalGroups, portalGuardrails, portalsFaq } from '@/lib/connectors-catalog';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
@@ -32,16 +32,15 @@ export default function OfficialPortalsPage() {
       {portalGroups.map(group => <div key={group.id} className={s.portalGroup}>
         <h3 className={s.groupTitle}>{group.title}</h3>
         <div className={s.portals}>{group.items.map(p => <article key={p.name} className={s.portal}>
-          <header><h4>{p.name}</h4><StatusBadge value={p.status} /></header>
+          <h4>{p.name}</h4>
           <p>{p.text}</p>
           {p.limit && <p className={s.portalLimit}><strong>À savoir :</strong> {p.limit}</p>}
         </article>)}</div>
       </div>)}
-      <p className={s.brandNote}>Statuts : « Disponible », déjà en service chez au moins un client ; « Prêt à activer », il s’active avec votre accès ; « Sur étude », la voie est identifiée et nous l’ouvrons avec vous.</p>
     </div></section>
 
     <SurfacesSection />
-    <OtherConnectors current="demarches-officielles" />
+    <ConnectorPagesMarquee current="demarches-officielles" soft />
 
     <FaqSection id="faq-demarches" title="Vos questions sur les démarches officielles." description="Ce que votre IA fait, et ce qu’elle ne fait pas." items={portalsFaq} showContactLink={false} />
 
