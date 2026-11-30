@@ -8,6 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:security": "node scripts/test-security.mjs",
+    "test:indexnow": "node scripts/test-indexnow.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "test:roi": "node scripts/test-roi.mjs",
     "test:maturite": "node scripts/test-maturite.mjs && node scripts/test-maturite-emails.mjs && node scripts/test-maturite-pdf.mjs"
   },
