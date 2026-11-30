@@ -209,27 +209,16 @@
 .capText { margin-top: 14px !important; font-size: 16px; line-height: 1.75; color: #fff !important; }
 
 /* Démarches officielles */
-.guardrails li { flex-direction: column; align-items: flex-start !important; gap: 4px !important; }
-.guardrails li strong { padding: 0 !important; font-size: 15px !important; color: #101318; background: none !important; }
-.guardrails li span { font-size: 14px; color: #555d69; }
-.portalGroup + .portalGroup { margin-top: 44px; }
-.groupTitle { font-size: 20px !important; margin-bottom: 18px !important; }
-.portals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.portal { display: flex; flex-direction: column; background: #fff; border: 1px solid #e4e9f2; border-radius: 16px; padding: 26px; }
-.portal h4 { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.35; letter-spacing: -.02em; color: #101318; }
-.portal p { margin-top: 10px !important; font-size: 15px; }
-.portal .portalLimit { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid #eef1f6; font-size: 14px; color: #4b5563; }
-.portalLimit strong { color: #1540b3; }
 
 @media (max-width: 1100px) { .otherCard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .otherCard > a { grid-column: 1 / -1; justify-self: start; } }
-@media (max-width: 900px) { .surfaces, .limitCover, .portals, .otherCard { grid-template-columns: minmax(0, 1fr); } .otherCard { gap: 22px; } }
+@media (max-width: 900px) { .surfaces, .limitCover, .otherCard { grid-template-columns: minmax(0, 1fr); } .otherCard { gap: 22px; } }
 @media (max-width: 600px) {
   .brandLogo { height: 26px; max-width: 112px; }
   .wordmark { font-size: 16px; }
   .pageCard { width: 240px; }
   .otherCard h3 { font-size: 21px; }
-  .surfaces p, .portal p, .otherPoints li, .otherCard p { font-size: 16px; }
-  .limitCover article, .portal, .surfaces article, .otherCard { padding: 22px; border-radius: 16px; }
+  .surfaces p, .otherPoints li, .otherCard p { font-size: 16px; }
+  .limitCover article, .surfaces article, .otherCard { padding: 22px; border-radius: 16px; }
   .apiCase { grid-template-columns: 46px 1fr; }
   .otherCard > a { width: 100%; }
 }
@@ -374,3 +363,70 @@ a.wallItem:focus-visible { outline: 3px solid #2563eb; outline-offset: 6px; bord
 .compare td.cellText { font-size: 14px; font-weight: 550; line-height: 1.4; color: #283b57; }
 .compare td.compareAlthoce.cellText { color: #1540b3; }
 @media (max-width: 600px) { .capabilities article, .uses article, .rdvCard { border-radius: 10px 32px 10px 10px; } }
+
+/* ---------- Démarches officielles, refonte du 30/11/2026 ---------- */
+/* Point du matin (en-tête) */
+.briefHead { display: flex; align-items: center; gap: 14px; }
+.briefIcon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #2563eb, #173e88); color: #fff; }
+.brief h2 { margin-top: 2px !important; }
+.briefList { list-style: none; margin: 20px 0 0 !important; padding: 0; }
+.briefList li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; border-top: 1px solid #e4e9f2; }
+.briefList li > div { display: grid; gap: 2px; min-width: 0; }
+.briefList strong { padding: 0 !important; background: none !important; font-size: 13px !important; font-weight: 650; color: #2459bd; }
+.briefList li > div span { font-size: 15px; line-height: 1.45; color: #101318; }
+.briefList em { flex-shrink: 0; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-style: normal; font-weight: 650; white-space: nowrap; }
+.briefInfo { background: #e5edfc; color: #1540b3; }
+.briefAccord { background: #173e88; color: #fff; }
+.briefCalm { background: #eef2f7; color: #475569; }
+.briefFoot { display: flex; align-items: center; gap: 8px; margin-top: 4px !important; padding-top: 16px; border-top: 1px solid #e4e9f2; font-size: 13px; font-weight: 600; color: #146c43 !important; }
+
+/* Elle prépare, vous décidez */
+.guard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.guard article { padding: 32px; border-radius: 12px 42px 12px 12px; }
+.guard ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.guardDoes { background: #fff; border: 1px solid #e4e9f2; box-shadow: 0 10px 34px #14376409; }
+.guardDoes li { display: flex; gap: 14px; align-items: flex-start; }
+.guardCheck { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; margin-top: 2px; border-radius: 9px; background: #e5edfa; color: #2459bd; }
+.guardDoes li div { display: grid; gap: 1px; }
+.guardDoes strong { font-size: 16px; font-weight: 650; color: #101318; }
+.guardDoes li div span { font-size: 14px; line-height: 1.5; color: #555d69; }
+.guardNever { background: linear-gradient(140deg, #0d1f3a, #173e88); color: #fff; }
+.guardNever .panelLabel { color: #a7c4fb !important; }
+.guardNever li { display: flex; gap: 14px; align-items: flex-start; }
+.guardLock { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; margin-top: 2px; border-radius: 9px; background: #ffffff1f; color: #a7c4fb; }
+.guardNever li div { display: grid; gap: 1px; }
+.guardNever strong { font-size: 16px; font-weight: 650; color: #fff; }
+.guardNever li div span { font-size: 14px; line-height: 1.5; color: #dce8ff; }
+.guardNote { margin-top: 18px !important; font-size: 14px; color: #596a82 !important; }
+
+/* Fiches des portails, par domaine */
+.sheet { display: grid; grid-template-columns: minmax(0, .42fr) minmax(0, 1fr); gap: 48px; align-items: start; padding-block: 36px; border-top: 1px solid #dce5f2; }
+.sheet:first-of-type { border-top: 0; padding-top: 4px; }
+.sheet:last-of-type { padding-bottom: 0; }
+.sheetHead { position: sticky; top: 112px; }
+.sheetNumber { display: block; font-size: 34px; line-height: 1; letter-spacing: -.06em; color: #7693c0; margin-bottom: 14px; }
+.sheetHead h3 { font-size: 24px; }
+.sheetHead p { margin-top: 8px !important; font-size: 15px; max-width: 300px; }
+.sheetRows { list-style: none; margin: 0; padding: 4px 28px; background: #fff; border: 1px solid #e4e9f2; border-radius: 12px 42px 12px 12px; box-shadow: 0 10px 34px #14376409; }
+.sheetRows li { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); gap: 24px; padding-block: 22px; border-top: 1px solid #eef1f6; }
+.sheetRows li:first-child { border-top: 0; }
+.sheetRows h4 { margin: 0; font-size: 17px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; color: #101318; }
+.sheetRows p { font-size: 15px; line-height: 1.65; }
+.sheetRows .sheetLimit { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px !important; padding: 8px 12px; border-radius: 10px; background: #f3f6fb; font-size: 13px; line-height: 1.5; color: #40506a !important; }
+.sheetLimit svg { flex-shrink: 0; margin-top: 3px; color: #2459bd; }
+
+@media (max-width: 1100px) { .sheet { gap: 32px; } }
+@media (max-width: 900px) {
+  .guard { grid-template-columns: minmax(0, 1fr); }
+  .sheet { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 30px; }
+  .sheetHead { position: static; }
+  .sheetNumber { display: none; }
+  .sheetHead p { max-width: none; }
+}
+@media (max-width: 600px) {
+  .guard article { padding: 24px; border-radius: 10px 32px 10px 10px; }
+  .sheetRows { padding: 2px 20px; border-radius: 10px 32px 10px 10px; }
+  .sheetRows li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 18px; }
+  .sheetRows p, .guardNever li div span, .guardDoes li div span { font-size: 16px; }
+  .briefList li { align-items: flex-start; flex-direction: column; gap: 8px; }
+}

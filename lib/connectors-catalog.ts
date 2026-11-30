@@ -122,11 +122,11 @@ export const hubFaq = [
 /* ---------- Démarches et portails officiels ---------- */
 
 export interface PortalItem { name: string; text: string; limit?: string }
-export interface PortalGroup { id: string; title: string; items: PortalItem[] }
+export interface PortalGroup { id: string; title: string; /** Une phrase qui situe le domaine. */ text: string; items: PortalItem[] }
 
 export const portalGroups: PortalGroup[] = [
   {
-    id: 'fiscal-social', title: 'Fiscal et social',
+    id: 'fiscal-social', title: 'Fiscal et social', text: 'Là où arrivent les avis, les messages et les échéances.',
     items: [
       { name: 'impots.gouv professionnel', text: 'Messagerie sécurisée, avis (CFE, foncier), compte fiscal, synthèse des dettes et échéances, consultés chaque jour.', limit: 'Payer, déclarer et adhérer restent exclus. La double authentification est faite par une personne.' },
       { name: 'Urssaf', text: 'Compte employeur et indépendants : accès, alertes, comptes suivis sous mandat. Dépôt d’une DPAE sur votre accord, vérification d’une attestation de vigilance par son code.', limit: 'Délivrer l’attestation de vigilance d’un client n’est pas ouvert aux cabinets.' },
@@ -135,14 +135,14 @@ export const portalGroups: PortalGroup[] = [
     ],
   },
   {
-    id: 'facturation', title: 'Facturation',
+    id: 'facturation', title: 'Facturation', text: 'La facturation électronique, vers le privé comme vers le secteur public.',
     items: [
       { name: 'Facturation électronique', text: 'Dépôt et lecture des factures, suivi de leur cycle de vie, e-reporting, annuaire des destinataires. Un seul connecteur pour toutes les plateformes agréées, grâce à leur norme commune.' },
       { name: 'Chorus Pro', text: 'Dépôt et suivi des factures adressées au secteur public.' },
     ],
   },
   {
-    id: 'juridique', title: 'Juridique et entreprises',
+    id: 'juridique', title: 'Juridique et entreprises', text: 'Les registres, les formalités et les signatures.',
     items: [
       { name: 'INPI · RNE', text: 'Fiches RNE, comptes annuels et actes, recherche de marques, paiements et reçus du compte du cabinet.', limit: 'Payer ou déposer une formalité reste exclu.' },
       { name: 'Infogreffe', text: 'Actes, comptes déposés, annonces et procédures collectives.' },
@@ -151,7 +151,7 @@ export const portalGroups: PortalGroup[] = [
     ],
   },
   {
-    id: 'sources', title: 'Sources officielles, citées à chaque réponse',
+    id: 'sources', title: 'Sources officielles', text: 'La doctrine, les textes et les données publiques.',
     items: [
       { name: 'BOFiP · BOSS', text: 'La doctrine fiscale et sociale, citée paragraphe par paragraphe.' },
       { name: 'Légifrance', text: 'Codes, Journal officiel, conventions collectives, accords d’entreprise, jurisprudence, plan comptable.' },
@@ -162,11 +162,29 @@ export const portalGroups: PortalGroup[] = [
   },
 ];
 
-export const portalGuardrails = [
-  { title: 'Payer, déclarer, signer : jamais sans vous', text: 'Sur les portails, votre IA consulte et prépare. Les dépôts possibles passent par les canaux officiels, toujours avec votre accord.' },
-  { title: 'La double authentification reste humaine', text: 'Le code reçu par SMS ou par application est saisi par une personne de votre équipe.' },
-  { title: 'Des pages autorisées, et seulement celles-là', text: 'Votre IA ne consulte que la liste de pages que vous avez validée.' },
-  { title: 'Chaque réponse cite sa source', text: 'Doctrine, texte ou donnée publique : vous savez toujours d’où vient l’information.' },
+/**
+ * Exemple de « point du matin » affiché en tête de page : illustration des fonctions du document
+ * (messagerie impots.gouv, alertes Urssaf, DSN déposée sur accord, comptes annuels au RNE). Pas un cas client.
+ */
+export const portalBrief = [
+  { portal: 'impots.gouv', text: 'Un nouveau message dans la messagerie sécurisée', tag: 'À lire', tone: 'info' },
+  { portal: 'Urssaf', text: 'Une alerte sur un compte employeur', tag: 'À regarder', tone: 'info' },
+  { portal: 'net-entreprises', text: 'Une DSN est prête à déposer', tag: 'Votre accord', tone: 'accord' },
+  { portal: 'INPI', text: 'Des comptes annuels sont disponibles au RNE', tag: 'Pour info', tone: 'calme' },
+] as const;
+
+/** Ce que l'IA fait sur les portails, et ce qui ne se fait jamais sans le client. */
+export const portalDoes = [
+  { title: 'Consulter', text: 'Vos espaces officiels, chaque jour.' },
+  { title: 'Alerter', text: 'Nouveau message, avis, échéance ou anomalie.' },
+  { title: 'Préparer', text: 'Les démarches et les dépôts, prêts à valider.' },
+  { title: 'Citer ses sources', text: 'Chaque réponse renvoie au texte officiel.' },
+];
+export const portalNever = [
+  { title: 'Payer', text: 'Aucun paiement ne part d’elle-même.' },
+  { title: 'Déclarer ou déposer', text: 'Un dépôt, comme une DSN, attend toujours votre accord.' },
+  { title: 'Signer', text: 'Aucune signature n’est lancée à votre place.' },
+  { title: 'Passer la double authentification', text: 'Le code est saisi par une personne de votre équipe.' },
 ];
 
 export const portalsFaq = [

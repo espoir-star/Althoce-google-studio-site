@@ -1,10 +1,12 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Lock, ShieldCheck, Sunrise } from 'lucide-react';
 import { FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
 import { ConnectorPagesMarquee, SecuritySection, SurfacesSection } from './ConnectorBits';
-import { portalGroups, portalGuardrails, portalsFaq } from '@/lib/connectors-catalog';
+import { portalBrief, portalDoes, portalGroups, portalNever, portalsFaq } from '@/lib/connectors-catalog';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
+
+const toneClass = { info: s.briefInfo, accord: s.briefAccord, calme: s.briefCalm };
 
 /** Page /connecteurs/demarches-officielles/ : portails et sources officiels. */
 export default function OfficialPortalsPage() {
@@ -20,22 +22,39 @@ export default function OfficialPortalsPage() {
           <a className={s.heroLink} href="#portails">Voir les portails<ArrowDown size={18} aria-hidden="true" /></a>
         </div>
       </div>
-      <aside className={s.permissionPanel} aria-labelledby="garde-fous-title">
-        <p className={s.panelLabel}>Vous gardez la main</p>
-        <h2 id="garde-fous-title">Ce que votre IA ne fait jamais seule.</h2>
-        <ul className={s.guardrails}>{portalGuardrails.map(g => <li key={g.title}><strong>{g.title}</strong><span>{g.text}</span></li>)}</ul>
+      <aside className={`${s.permissionPanel} ${s.brief}`} aria-labelledby="point-title">
+        <div className={s.briefHead}><span className={s.briefIcon}><Sunrise size={20} aria-hidden="true" /></span><div><p className={s.panelLabel}>Exemple de point du matin</p><h2 id="point-title">Ce que votre IA a relevé.</h2></div></div>
+        <ul className={s.briefList}>{portalBrief.map(item => <li key={item.portal}>
+          <div><strong>{item.portal}</strong><span>{item.text}</span></div>
+          <em className={toneClass[item.tone]}>{item.tag}</em>
+        </li>)}</ul>
+        <p className={s.briefFoot}><ShieldCheck size={16} aria-hidden="true" />Rien n’a été payé, déclaré ni signé.</p>
       </aside>
+    </div></section>
+
+    <section className={b.section} aria-labelledby="main-title"><div className={b.container}>
+      <div className={s.sectionHeading}><h2 id="main-title">Elle prépare.<br /><span>Vous décidez.</span></h2><p>Sur les portails officiels, votre IA consulte et prépare. Tout ce qui engage votre entreprise ou vos clients passe par vous.</p></div>
+      <div className={s.guard}>
+        <article className={s.guardDoes}>
+          <p className={s.panelLabel}>Ce que votre IA fait pour vous</p>
+          <ul>{portalDoes.map(x => <li key={x.title}><span className={s.guardCheck}><Check size={15} aria-hidden="true" /></span><div><strong>{x.title}</strong><span>{x.text}</span></div></li>)}</ul>
+        </article>
+        <article className={s.guardNever}>
+          <p className={s.panelLabel}>Jamais sans vous</p>
+          <ul>{portalNever.map(x => <li key={x.title}><span className={s.guardLock}><Lock size={15} aria-hidden="true" /></span><div><strong>{x.title}</strong><span>{x.text}</span></div></li>)}</ul>
+        </article>
+      </div>
+      <p className={s.guardNote}>Votre IA ne consulte que les pages que vous avez autorisées.</p>
     </div></section>
 
     <section id="portails" className={`${b.section} ${b.soft}`} aria-labelledby="portails-title"><div className={b.container}>
       <div className={s.sectionHeading}><h2 id="portails-title">Les portails<br /><span>que votre IA consulte.</span></h2><p>Pour une entreprise, avec ses propres accès. Pour un cabinet, avec les accès de ses clients, dans le cadre de son mandat.</p></div>
-      {portalGroups.map(group => <div key={group.id} className={s.portalGroup}>
-        <h3 className={s.groupTitle}>{group.title}</h3>
-        <div className={s.portals}>{group.items.map(p => <article key={p.name} className={s.portal}>
+      {portalGroups.map((group, i) => <div key={group.id} className={s.sheet}>
+        <div className={s.sheetHead}><span className={s.sheetNumber} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{group.title}</h3><p>{group.text}</p></div>
+        <ul className={s.sheetRows}>{group.items.map(p => <li key={p.name}>
           <h4>{p.name}</h4>
-          <p>{p.text}</p>
-          {p.limit && <p className={s.portalLimit}><strong>À savoir :</strong> {p.limit}</p>}
-        </article>)}</div>
+          <div><p>{p.text}</p>{p.limit && <p className={s.sheetLimit}><Lock size={14} aria-hidden="true" /><span>{p.limit}</span></p>}</div>
+        </li>)}</ul>
       </div>)}
     </div></section>
 
