@@ -6,7 +6,8 @@
  * - la page /connecteurs/ reste simple : avec API, on construit le connecteur ; sans API, Althoce sait quand
  *   même brancher le logiciel. Le détail se découvre en rendez-vous ;
  * - aucun statut (disponible, prêt, sur étude) sur le site : l'information ne concerne pas le client ;
- * - logos qui défilent par famille, chaque logo menant à sa page quand elle existe ;
+ * - un seul mur de logos sans cases (deux rangées qui défilent en sens inverse), familles en filtres ;
+ *   chaque logo mène à sa page quand elle existe (choix d'Espoir du 30/11/2026, après rejet des bandeaux empilés) ;
  * - seulement les logiciels difficiles à brancher : pas de solution qui a déjà un bon MCP (Stripe, Qonto…),
  *   ni bureautique, ni sources officielles, ni WhatsApp.
  * Logos : sites des éditeurs, ou Wikimedia Commons (Sage, ADP, PayFit), dans public/logos/connecteurs/.
@@ -21,17 +22,17 @@ export interface LogoItem {
   name: string;
   /** Logo dans public/logos/connecteurs/. Sans logo, le nom s'affiche en toutes lettres. */
   logo?: string;
-  /** Précision sous le logo (« Loop », « Paie »…). */
+  /** Petite légende, seulement pour distinguer deux variantes d'un même logo (« Loop », « Paie ») ou nommer un sigle. */
   caption?: string;
   href?: string;
 }
-export interface CatalogFamily { id: string; title: string; text: string; items: LogoItem[]; pages?: { label: string; href: string }[]; more?: string }
+export interface CatalogFamily { id: string; title: string; /** Libellé du filtre. */ short: string; text: string; items: LogoItem[]; pages?: { label: string; href: string }[]; more?: string }
 
 const L = (file: string) => `/logos/connecteurs/${file}`;
 
 export const catalogFamilies: CatalogFamily[] = [
   {
-    id: 'production-comptable', title: 'Production comptable',
+    id: 'production-comptable', title: 'Production comptable', short: 'Comptabilité',
     text: 'Votre IA travaille dans les dossiers : écritures, lettrage, révision, pièces.',
     items: [
       { name: 'Pennylane', logo: L('pennylane.svg'), href: '/connecteurs/pennylane/' },
@@ -47,8 +48,8 @@ export const catalogFamilies: CatalogFamily[] = [
       { name: 'Quadratus', href: '/connecteurs/quadratus-coala-indy/' },
       { name: 'Coala', href: '/connecteurs/quadratus-coala-indy/' },
       { name: 'Indy', logo: L('indy.webp'), href: '/connecteurs/quadratus-coala-indy/' },
-      { name: 'Horus', logo: L('horus.svg'), caption: 'Belgique' },
-      { name: 'Marosoft', caption: 'Maroc' },
+      { name: 'Horus', logo: L('horus.svg') },
+      { name: 'Marosoft' },
     ],
     pages: [
       { label: 'Pennylane', href: '/connecteurs/pennylane/' },
@@ -64,7 +65,7 @@ export const catalogFamilies: CatalogFamily[] = [
     ],
   },
   {
-    id: 'collecte', title: 'Pré-comptabilité, collecte, conformité',
+    id: 'collecte', title: 'Pré-comptabilité, collecte, conformité', short: 'Collecte',
     text: 'Les pièces, les relances et la conformité, sans ressaisie.',
     items: [
       { name: 'MEG', logo: L('rca.svg'), caption: 'MEG' },
@@ -78,7 +79,7 @@ export const catalogFamilies: CatalogFamily[] = [
     more: 'Un autre outil de collecte ou de pré-comptabilité ? Nous le branchons aussi.',
   },
   {
-    id: 'paie', title: 'Paie et social',
+    id: 'paie', title: 'Paie et social', short: 'Paie',
     text: 'Bulletins, salariés, absences et DSN, avec vos règles de validation.',
     items: [
       { name: 'ACD Paie', logo: L('acd.webp'), caption: 'Paie' },
@@ -91,19 +92,19 @@ export const catalogFamilies: CatalogFamily[] = [
     more: 'Un autre logiciel de paie ? Nous le branchons aussi.',
   },
   {
-    id: 'demarches', title: 'Démarches et portails officiels',
+    id: 'demarches', title: 'Démarches et portails officiels', short: 'Démarches officielles',
     text: 'Vos espaces officiels consultés chaque jour. Rien n’est payé, déclaré ni signé sans vous.',
     items: [
-      { name: 'Urssaf', logo: L('urssaf.svg'), caption: 'Cotisations', href: '/connecteurs/demarches-officielles/' },
-      { name: 'net-entreprises', logo: L('net-entreprises.webp'), caption: 'DSN', href: '/connecteurs/demarches-officielles/' },
-      { name: 'INPI', logo: L('inpi.svg'), caption: 'RNE et marques', href: '/connecteurs/demarches-officielles/' },
-      { name: 'impots.gouv', caption: 'Espace professionnel', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Facturation électronique', caption: 'Plateformes agréées', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Infogreffe', caption: 'Actes et comptes', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Juriactes', caption: 'Juridique', href: '/connecteurs/demarches-officielles/' },
-      { name: 'jedeclare', caption: 'Télédéclarations', href: '/connecteurs/demarches-officielles/' },
-      { name: 'JeSignExpert', caption: 'Signature', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Chorus Pro', caption: 'Factures publiques', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Urssaf', logo: L('urssaf.svg'), href: '/connecteurs/demarches-officielles/' },
+      { name: 'net-entreprises', logo: L('net-entreprises.webp'), href: '/connecteurs/demarches-officielles/' },
+      { name: 'INPI', logo: L('inpi.svg'), href: '/connecteurs/demarches-officielles/' },
+      { name: 'impots.gouv', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Facturation électronique', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Infogreffe', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Juriactes', href: '/connecteurs/demarches-officielles/' },
+      { name: 'jedeclare', href: '/connecteurs/demarches-officielles/' },
+      { name: 'JeSignExpert', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Chorus Pro', href: '/connecteurs/demarches-officielles/' },
     ],
     pages: [{ label: 'Démarches et portails officiels', href: '/connecteurs/demarches-officielles/' }],
   },

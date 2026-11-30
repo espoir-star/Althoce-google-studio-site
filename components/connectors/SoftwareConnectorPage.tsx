@@ -1,7 +1,8 @@
 import { ArrowDown, ArrowUpRight, BookOpen, FileSpreadsheet, Monitor, PenLine, ScanSearch, ShieldCheck, Link2 } from 'lucide-react';
 import { FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
-import { BrandMark, ConnectorPagesMarquee, SecuritySection, SurfacesSection } from './ConnectorBits';
+import { BrandMark } from './BrandMark';
+import { ConnectorPagesMarquee, SecuritySection, SurfacesSection } from './ConnectorBits';
 import { commonConnectorFaq, type SoftwareConnector } from '@/lib/connectors-software';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';

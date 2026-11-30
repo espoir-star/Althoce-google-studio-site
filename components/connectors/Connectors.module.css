@@ -155,19 +155,8 @@
 .marqueeTrack { display: flex; flex-shrink: 0; justify-content: space-around; gap: 14px; min-width: 100%; margin: 0; padding: 6px 14px 6px 0; list-style: none; animation: marquee var(--marquee-duration) linear infinite; }
 .marquee:hover .marqueeTrack, .marquee:focus-within .marqueeTrack { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-100%); } }
-.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 176px; height: 104px; padding: 16px 14px 12px; border: 1px solid #e4e9f2; border-radius: 16px; background: #fff; color: inherit; transition: border-color .2s, box-shadow .2s, transform .2s; }
-a.tile:hover { border-color: #9bb9ed; box-shadow: 0 14px 34px -22px #214d9666; transform: translateY(-2px); }
-a.tile:hover .brandLogo { opacity: 1; }
-a.tile:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
-.tileMark { display: flex; align-items: center; justify-content: center; height: 34px; }
-.tileName { font-size: 12px; font-weight: 550; color: #6b7280; line-height: 1.3; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Familles de logiciels */
-.familyRow { padding-block: 34px; border-top: 1px solid #e8edf4; }
-.familyRow:first-of-type { border-top: 0; padding-top: 6px; }
-.familyHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 32px; margin-bottom: 20px; }
-.familyHead h3 { font-size: 24px; }
-.familyHead p { font-size: 15px; max-width: 520px; }
 .familyPages { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
 .familyPages a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 1px solid #d5e0ef; border-radius: 999px; background: #f6f9fe; color: #1540b3; font-size: 13px; font-weight: 600; transition: border-color .2s, background .2s; }
 .familyPages a:hover { border-color: #9bb9ed; background: #fff; }
@@ -235,12 +224,11 @@ a.tile:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 @media (max-width: 1100px) { .otherCard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .otherCard > a { grid-column: 1 / -1; justify-self: start; } }
 @media (max-width: 900px) { .surfaces, .limitCover, .portals, .otherCard { grid-template-columns: minmax(0, 1fr); } .otherCard { gap: 22px; } }
 @media (max-width: 600px) {
-  .tile { width: 148px; height: 96px; }
   .brandLogo { height: 26px; max-width: 112px; }
   .wordmark { font-size: 16px; }
   .pageCard { width: 240px; }
-  .familyHead h3, .otherCard h3 { font-size: 21px; }
-  .familyHead p, .surfaces p, .portal p, .otherPoints li, .otherCard p { font-size: 16px; }
+  .otherCard h3 { font-size: 21px; }
+  .surfaces p, .portal p, .otherPoints li, .otherCard p { font-size: 16px; }
   .limitCover article, .portal, .surfaces article, .otherCard { padding: 22px; border-radius: 16px; }
   .apiCase { grid-template-columns: 46px 1fr; }
   .otherCard > a { width: 100%; }
@@ -249,7 +237,7 @@ a.tile:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
   .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .marqueeTrack { animation: none; }
   .marqueeTrack[aria-hidden="true"] { display: none; }
-  .tile, .pageCard, .brandLogo { transition: none; }
+  .pageCard, .brandLogo { transition: none; }
 }
 
 /* Cohérence avec le reste du site (30/11/2026) : angle signature des cartes (cf. Formation.module.css). */
@@ -261,8 +249,6 @@ a.tile:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 
 /* Marque typographique : deux lignes au plus, jamais de débordement */
 .wordmark { white-space: normal; max-width: 148px; font-size: 16px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.tileMark { height: 40px; }
-.tile { height: 110px; }
 
 /* « Utilisez-le là où vous travaillez » : vos logiciels, le connecteur, votre IA */
 .flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .75fr) minmax(0, 1fr); align-items: center; padding: 36px; background: #fff; border: 1px solid #e4e9f2; border-radius: 12px 42px 12px 12px; box-shadow: 0 24px 60px -38px #14376466; }
@@ -321,3 +307,42 @@ a.tile:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 @keyframes flowDashDown { to { background-position: 0 28px; } }
 @media (max-width: 600px) { .flow, .securityVisual { padding: 22px; border-radius: 10px 32px 10px 10px; } .centraleBand { padding: 20px; } .securityList p, .centraleText { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .flowLine { animation: none; } .centraleLink { transition: none; } }
+
+/* ---------- Mur de logos (option retenue le 30/11/2026) : sans cases, deux rangées en sens inverse ---------- */
+.wall { padding: 30px 0 34px; border: 1px solid #e4e9f2; border-radius: 12px 42px 12px 12px; background: linear-gradient(180deg, #fbfcff, #f4f7fc); }
+.wallFilters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-inline: 24px; }
+.wallFilters button { min-height: 40px; padding: 8px 18px; border: 1px solid #d5e0ef; border-radius: 999px; background: #fff; color: #283b57; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.wallFilters button:hover { border-color: #9bb9ed; }
+.wallFilters button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.wallFilters .filterOn { background: #101318; border-color: #101318; color: #fff; }
+.wallRows { display: grid; align-content: center; gap: 30px; min-height: 146px; margin-block: 36px 32px; }
+.wallRow .marqueeTrack { align-items: center; gap: 64px; padding: 6px 64px 6px 0; }
+.wallReverse .marqueeTrack { animation-direction: reverse; }
+.wallItem { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 58px; color: inherit; }
+.wallItem .brandLogo { height: 34px; max-width: 168px; opacity: .62; }
+.wallItem .wordmark { max-width: 190px; font-size: 21px; white-space: nowrap; display: block; color: #2f3747; opacity: .66; transition: opacity .2s; }
+.wallCaption { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #6b7280; line-height: 1; }
+a.wallItem:hover .brandLogo, a.wallItem:hover .wordmark { opacity: 1; }
+a.wallItem:hover .wallCaption { color: #2459bd; }
+a.wallItem:focus-visible { outline: 3px solid #2563eb; outline-offset: 6px; border-radius: 8px; }
+.wallFoot { padding-inline: 30px; text-align: center; }
+.wallText { font-size: 15px; margin-bottom: 14px !important; }
+.wallFoot .familyPages { justify-content: center; margin-top: 0; }
+.wallFoot .familyPages a { background: #fff; }
+.wallFoot .familyMore { margin-top: 0 !important; }
+.wall + .otherCard { margin-top: 24px; }
+@media (max-width: 600px) {
+  .wall { padding-block: 22px 26px; border-radius: 10px 32px 10px 10px; }
+  .wallFilters { justify-content: flex-start; padding-inline: 16px; }
+  .wallFilters button { padding-inline: 14px; font-size: 13px; }
+  .wallRows { gap: 22px; min-height: 138px; margin-block: 28px 26px; }
+  .wallRow .marqueeTrack { gap: 44px; padding-right: 44px; }
+  .wallItem .brandLogo { height: 28px; max-width: 132px; }
+  .wallItem .wordmark { font-size: 18px; }
+  .wallFoot { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wallRow { overflow: visible; }
+  .wallRow .marqueeTrack { flex-wrap: wrap; justify-content: center; min-width: 0; gap: 26px 40px; padding: 0 24px; }
+  .wallFilters button, .wallItem .wordmark { transition: none; }
+}

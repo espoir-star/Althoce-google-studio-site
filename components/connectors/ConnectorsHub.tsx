@@ -1,15 +1,16 @@
 import { ArrowDown, ArrowUpRight, Check, Puzzle, Unplug, UserCheck } from 'lucide-react';
 import { Breadcrumb, FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
-import { ConnectorPagesMarquee, LogoMarquee, SecuritySection, SurfacesSection } from './ConnectorBits';
-import { catalogFamilies, hubFaq } from '@/lib/connectors-catalog';
+import { ConnectorPagesMarquee, SecuritySection, SurfacesSection } from './ConnectorBits';
+import LogoWall from './LogoWall';
+import { hubFaq } from '@/lib/connectors-catalog';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
 
 /**
  * Page /connecteurs/ : volontairement simple (demande d'Espoir, 30/11/2026). Avec API, nous construisons le
- * connecteur ; sans API, Althoce sait quand même brancher le logiciel. Logos qui défilent par famille,
- * sans statut, et un seul bandeau bleu en fin de page (le pied de page n'ajoute pas le sien).
+ * connecteur ; sans API, Althoce sait quand même brancher le logiciel. Un seul mur de logos sans cases
+ * (familles en filtres), sans statut, et un seul bandeau bleu en fin de page (le pied de page n'ajoute pas le sien).
  */
 export default function ConnectorsHub() {
   return <main className={b.page}>
@@ -48,13 +49,7 @@ export default function ConnectorsHub() {
 
     <section id="catalogue" className={b.section} aria-labelledby="catalogue-title"><div className={b.container}>
       <div className={s.sectionHeading}><h2 id="catalogue-title">Voici quelques logiciels<br /><span>que nous avons déjà branchés.</span></h2><p>Le vôtre n’y est pas ? Il peut sans doute être branché aussi.</p></div>
-      {catalogFamilies.map(f => <div key={f.id} id={f.id} className={s.familyRow}>
-        <div className={s.familyHead}><h3>{f.title}</h3><p>{f.text}</p></div>
-        <LogoMarquee items={f.items} label={`Logiciels : ${f.title}`} />
-        {f.pages
-          ? <ul className={s.familyPages} aria-label={`Pages : ${f.title}`}>{f.pages.map(p => <li key={p.href}><a href={p.href}>{p.label}<ArrowUpRight size={14} aria-hidden="true" /></a></li>)}</ul>
-          : f.more && <p className={s.familyMore}>{f.more} <BookingLink connector="hub" placement={`famille_${f.id}`} className={s.familyMoreLink}>Parlons-en</BookingLink></p>}
-      </div>)}
+      <LogoWall />
       <article className={s.otherCard}>
         <div><h3>Et tous les autres logiciels.</h3><p>CRM, ERP, logiciel métier, outil interne, base de données… Votre famille de logiciels n’est pas dans la liste ? Elle peut sans doute être branchée aussi.</p></div>
         <ul className={s.otherPoints}>

@@ -1,29 +1,8 @@
 import { ArrowUpRight, Bot, Check, Fingerprint, History, KeyRound, LockKeyhole, Plug, ShieldCheck } from 'lucide-react';
-import type { LogoItem } from '@/lib/connectors-catalog';
+import { BrandMark } from './BrandMark';
 import { softwareConnectors } from '@/lib/connectors-software';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
-
-/** Logo d'éditeur en monochrome (même teinte pour tous), ou le nom quand il n'y a pas de logo exploitable. */
-export function BrandMark({ name, logo }: { name: string; logo?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return logo ? <img className={s.brandLogo} src={logo} alt="" loading="eager" decoding="async" /> : <span className={s.wordmark}>{name}</span>;
-}
-
-function LogoTile({ item, hidden }: { item: LogoItem; hidden?: boolean }) {
-  const inner = <><span className={s.tileMark}><BrandMark name={item.name} logo={item.logo} /></span><span className={s.tileName}>{item.logo ? (item.caption ?? item.name) : (item.caption ?? ' ')}</span></>;
-  return <li>{item.href
-    ? <a className={s.tile} href={item.href} aria-label={hidden ? undefined : `${item.name} : en savoir plus`} tabIndex={hidden ? -1 : undefined}>{inner}</a>
-    : <span className={s.tile}><span className={s.srOnly}>{item.name}</span>{inner}</span>}</li>;
-}
-
-/** Bandeau de logos qui défile en continu (pause au survol ; immobile si le visiteur réduit les animations). */
-export function LogoMarquee({ items, label, speed = 38 }: { items: LogoItem[]; label: string; speed?: number }) {
-  return <div className={s.marquee} role="region" aria-label={label} style={{ ['--marquee-duration' as string]: `${speed}s` }}>
-    <ul className={s.marqueeTrack}>{items.map(item => <LogoTile key={item.name} item={item} />)}</ul>
-    <ul className={s.marqueeTrack} aria-hidden="true">{items.map(item => <LogoTile key={item.name} item={item} hidden />)}</ul>
-  </div>;
-}
 
 /** Toutes les pages connecteurs, pour les propositions qui défilent en bas de page. */
 const connectorPages = [
