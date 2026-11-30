@@ -258,3 +258,66 @@ a.tile:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 .rightsIcons article .capIcon { margin-bottom: 4px; }
 .rightsIcons h3 { margin-top: 12px !important; }
 @media (max-width: 600px) { .permissionPanel, .otherCard, .limitCover article, .surfaces article, .rights article { border-radius: 10px 32px 10px 10px; } }
+
+/* Marque typographique : deux lignes au plus, jamais de débordement */
+.wordmark { white-space: normal; max-width: 148px; font-size: 16px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tileMark { height: 40px; }
+.tile { height: 110px; }
+
+/* « Utilisez-le là où vous travaillez » : vos logiciels, le connecteur, votre IA */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .75fr) minmax(0, 1fr); align-items: center; padding: 36px; background: #fff; border: 1px solid #e4e9f2; border-radius: 12px 42px 12px 12px; box-shadow: 0 24px 60px -38px #14376466; }
+.flowLabel { font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: #2459bd !important; margin-bottom: 14px !important; }
+.flowList { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.flowList li { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 16px; border: 1px solid #e4e9f2; border-radius: 12px; background: #f8fafd; }
+.flowList .brandLogo { height: 22px; max-width: 112px; }
+.flowList .flowMore { justify-content: center; border-style: dashed; background: #fff; color: #596a82; font-size: 14px; font-weight: 600; }
+.flowAi li { background: #fff; font-size: 15px; font-weight: 650; color: #101318; }
+.flowAi img { width: 22px; height: 22px; flex-shrink: 0; }
+.flowBot { display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; border-radius: 6px; background: #e5edfa; color: #2459bd; }
+.flowHub { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "l n r" ". t ."; align-items: center; padding-inline: 10px; }
+.flowHub .flowLine:first-child { grid-area: l; }
+.flowHub .flowLine:last-child { grid-area: r; }
+.flowLine { height: 2px; background: repeating-linear-gradient(90deg, #9bb9ed 0 8px, transparent 8px 14px); background-size: 28px 2px; animation: flowDash 1.4s linear infinite; }
+@keyframes flowDash { to { background-position: 28px 0; } }
+.flowNode { grid-area: n; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(135deg, #2563eb, #173e88); color: #fff; box-shadow: 0 14px 30px -12px #2563eb99, 0 0 0 8px #eaf1fc; }
+.flowNodeLabel { grid-area: t; justify-self: center; margin-top: 16px; font-size: 13px; font-weight: 650; color: #1540b3; white-space: nowrap; }
+
+/* La Centrale, en bandeau compact */
+.centraleBand { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; margin-top: 18px; padding: 20px 26px; border-radius: 12px 32px 12px 12px; background: linear-gradient(115deg, #0d1f3a, #173e88); }
+.centraleSign { font-size: 18px; font-weight: 650; letter-spacing: -.025em; color: #fff !important; white-space: nowrap; }
+.centraleSign span { margin-left: 6px; font-size: 13px; font-weight: 450; letter-spacing: 0; color: #a7c4fb; }
+.centraleText { font-size: 15px; line-height: 1.6; color: #dce8ff !important; }
+.centraleLink { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: #fff; color: #173e88; font-size: 14px; font-weight: 650; white-space: nowrap; transition: background .2s; }
+.centraleLink:hover { background: #eaf1fc; }
+.centraleLink:focus-visible { outline: 3px solid #a7c4fb; outline-offset: 3px; }
+
+/* Sécurité */
+.securityGrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
+.securityVisual { padding: 30px; border-radius: 12px 42px 12px 12px; background: linear-gradient(140deg, #0d1f3a, #173e88); color: #fff; box-shadow: 0 30px 70px -42px #0d1f3a; }
+.securityHead { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 650; }
+.securityHead span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #ffffff1f; color: #a7c4fb; }
+.securityVisual ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+.securityVisual li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid #ffffff1f; border-radius: 12px; background: #ffffff12; font-size: 15px; color: #fff; }
+.securityVisual li svg { flex-shrink: 0; color: #86efac; }
+.securityBadges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.securityBadges span { padding: 6px 12px; border-radius: 999px; background: #ffffff1a; color: #dce8ff; font-size: 12px; font-weight: 600; }
+.securityList { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 20px; }
+.securityList li { display: flex; gap: 16px; align-items: flex-start; }
+.securityList .capIcon { flex-shrink: 0; margin-bottom: 0; }
+.securityList h3 { font-size: 18px !important; }
+.securityList p { margin-top: 4px !important; font-size: 15px; }
+
+@media (max-width: 1100px) { .securityGrid { gap: 48px; } }
+@media (max-width: 900px) {
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 26px; }
+  .flowHub { grid-template-columns: 1fr; grid-template-areas: "l" "n" "t" "r"; justify-items: center; padding-block: 8px; }
+  .flowLine { width: 2px; height: 26px; background: repeating-linear-gradient(180deg, #9bb9ed 0 8px, transparent 8px 14px); background-size: 2px 28px; animation-name: flowDashDown; }
+  .flowNodeLabel { margin: 12px 0 4px; }
+  .centraleBand { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .centraleLink { justify-self: start; }
+  .securityGrid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .securityVisual { order: 2; }
+}
+@keyframes flowDashDown { to { background-position: 0 28px; } }
+@media (max-width: 600px) { .flow, .securityVisual { padding: 22px; border-radius: 10px 32px 10px 10px; } .centraleBand { padding: 20px; } .securityList p, .centraleText { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .flowLine { animation: none; } .centraleLink { transition: none; } }

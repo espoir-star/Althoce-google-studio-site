@@ -49,7 +49,7 @@ export const commonConnectorFaq = (short: string) => [
 
 export const softwareConnectors: SoftwareConnector[] = [
   {
-    slug: 'acd', logo: '/logos/connecteurs/acd.png', name: 'ACD (i-Suite)', short: 'ACD',
+    slug: 'acd', logo: '/logos/connecteurs/acd.webp', name: 'ACD (i-Suite)', short: 'ACD',
     h1: 'Votre IA branchée sur ACD.', h1Span: 'Vos dossiers i-Suite, en lecture et en écriture.',
     lead: 'Le connecteur Althoce relie votre IA aux dossiers ACD du cabinet : balances, grands livres, journaux, tiers, GED et DSN. Elle prépare les écritures et dépose les documents en GED. Vous validez avant chaque envoi.',
     metaTitle: 'Connecteur ACD (i-Suite) pour votre IA : lecture et écriture',
@@ -236,7 +236,7 @@ export const softwareConnectors: SoftwareConnector[] = [
     ],
   },
   {
-    slug: 'quadratus-coala-indy', logo: '/logos/connecteurs/indy.png', name: 'Quadratus · Coala · Indy', short: 'le logiciel',
+    slug: 'quadratus-coala-indy', logo: '/logos/connecteurs/indy.webp', name: 'Quadratus · Coala · Indy', short: 'le logiciel',
     h1: 'Quadratus, Coala, Indy.', h1Span: 'Votre IA branchée quand même.',
     lead: 'Ces logiciels n’ouvrent pas d’API aux éditeurs tiers. Votre IA peut quand même lire votre comptabilité et travailler dans le logiciel, avec vous.',
     metaTitle: 'Quadratus, Coala, Indy et IA : branchés même sans API',

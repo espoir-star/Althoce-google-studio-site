@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight, BookOpen, FileSpreadsheet, Monitor, PenLine, ScanSearch, ShieldCheck, Link2 } from 'lucide-react';
 import { FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
-import { BrandMark, ConnectorPagesMarquee, RightsSection, SurfacesSection } from './ConnectorBits';
+import { BrandMark, ConnectorPagesMarquee, SecuritySection, SurfacesSection } from './ConnectorBits';
 import { commonConnectorFaq, type SoftwareConnector } from '@/lib/connectors-software';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
@@ -67,7 +67,7 @@ export default function SoftwareConnectorPage({ connector: c }: { connector: Sof
     </div></section>
 
     <SurfacesSection soft />
-    <RightsSection />
+    <SecuritySection />
     <ConnectorPagesMarquee current={c.slug} soft />
 
     <FaqSection id={`faq-${c.slug}`} title={`Vos questions sur le connecteur ${c.name}.`} description="Des réponses courtes pour décider." items={faq} showContactLink={false} />

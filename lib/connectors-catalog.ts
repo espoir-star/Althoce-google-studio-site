@@ -10,7 +10,8 @@
  * - seulement les logiciels difficiles à brancher : pas de solution qui a déjà un bon MCP (Stripe, Qonto…),
  *   ni bureautique, ni sources officielles, ni WhatsApp.
  * Logos : sites des éditeurs, ou Wikimedia Commons (Sage, ADP, PayFit), dans public/logos/connecteurs/.
- * Pas de logo pour les portails publics (bloc Marianne réservé à l'État) : le nom s'affiche à la place.
+ * Portails : logos Urssaf, net-entreprises et INPI (mot « inpi » isolé, sans le bloc Marianne). Les autres n'ont pas de logo
+ * exploitable hors bloc Marianne (ou leur site bloque l'accès) : marque typographique à la place.
  */
 
 /** Là où le connecteur s'utilise (demande d'Espoir, 30/11/2026). */
@@ -34,7 +35,7 @@ export const catalogFamilies: CatalogFamily[] = [
     text: 'Votre IA travaille dans les dossiers : écritures, lettrage, révision, pièces.',
     items: [
       { name: 'Pennylane', logo: L('pennylane.svg'), href: '/connecteurs/pennylane/' },
-      { name: 'ACD', logo: L('acd.png'), caption: 'i-Suite', href: '/connecteurs/acd/' },
+      { name: 'ACD', logo: L('acd.webp'), caption: 'i-Suite', href: '/connecteurs/acd/' },
       { name: 'MyUnisoft', logo: L('myunisoft.svg'), href: '/connecteurs/myunisoft/' },
       { name: 'Cegid Loop', logo: L('cegid.svg'), caption: 'Loop', href: '/connecteurs/cegid-loop/' },
       { name: 'Cegid Quadra', logo: L('cegid.svg'), caption: 'Quadra', href: '/connecteurs/cegid-quadra/' },
@@ -42,10 +43,10 @@ export const catalogFamilies: CatalogFamily[] = [
       { name: 'Inqom', logo: L('inqom.svg'), href: '/connecteurs/inqom/' },
       { name: 'Tiime', logo: L('tiime.svg'), href: '/connecteurs/tiime/' },
       { name: 'Isacompta', logo: L('agiris.svg'), caption: 'Isacompta', href: '/connecteurs/isacompta/' },
-      { name: 'Fulll', logo: L('fulll.png'), href: '/connecteurs/isacompta/' },
+      { name: 'Fulll', logo: L('fulll.webp'), href: '/connecteurs/isacompta/' },
       { name: 'Quadratus', href: '/connecteurs/quadratus-coala-indy/' },
       { name: 'Coala', href: '/connecteurs/quadratus-coala-indy/' },
-      { name: 'Indy', logo: L('indy.png'), href: '/connecteurs/quadratus-coala-indy/' },
+      { name: 'Indy', logo: L('indy.webp'), href: '/connecteurs/quadratus-coala-indy/' },
       { name: 'Horus', logo: L('horus.svg'), caption: 'Belgique' },
       { name: 'Marosoft', caption: 'Maroc' },
     ],
@@ -80,12 +81,12 @@ export const catalogFamilies: CatalogFamily[] = [
     id: 'paie', title: 'Paie et social',
     text: 'Bulletins, salariés, absences et DSN, avec vos règles de validation.',
     items: [
-      { name: 'ACD Paie', logo: L('acd.png'), caption: 'Paie' },
+      { name: 'ACD Paie', logo: L('acd.webp'), caption: 'Paie' },
       { name: 'Silae', logo: L('silae.svg') },
-      { name: 'PayFit', logo: L('payfit.png') },
-      { name: 'OpenPaye', logo: L('openpaye.png') },
-      { name: 'ADP', logo: L('adp.png') },
-      { name: 'Nibelis', logo: L('nibelis.png') },
+      { name: 'PayFit', logo: L('payfit.webp') },
+      { name: 'OpenPaye', logo: L('openpaye.webp') },
+      { name: 'ADP', logo: L('adp.webp') },
+      { name: 'Nibelis', logo: L('nibelis.webp') },
     ],
     more: 'Un autre logiciel de paie ? Nous le branchons aussi.',
   },
@@ -93,16 +94,16 @@ export const catalogFamilies: CatalogFamily[] = [
     id: 'demarches', title: 'Démarches et portails officiels',
     text: 'Vos espaces officiels consultés chaque jour. Rien n’est payé, déclaré ni signé sans vous.',
     items: [
-      { name: 'impots.gouv', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Urssaf', href: '/connecteurs/demarches-officielles/' },
-      { name: 'net-entreprises', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Facturation électronique', href: '/connecteurs/demarches-officielles/' },
-      { name: 'INPI', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Infogreffe', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Juriactes', href: '/connecteurs/demarches-officielles/' },
-      { name: 'jedeclare', href: '/connecteurs/demarches-officielles/' },
-      { name: 'JeSignExpert', href: '/connecteurs/demarches-officielles/' },
-      { name: 'Chorus Pro', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Urssaf', logo: L('urssaf.svg'), caption: 'Cotisations', href: '/connecteurs/demarches-officielles/' },
+      { name: 'net-entreprises', logo: L('net-entreprises.webp'), caption: 'DSN', href: '/connecteurs/demarches-officielles/' },
+      { name: 'INPI', logo: L('inpi.svg'), caption: 'RNE et marques', href: '/connecteurs/demarches-officielles/' },
+      { name: 'impots.gouv', caption: 'Espace professionnel', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Facturation électronique', caption: 'Plateformes agréées', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Infogreffe', caption: 'Actes et comptes', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Juriactes', caption: 'Juridique', href: '/connecteurs/demarches-officielles/' },
+      { name: 'jedeclare', caption: 'Télédéclarations', href: '/connecteurs/demarches-officielles/' },
+      { name: 'JeSignExpert', caption: 'Signature', href: '/connecteurs/demarches-officielles/' },
+      { name: 'Chorus Pro', caption: 'Factures publiques', href: '/connecteurs/demarches-officielles/' },
     ],
     pages: [{ label: 'Démarches et portails officiels', href: '/connecteurs/demarches-officielles/' }],
   },

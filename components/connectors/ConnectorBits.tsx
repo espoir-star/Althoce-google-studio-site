@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Bot, LayoutGrid, MapPin, MessagesSquare, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Bot, Check, Fingerprint, History, KeyRound, LockKeyhole, Plug, ShieldCheck } from 'lucide-react';
 import type { LogoItem } from '@/lib/connectors-catalog';
 import { softwareConnectors } from '@/lib/connectors-software';
 import b from '../brand/Brand.module.css';
@@ -7,7 +7,7 @@ import s from './Connectors.module.css';
 /** Logo d'éditeur en monochrome (même teinte pour tous), ou le nom quand il n'y a pas de logo exploitable. */
 export function BrandMark({ name, logo }: { name: string; logo?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return logo ? <img className={s.brandLogo} src={logo} alt="" loading="lazy" decoding="async" /> : <span className={s.wordmark}>{name}</span>;
+  return logo ? <img className={s.brandLogo} src={logo} alt="" loading="eager" decoding="async" /> : <span className={s.wordmark}>{name}</span>;
 }
 
 function LogoTile({ item, hidden }: { item: LogoItem; hidden?: boolean }) {
@@ -54,26 +54,75 @@ export function ConnectorPagesMarquee({ current, soft = false }: { current?: str
   </div></section>;
 }
 
-/** Où s'utilise un connecteur : l'IA du client, La Centrale ou toute autre IA agentique. */
+/** Où s'utilise un connecteur : vos logiciels, le connecteur Althoce, puis votre IA ; La Centrale en bandeau compact. */
+const flowSoftware = [
+  { name: 'Pennylane', logo: '/logos/connecteurs/pennylane.svg' },
+  { name: 'ACD', logo: '/logos/connecteurs/acd.webp' },
+  { name: 'Sage', logo: '/logos/connecteurs/sage.svg' },
+];
+const flowAi = [
+  { name: 'Claude', logo: '/logos/claude.svg' },
+  { name: 'ChatGPT', logo: '/logos/chatgpt.svg' },
+  { name: 'Copilot', logo: '/logos/copilot.svg' },
+];
+
 export function SurfacesSection({ id = 'utiliser', soft = false }: { id?: string; soft?: boolean }) {
   return <section className={`${b.section} ${soft ? b.soft : ''}`} aria-labelledby={`${id}-title`}><div className={b.container}>
-    <div className={s.sectionHeading}><h2 id={`${id}-title`}>Utilisez-le<br /><span>là où vous travaillez.</span></h2><p>Le même connecteur s’utilise depuis l’IA de vos équipes, depuis La Centrale ou depuis votre solution d’IA agentique.</p></div>
-    <div className={s.surfaces}>
-      <article><span className={s.capIcon}><MessagesSquare size={22} aria-hidden="true" /></span><h3>Dans votre IA</h3><p>Le connecteur s’ajoute à l’IA que vos équipes utilisent déjà.</p><ul className={s.aiTools} aria-label="IA compatibles"><li>Claude</li><li>ChatGPT</li><li>Copilot</li></ul></article>
-      <article className={s.surfaceMain}><span className={s.capIcon}><LayoutGrid size={22} aria-hidden="true" /></span><h3>Dans La Centrale</h3><p>La plateforme IA d’Althoce réunit vos agents, vos connecteurs, vos accès et vos règles au même endroit.</p><a className={s.inlineLink} href="/ia-souveraine/">Découvrir La Centrale<ArrowUpRight size={16} aria-hidden="true" /></a></article>
-      <article><span className={s.capIcon}><Bot size={22} aria-hidden="true" /></span><h3>Dans toute autre IA agentique</h3><p>Votre plateforme d’agents accepte les connecteurs standard ? Le nôtre s’y branche aussi.</p></article>
+    <div className={s.sectionHeading}><h2 id={`${id}-title`}>Utilisez-le<br /><span>là où vous travaillez.</span></h2><p>Un même connecteur relie vos logiciels à l’IA de vos équipes : Claude, ChatGPT, Copilot ou toute autre IA agentique.</p></div>
+    <div className={s.flow}>
+      <div className={s.flowCol}>
+        <p className={s.flowLabel}>Vos logiciels</p>
+        <ul className={s.flowList}>
+          {flowSoftware.map(x => <li key={x.name}><BrandMark name={x.name} logo={x.logo} /></li>)}
+          <li className={s.flowMore}>Et les vôtres</li>
+        </ul>
+      </div>
+      <div className={s.flowHub} aria-hidden="true">
+        <span className={s.flowLine} />
+        <span className={s.flowNode}><Plug size={22} /></span>
+        <span className={s.flowNodeLabel}>Connecteur Althoce</span>
+        <span className={s.flowLine} />
+      </div>
+      <div className={s.flowCol}>
+        <p className={s.flowLabel}>Votre IA</p>
+        <ul className={`${s.flowList} ${s.flowAi}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {flowAi.map(x => <li key={x.name}><img src={x.logo} alt="" width={22} height={22} /><span>{x.name}</span></li>)}
+          <li><span className={s.flowBot}><Bot size={16} aria-hidden="true" /></span><span>Autres IA agentiques</span></li>
+        </ul>
+      </div>
+    </div>
+    <div className={s.centraleBand}>
+      <p className={s.centraleSign}>La Centrale <span>by Althoce</span></p>
+      <p className={s.centraleText}>Vous préférez tout réunir ? Le connecteur fonctionne aussi dans La Centrale, la plateforme IA d’Althoce : vos agents, vos accès et vos règles au même endroit.</p>
+      <a className={s.centraleLink} href="/ia-souveraine/">Découvrir La Centrale<ArrowUpRight size={16} aria-hidden="true" /></a>
     </div>
   </div></section>;
 }
 
-/** Vos données et vos droits, commun aux pages connecteurs. */
-export function RightsSection({ soft = false }: { soft?: boolean }) {
-  return <section className={`${b.section} ${soft ? b.soft : ''}`} aria-labelledby="donnees-title"><div className={b.container}>
-    <div className={s.sectionHeading}><h2 id="donnees-title">Vos données<br /><span>et vos droits.</span></h2><p>Vous gardez la main sur ce que l’IA voit et sur ce qu’elle fait.</p></div>
-    <div className={s.rights}>
-      <article><ShieldCheck size={24} aria-hidden="true" /><h3>L’accès que vous donnez</h3><p>Votre IA ne voit et ne fait que ce que votre accès permet. Chaque action se règle : autorisée, soumise à votre accord, ou bloquée.</p></article>
-      <article><BookOpen size={24} aria-hidden="true" /><h3>Des données personnelles&nbsp;?</h3><p>Nous conseillons une offre professionnelle de votre IA, avec un contrat de traitement des données. Claude Team en fait partie.</p></article>
-      <article><MapPin size={24} aria-hidden="true" /><h3>Tout doit rester chez vous&nbsp;?</h3><p>Avec La Centrale, vos agents et vos connecteurs fonctionnent sur une plateforme installée en France ou sur vos serveurs.</p><a className={s.inlineLink} href="/ia-souveraine/">Découvrir La Centrale</a></article>
+/** Sécurité du connecteur, sans jargon : installé dans un environnement sécurisé, accès limités, actions tracées. */
+const securityPoints = [
+  { icon: LockKeyhole, title: 'Installé dans un environnement sécurisé', text: 'Le connecteur s’installe en local, sur vos serveurs, ou sur un serveur hébergé en France. Vous choisissez.' },
+  { icon: KeyRound, title: 'Seulement ce que vous ouvrez', text: 'Votre IA n’accède qu’aux logiciels et aux données que vous autorisez, avec un accès par personne.' },
+  { icon: History, title: 'Chaque action est tracée', text: 'Vous savez qui a demandé quoi, et ce que l’IA a fait dans vos logiciels.' },
+  { icon: Fingerprint, title: 'Rien ne part sans vous', text: 'Écritures, envois, dépôts : votre accord est requis. Les codes de double authentification restent entre vos mains.' },
+];
+
+export function SecuritySection({ soft = false }: { soft?: boolean }) {
+  return <section className={`${b.section} ${soft ? b.soft : ''}`} aria-labelledby="securite-title"><div className={`${b.container} ${s.securityGrid}`}>
+    <div className={s.securityVisual} aria-hidden="true">
+      <div className={s.securityHead}><span><ShieldCheck size={18} /></span>Votre environnement</div>
+      <ul>
+        <li><Check size={16} />Vos logiciels</li>
+        <li><Check size={16} />Le connecteur Althoce</li>
+        <li><Check size={16} />Vos règles d’accès</li>
+      </ul>
+      <div className={s.securityBadges}><span>Sécurisé</span><span>Réservé à votre entreprise</span></div>
+    </div>
+    <div>
+      <h2 id="securite-title">Vos données<br /><span>restent chez vous.</span></h2>
+      <p className={b.lead}>La sécurité passe avant tout. Le connecteur travaille dans un environnement sécurisé, avec vos règles.</p>
+      <ul className={s.securityList}>{securityPoints.map(({ icon: Icon, title, text }) => <li key={title}><span className={s.capIcon}><Icon size={20} aria-hidden="true" /></span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul>
     </div>
   </div></section>;
 }

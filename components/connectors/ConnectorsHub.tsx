@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowUpRight, Check, Puzzle, ShieldCheck, Unplug, UserCheck } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Puzzle, Unplug, UserCheck } from 'lucide-react';
 import { Breadcrumb, FaqSection } from '../brand/Sections';
 import { BookingLink } from './BookingLink';
-import { ConnectorPagesMarquee, LogoMarquee, SurfacesSection } from './ConnectorBits';
+import { ConnectorPagesMarquee, LogoMarquee, SecuritySection, SurfacesSection } from './ConnectorBits';
 import { catalogFamilies, hubFaq } from '@/lib/connectors-catalog';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
@@ -40,13 +40,14 @@ export default function ConnectorsHub() {
         <article><span className={s.capIcon}><Unplug size={22} aria-hidden="true" /></span><h3>Sans API</h3><p>Logiciel fermé, installé sur vos postes ou utilisé à distance : n’ayez pas peur, nous savons le brancher quand même.</p></article>
         <article><span className={s.capIcon}><UserCheck size={22} aria-hidden="true" /></span><h3>Mis en place avec vous</h3><p>Un conseiller Althoce regarde vos outils, choisit la bonne voie et branche le connecteur avec vous.</p></article>
       </div>
-      <div className={s.validation}><ShieldCheck size={28} aria-hidden="true" /><div><h3>Vous gardez la main.</h3><p>Votre IA propose, vous validez. Chaque action se règle : autorisée, soumise à votre accord, ou bloquée. Sur les portails officiels, elle ne paie, ne déclare et ne signe jamais sans vous.</p></div></div>
     </div></section>
 
-    <SurfacesSection />
+    <SecuritySection />
 
-    <section id="catalogue" className={`${b.section} ${b.soft}`} aria-labelledby="catalogue-title"><div className={b.container}>
-      <div className={s.sectionHeading}><h2 id="catalogue-title">Les logiciels<br /><span>que nous branchons.</span></h2><p>Cliquez sur un logo pour voir ce que votre IA peut faire dans le logiciel. Le vôtre n’y est pas ? Il peut sans doute être branché aussi.</p></div>
+    <SurfacesSection soft />
+
+    <section id="catalogue" className={b.section} aria-labelledby="catalogue-title"><div className={b.container}>
+      <div className={s.sectionHeading}><h2 id="catalogue-title">Voici quelques logiciels<br /><span>que nous avons déjà branchés.</span></h2><p>Le vôtre n’y est pas ? Il peut sans doute être branché aussi.</p></div>
       {catalogFamilies.map(f => <div key={f.id} id={f.id} className={s.familyRow}>
         <div className={s.familyHead}><h3>{f.title}</h3><p>{f.text}</p></div>
         <LogoMarquee items={f.items} label={`Logiciels : ${f.title}`} />
@@ -66,7 +67,7 @@ export default function ConnectorsHub() {
       <p className={s.brandNote}>Les noms et logos cités appartiennent à leurs éditeurs. Althoce n’est affilié à aucun de ces éditeurs.</p>
     </div></section>
 
-    <ConnectorPagesMarquee />
+    <ConnectorPagesMarquee soft />
 
     <FaqSection id="faq-connecteurs" title="Vos questions sur les connecteurs." description="L’essentiel avant de brancher votre IA sur vos outils." items={hubFaq} showContactLink={false} />
 
