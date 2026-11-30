@@ -132,3 +132,245 @@
 .cgvArticle a, .cgvContact a { color: #2459bd; text-decoration: underline !important; text-underline-offset: 3px; }
 .cgvContact { margin-top: 44px !important; padding-top: 24px; border-top: 1px solid #e4e9f2; font-size: 15px; }
 @media (max-width: 600px) { .cgv { padding-block: 92px 52px; } .cgvInner { width: calc(100% - 40px); } .cgvArticle h2 { font-size: 21px !important; } .cgvArticle p { font-size: 16px; } }
+
+/* ---------- Catalogue des connecteurs (30/11/2026) ---------- */
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
+.heroActions .heroLink { margin-top: 0; }
+
+/* Panneau « votre logiciel a-t-il une API ? » */
+.apiCase { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding-block: 18px; border-top: 1px solid #e4e9f2; }
+.apiCase:first-of-type { margin-top: 18px; }
+.apiCase p { font-size: 15px; line-height: 1.6; color: #283b57 !important; }
+.apiCase strong { color: #101318; }
+.apiYes, .apiNo { display: grid; place-items: center; height: 32px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.apiYes { background: #e5edfc; color: #1540b3; }
+.apiNo { background: #173e88; color: #fff; }
+
+/* Logos : monochromes, même teinte pour tous les éditeurs */
+.brandLogo { display: block; height: 30px; width: auto; max-width: 132px; object-fit: contain; filter: brightness(0); opacity: .74; transition: opacity .2s; }
+.wordmark { display: block; font-size: 18px; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; color: #2f3747; text-align: center; white-space: nowrap; }
+
+/* Bandeau défilant */
+.marquee { --marquee-duration: 38s; display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.marqueeTrack { display: flex; flex-shrink: 0; justify-content: space-around; gap: 14px; min-width: 100%; margin: 0; padding: 6px 14px 6px 0; list-style: none; animation: marquee var(--marquee-duration) linear infinite; }
+.marquee:hover .marqueeTrack, .marquee:focus-within .marqueeTrack { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+
+/* Familles de logiciels */
+.familyPages { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.familyPages a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 1px solid #d5e0ef; border-radius: 999px; background: #f6f9fe; color: #1540b3; font-size: 13px; font-weight: 600; transition: border-color .2s, background .2s; }
+.familyPages a:hover { border-color: #9bb9ed; background: #fff; }
+.familyMore { margin-top: 18px !important; font-size: 14px; color: #555d69; }
+.familyMoreLink { color: #2459bd; font-weight: 650; text-decoration: underline !important; text-underline-offset: 4px; }
+
+/* Autres logiciels */
+.otherCard { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 40px; align-items: center; margin-top: 30px; padding: 34px; border-radius: 20px; background: linear-gradient(120deg, #e9f1ff, #f8faff); border: 1px solid #cfddf3; }
+.otherCard h3 { font-size: 24px; }
+.otherCard p { margin-top: 10px !important; font-size: 15px; max-width: 520px; }
+.otherPoints { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.otherPoints li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #283b57; }
+.otherPoints svg { flex-shrink: 0; margin-top: 3px; color: #2563eb; }
+.brandNote { margin-top: 22px !important; font-size: 13px; color: #596a82 !important; }
+
+/* Propositions de pages qui défilent */
+.pagesMarquee .marqueeTrack { justify-content: flex-start; gap: 18px; padding-right: 18px; }
+.pageCard { display: flex; flex-direction: column; align-items: flex-start; width: 272px; min-height: 212px; padding: 24px; border: 1px solid #e4e9f2; border-radius: 18px; background: #fff; color: #101318; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.pageCard:hover { border-color: #9bb9ed; box-shadow: 0 18px 40px -26px #214d9666; transform: translateY(-2px); }
+.pageCard:hover .brandLogo { opacity: 1; }
+.pageCard:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.pageCardMark { display: flex; align-items: center; height: 34px; }
+.pageCardMark .wordmark { text-align: left; }
+.pageCard strong { margin-top: 16px; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
+.pageCardText { margin-top: 6px; font-size: 14px; line-height: 1.55; color: #555d69; }
+.pageCardMore { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; color: #2459bd; font-size: 13px; font-weight: 650; }
+.allLink { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 18px; color: #2459bd; font-size: 14px; font-weight: 650; }
+.allLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Logo dans l'encadré « En bref » */
+.panelBrand { display: flex; align-items: center; height: 40px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid #e4e9f2; box-sizing: content-box; }
+.panelBrand .brandLogo { height: 34px; max-width: 170px; opacity: .85; }
+.panelBrand .wordmark { font-size: 22px; text-align: left; }
+
+/* Où l'utiliser */
+.surfaces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.surfaces article { display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 1px solid #e4e9f2; border-radius: 16px; padding: 26px; }
+.surfaces h3 { font-size: 20px !important; }
+.surfaces p { margin-top: 10px !important; font-size: 15px; }
+.surfaces .aiTools { margin-top: 16px; }
+.surfaceMain { border-color: #2563eb !important; box-shadow: 0 0 0 1px #2563eb, 0 18px 50px #2563eb14; }
+
+/* Ce que le logiciel ne permet pas / ce que nous faisons */
+.limitCover { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.limitCover article { padding: 30px; border-radius: 20px; border: 1px solid #e4e9f2; background: #fff; }
+.limitCover article p:last-child { margin-top: 12px !important; font-size: 16px; line-height: 1.75; color: #283b57; }
+.limitCover article + article { background: #173e88; border-color: #173e88; }
+.limitCover article + article .panelLabel { color: #a7c4fb !important; }
+.limitCover article + article p:last-child { color: #fff; }
+.capText { margin-top: 14px !important; font-size: 16px; line-height: 1.75; color: #fff !important; }
+
+/* Démarches officielles */
+.guardrails li { flex-direction: column; align-items: flex-start !important; gap: 4px !important; }
+.guardrails li strong { padding: 0 !important; font-size: 15px !important; color: #101318; background: none !important; }
+.guardrails li span { font-size: 14px; color: #555d69; }
+.portalGroup + .portalGroup { margin-top: 44px; }
+.groupTitle { font-size: 20px !important; margin-bottom: 18px !important; }
+.portals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.portal { display: flex; flex-direction: column; background: #fff; border: 1px solid #e4e9f2; border-radius: 16px; padding: 26px; }
+.portal h4 { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.35; letter-spacing: -.02em; color: #101318; }
+.portal p { margin-top: 10px !important; font-size: 15px; }
+.portal .portalLimit { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid #eef1f6; font-size: 14px; color: #4b5563; }
+.portalLimit strong { color: #1540b3; }
+
+@media (max-width: 1100px) { .otherCard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .otherCard > a { grid-column: 1 / -1; justify-self: start; } }
+@media (max-width: 900px) { .surfaces, .limitCover, .portals, .otherCard { grid-template-columns: minmax(0, 1fr); } .otherCard { gap: 22px; } }
+@media (max-width: 600px) {
+  .brandLogo { height: 26px; max-width: 112px; }
+  .wordmark { font-size: 16px; }
+  .pageCard { width: 240px; }
+  .otherCard h3 { font-size: 21px; }
+  .surfaces p, .portal p, .otherPoints li, .otherCard p { font-size: 16px; }
+  .limitCover article, .portal, .surfaces article, .otherCard { padding: 22px; border-radius: 16px; }
+  .apiCase { grid-template-columns: 46px 1fr; }
+  .otherCard > a { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marqueeTrack { animation: none; }
+  .marqueeTrack[aria-hidden="true"] { display: none; }
+  .pageCard, .brandLogo { transition: none; }
+}
+
+/* Cohérence avec le reste du site (30/11/2026) : angle signature des cartes (cf. Formation.module.css). */
+.permissionPanel, .otherCard, .limitCover article, .surfaces article, .rights article { border-radius: 12px 42px 12px 12px; }
+.pageCard { border-radius: 12px 32px 12px 12px; }
+.rightsIcons article .capIcon { margin-bottom: 4px; }
+.rightsIcons h3 { margin-top: 12px !important; }
+@media (max-width: 600px) { .permissionPanel, .otherCard, .limitCover article, .surfaces article, .rights article { border-radius: 10px 32px 10px 10px; } }
+
+/* Marque typographique : deux lignes au plus, jamais de débordement */
+.wordmark { white-space: normal; max-width: 148px; font-size: 16px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* « Utilisez-le là où vous travaillez » : une ligne par logiciel vers le connecteur, une ligne par IA en sortie */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .85fr) minmax(0, 1fr); grid-template-areas: "lin . lout" "in hub out"; align-items: center; padding: 34px 36px 38px; background: #fff; border: 1px solid #e4e9f2; border-radius: 12px 42px 12px 12px; box-shadow: 0 24px 60px -38px #14376466; }
+.flowLabel { font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: #2459bd !important; margin-bottom: 16px !important; }
+.flowLabelIn { grid-area: lin; }
+.flowLabelOut { grid-area: lout; }
+.flowList { list-style: none; margin: 0; padding: 0; display: grid; align-content: center; height: var(--flow-h); }
+.flowIn { grid-area: in; gap: var(--in-gap); }
+.flowOut { grid-area: out; gap: var(--out-gap); }
+.flowList li { position: relative; display: flex; align-items: center; gap: 12px; padding: 0 16px; border: 1px solid #e4e9f2; border-radius: 12px; background: #fff; }
+.flowIn li { height: var(--in-h); justify-content: space-between; background: #f8fafd; }
+.flowOut li { height: var(--out-h); font-size: 16px; font-weight: 650; color: #101318; box-shadow: 0 10px 26px -20px #14376480; }
+.flowList li::after { content: ''; position: absolute; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #2563eb; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #c9d9f5; }
+.flowIn li::after { right: -5px; }
+.flowOut li::after { left: -5px; }
+.flowList .brandLogo { height: 19px; max-width: 104px; }
+.flowKind { font-size: 12px; font-weight: 550; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flowList .flowMore { border-style: dashed; background: #fff; color: #283b57; font-size: 14px; font-weight: 650; }
+.flowOut img { width: 24px; height: 24px; flex-shrink: 0; }
+.flowBot { display: grid; place-items: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 7px; background: #e5edfa; color: #2459bd; }
+.flowHub { grid-area: hub; position: relative; height: var(--flow-h); }
+.flowSvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flowSvg path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.flowTrack { stroke: #d5e0ef; stroke-width: 1.5; }
+.flowPulse { stroke: #2563eb; stroke-width: 2; stroke-dasharray: 14 150; animation: flowPulse 3.2s linear infinite; }
+@keyframes flowPulse { from { stroke-dashoffset: 164; } to { stroke-dashoffset: 0; } }
+.flowLine { display: none; }
+.flowNode { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 22px; background: linear-gradient(135deg, #2563eb, #173e88); color: #fff; box-shadow: 0 16px 34px -12px #2563eb99, 0 0 0 9px #fff, 0 0 0 10px #dbe6f8; }
+.flowNodeLabel { position: absolute; left: 50%; top: calc(50% + 58px); transform: translateX(-50%); padding: 4px 12px; border-radius: 999px; background: #eff4fe; font-size: 13px; font-weight: 650; color: #1540b3; white-space: nowrap; }
+
+/* La Centrale, en bandeau compact */
+.centraleBand { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; margin-top: 18px; padding: 20px 26px; border-radius: 12px 32px 12px 12px; background: linear-gradient(115deg, #0d1f3a, #173e88); }
+.centraleSign { font-size: 18px; font-weight: 650; letter-spacing: -.025em; color: #fff !important; white-space: nowrap; }
+.centraleSign span { margin-left: 6px; font-size: 13px; font-weight: 450; letter-spacing: 0; color: #a7c4fb; }
+.centraleText { font-size: 15px; line-height: 1.6; color: #dce8ff !important; }
+.centraleLink { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: #fff; color: #173e88; font-size: 14px; font-weight: 650; white-space: nowrap; transition: background .2s; }
+.centraleLink:hover { background: #eaf1fc; }
+.centraleLink:focus-visible { outline: 3px solid #a7c4fb; outline-offset: 3px; }
+
+/* Sécurité */
+.securityGrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
+.securityVisual { padding: 30px; border-radius: 12px 42px 12px 12px; background: linear-gradient(140deg, #0d1f3a, #173e88); color: #fff; box-shadow: 0 30px 70px -42px #0d1f3a; }
+.securityHead { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 650; }
+.securityHead span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #ffffff1f; color: #a7c4fb; }
+.securityVisual ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+.securityVisual li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid #ffffff1f; border-radius: 12px; background: #ffffff12; font-size: 15px; color: #fff; }
+.securityVisual li svg { flex-shrink: 0; color: #86efac; }
+.securityBadges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.securityBadges span { padding: 6px 12px; border-radius: 999px; background: #ffffff1a; color: #dce8ff; font-size: 12px; font-weight: 600; }
+.securityList { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 20px; }
+.securityList li { display: flex; gap: 16px; align-items: flex-start; }
+.securityList .capIcon { flex-shrink: 0; margin-bottom: 0; }
+.securityList h3 { font-size: 18px !important; }
+.securityList p { margin-top: 4px !important; font-size: 15px; }
+
+@media (max-width: 1100px) { .securityGrid { gap: 48px; } }
+@media (max-width: 900px) {
+  .flow { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lin" "in" "hub" "lout" "out"; padding: 26px; }
+  .flowList { height: auto; }
+  .flowIn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flowIn .flowKind { display: none; }
+  .flowIn li { justify-content: center; }
+  .flowIn .flowMore { grid-column: 1 / -1; }
+  .flowList li::after, .flowSvg { display: none; }
+  .flowHub { height: auto; display: grid; justify-items: center; padding-block: 6px 14px; }
+  .flowLine { display: block; width: 2px; height: 24px; background: repeating-linear-gradient(180deg, #9bb9ed 0 8px, transparent 8px 14px); background-size: 2px 28px; animation: flowDashDown 1.4s linear infinite; }
+  .flowNode { position: static; margin: 12px 0 0; }
+  .flowNodeLabel { position: static; transform: none; margin: 16px 0 12px; }
+  .centraleBand { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .centraleLink { justify-self: start; }
+  .securityGrid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .securityVisual { order: 2; }
+}
+@keyframes flowDashDown { to { background-position: 0 28px; } }
+@media (max-width: 600px) { .flow, .securityVisual { padding: 22px; border-radius: 10px 32px 10px 10px; } .centraleBand { padding: 20px; } .securityList p, .centraleText { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .flowLine, .flowPulse { animation: none; } .flowPulse { display: none; } .centraleLink { transition: none; } }
+
+/* ---------- Mur de logos (option retenue le 30/11/2026) : sans cases, deux rangées en sens inverse ---------- */
+.wall { padding: 30px 0 34px; border: 1px solid #e4e9f2; border-radius: 12px 42px 12px 12px; background: linear-gradient(180deg, #fbfcff, #f4f7fc); }
+.wallFilters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-inline: 24px; }
+.wallFilters button { min-height: 40px; padding: 8px 18px; border: 1px solid #d5e0ef; border-radius: 999px; background: #fff; color: #283b57; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.wallFilters button:hover { border-color: #9bb9ed; }
+.wallFilters button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.wallFilters .filterOn { background: #101318; border-color: #101318; color: #fff; }
+.wallRows { display: grid; align-content: center; gap: 30px; min-height: 146px; margin-block: 36px 32px; }
+.wallRow .marqueeTrack { align-items: center; gap: 64px; padding: 6px 64px 6px 0; }
+.wallReverse .marqueeTrack { animation-direction: reverse; }
+.wallItem { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 58px; color: inherit; }
+.wallItem .brandLogo { height: 34px; max-width: 168px; opacity: .62; }
+.wallItem .wordmark { max-width: 190px; font-size: 21px; white-space: nowrap; display: block; color: #2f3747; opacity: .66; transition: opacity .2s; }
+.wallCaption { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #6b7280; line-height: 1; }
+a.wallItem:hover .brandLogo, a.wallItem:hover .wordmark { opacity: 1; }
+a.wallItem:hover .wallCaption { color: #2459bd; }
+a.wallItem:focus-visible { outline: 3px solid #2563eb; outline-offset: 6px; border-radius: 8px; }
+.wallFoot { padding-inline: 30px; text-align: center; }
+.wallText { font-size: 15px; margin-bottom: 14px !important; }
+.wallFoot .familyPages { justify-content: center; margin-top: 0; }
+.wallFoot .familyPages a { background: #fff; }
+.wallFoot .familyMore { margin-top: 0 !important; }
+.wall + .otherCard { margin-top: 24px; }
+@media (max-width: 600px) {
+  .wall { padding-block: 22px 26px; border-radius: 10px 32px 10px 10px; }
+  .wallFilters { justify-content: flex-start; padding-inline: 16px; }
+  .wallFilters button { padding-inline: 14px; font-size: 13px; }
+  .wallRows { gap: 22px; min-height: 138px; margin-block: 28px 26px; }
+  .wallRow .marqueeTrack { gap: 44px; padding-right: 44px; }
+  .wallItem .brandLogo { height: 28px; max-width: 132px; }
+  .wallItem .wordmark { font-size: 18px; }
+  .wallFoot { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wallRow { overflow: visible; }
+  .wallRow .marqueeTrack { flex-wrap: wrap; justify-content: center; min-width: 0; gap: 26px 40px; padding: 0 24px; }
+  .wallFilters button, .wallItem .wordmark { transition: none; }
+}
+
+/* Pages logiciels au niveau de la page Connecteurs (30/11/2026) */
+.flowIn .flowCurrent { background: #fff; border-color: #2563eb; box-shadow: 0 0 0 1px #2563eb, 0 12px 28px -18px #2563eb80; }
+.flowCurrent .flowKind { color: #1540b3; font-weight: 650; }
+.flowCurrent .brandLogo { opacity: 1; }
+.flowIn .wordmark { font-size: 15px; text-align: left; max-width: 150px; }
+.capabilities article, .uses article, .rdvCard { border-radius: 12px 42px 12px 12px; }
+.compare td.cellText { font-size: 14px; font-weight: 550; line-height: 1.4; color: #283b57; }
+.compare td.compareAlthoce.cellText { color: #1540b3; }
+@media (max-width: 600px) { .capabilities article, .uses article, .rdvCard { border-radius: 10px 32px 10px 10px; } }

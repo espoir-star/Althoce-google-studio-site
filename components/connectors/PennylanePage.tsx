@@ -1,11 +1,12 @@
-import { ArrowDown, ArrowUpRight, BookOpen, Check, FileSpreadsheet, Minus, PenLine, ScanSearch, ShieldCheck, Link2, MapPin } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, BookOpen, Check, FileSpreadsheet, Minus, PenLine, ScanSearch, ShieldCheck, Link2 } from 'lucide-react';
 import { FaqSection } from '../brand/Sections';
+import { ConnectorPagesMarquee, SecuritySection, SurfacesSection } from './ConnectorBits';
 import { BookingLink } from './BookingLink';
 import { pennylane } from '@/lib/connectors-content';
 import b from '../brand/Brand.module.css';
 import s from './Connectors.module.css';
 
-const AI_TOOLS = ['Claude', 'ChatGPT', 'Autres IA compatibles MCP'];
+const AI_TOOLS = ['Claude', 'ChatGPT', 'Copilot', 'La Centrale', 'Autres IA compatibles MCP'];
 
 const yes = <><Check size={20} aria-hidden="true" /><span className={s.srOnly}>Oui</span></>;
 const no = <><Minus size={20} aria-hidden="true" /><span className={s.srOnly}>Non</span></>;
@@ -73,14 +74,10 @@ export default function PennylanePage() {
       <ol className={s.steps}>{pennylane.steps.map(st => <li key={st.n}><span>{st.n}</span><h3>{st.title}</h3><p>{st.desc}</p></li>)}</ol>
     </div></section>
 
-    <section className={b.section} aria-labelledby="donnees-title"><div className={b.container}>
-      <div className={s.sectionHeading}><h2 id="donnees-title">Vos données<br /><span>et vos droits.</span></h2><p>Le cabinet garde la main sur ce que l’IA voit et sur ce qu’elle fait.</p></div>
-      <div className={s.rights}>
-        <article><ShieldCheck size={24} aria-hidden="true" /><h3>L’accès du cabinet</h3><p>Votre IA ne voit et ne fait que ce que l’accès Pennylane du cabinet permet.</p></article>
-        <article><BookOpen size={24} aria-hidden="true" /><h3>Des données personnelles&nbsp;?</h3><p>Le connecteur fonctionne avec les abonnements classiques. Si vos dossiers contiennent des données personnelles, nous conseillons Claude Team : le contrat de traitement des données est inclus et vos contenus ne servent pas à entraîner le modèle par défaut.</p></article>
-        <article><MapPin size={24} aria-hidden="true" /><h3>Tout doit rester en France&nbsp;?</h3><p>Althoce construit un agent hébergé sur un serveur en France, au nom du cabinet.</p><BookingLink placement="donnees_france" className={s.inlineLink}>Prendre rendez-vous</BookingLink></article>
-      </div>
-    </div></section>
+    <SurfacesSection current={{ name: 'Pennylane', logo: '/logos/connecteurs/pennylane.svg' }} />
+    <SecuritySection soft />
+
+    <ConnectorPagesMarquee current="pennylane" />
 
     <FaqSection id="faq-pennylane" title="Vos questions sur le connecteur Pennylane." description="Des réponses courtes pour décider." items={pennylane.faq} showContactLink={false} />
 

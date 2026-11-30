@@ -47,8 +47,9 @@ export function trackPageView(pathname: string) {
   });
 }
 /** Clic sur un bouton d'offre connecteur (essai Stripe ou rendez-vous). Aucune donnée personnelle. */
-export function trackConnectorClick(connector: 'pennylane' | 'hub', path: 'essai' | 'rendez_vous', placement: string) {
-  if (!initializeAnalytics() || !/^[a-z_]+$/.test(placement)) return;
+/** `connector` : identifiant de page en minuscules et soulignés (pennylane, hub, cegid_loop, demarches_officielles…). */
+export function trackConnectorClick(connector: string, path: 'essai' | 'rendez_vous', placement: string) {
+  if (!initializeAnalytics() || !/^[a-z_]+$/.test(placement) || !/^[a-z_]+$/.test(connector)) return;
   (window as unknown as AnalyticsWindow).gtag?.('event', 'connector_cta_click', {
     send_to: GA_ID, connector, cta_path: path, placement,
     page_location: cleanUrl(location.href),

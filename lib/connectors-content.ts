@@ -45,26 +45,19 @@ export const pennylane = {
   ],
   offer: [
     'Lecture et écriture dans vos dossiers Pennylane',
-    'Claude, ChatGPT ou une autre IA compatible MCP',
+    'Claude, ChatGPT, Copilot, La Centrale ou une autre IA compatible MCP',
     'Un lien par compte, selon le nombre de personnes du cabinet',
     'Mise en route avec un conseiller Althoce, en visio',
-    'Autres logiciels possibles : ACD, MyUnisoft, Cegid Loop, Sage Génération Experts, Inqom',
-    'Logiciels fermés (Cegid Quadra, Quadratus, Coala, Isacompta) : par le fichier FEC',
+    'Autres logiciels possibles : ACD, MyUnisoft, Cegid, Sage, Inqom, Tiime, Isacompta et d’autres, même sans API',
     'Option : un agent hébergé sur un serveur en France, au nom du cabinet',
     'Abonnement à votre IA non inclus : chaque utilisateur a besoin de son compte',
   ],
   faq: [
-    { q: 'Avec quelles IA fonctionne le connecteur ?', a: 'Avec Claude, ChatGPT et les autres IA qui acceptent un connecteur MCP personnalisé. Vous ajoutez le lien du connecteur dans votre IA, un lien par compte.' },
+    { q: 'Avec quelles IA fonctionne le connecteur ?', a: 'Avec Claude, ChatGPT, Copilot et les autres solutions d’IA agentique qui acceptent un connecteur MCP personnalisé. Il fonctionne aussi dans La Centrale, la plateforme IA d’Althoce. Dans votre IA, vous ajoutez le lien du connecteur, un lien par compte.' },
     { q: 'Quelle différence avec le connecteur de Pennylane ?', a: 'Pennylane propose son propre connecteur, en lecture seule à ce jour (source : pennylane.com/fr/mcp, consulté en octobre 2026). Le connecteur Althoce ajoute l’écriture : catégoriser, affecter un tiers, ventiler une facture fournisseur, lettrer, rapprocher et passer des écritures.' },
     { q: 'Et si l’IA se trompe ?', a: 'Elle propose, vous validez. Dans Claude, chaque type d’action se règle sur « toujours autorisé », « validation requise » ou « bloqué ». Avec « validation requise », aucune écriture ne part dans Pennylane sans votre accord. Dans ChatGPT, les actions d’écriture demandent une confirmation par défaut.' },
     { q: 'Faut-il un abonnement payant à l’IA ?', a: 'Les abonnements classiques fonctionnent. Dans Claude, toutes les offres acceptent les connecteurs personnalisés, la gratuite est limitée à un seul. Si vos dossiers contiennent des données personnelles, nous conseillons Claude Team : le contrat de traitement des données est inclus. Dans ChatGPT, l’ajout d’un connecteur qui écrit dépend de votre offre (fonction en bêta chez OpenAI). L’abonnement à votre IA n’est pas inclus dans le prix du connecteur.' },
     { q: 'Comment se passe la mise en place ?', a: 'Vous prenez rendez-vous avec un conseiller Althoce. En visio, il branche le connecteur avec vous sur votre cabinet : clé API Pennylane, un lien par compte, réglages de validation.' },
-    { q: 'Vous utilisez un autre logiciel que Pennylane ?', a: 'ACD, MyUnisoft, Cegid Loop, Sage Génération Experts et Inqom sont possibles. Pour les logiciels fermés (Cegid Quadra, Quadratus, Coala, Isacompta), nous passons par le fichier FEC. Parlons-en en rendez-vous.' },
+    { q: 'Vous utilisez un autre logiciel que Pennylane ?', a: 'ACD, MyUnisoft, Cegid Loop, Cegid Quadra, Sage, Inqom, Tiime, Isacompta, Quadratus, Coala et Indy ont aussi leur page, et d’autres logiciels se branchent sur étude, même sans API. Retrouvez-les sur la page Connecteurs ou parlons-en en rendez-vous.' },
   ] satisfies Faq[],
 };
-
-export const connectorsHubFaq: Faq[] = [
-  { q: 'Qu’est-ce qu’un connecteur MCP ?', a: 'Un lien que vous ajoutez dans votre IA : Claude, ChatGPT ou une autre IA compatible MCP. Elle peut alors travailler dans votre logiciel, dans la limite de l’accès du cabinet. Dans Claude : Paramètres > Connecteurs > Ajouter un connecteur personnalisé.' },
-  { q: 'Faut-il un abonnement payant à l’IA ?', a: 'Les abonnements classiques fonctionnent. Dans Claude, toutes les offres acceptent les connecteurs personnalisés, la gratuite est limitée à un seul. Si vos dossiers contiennent des données personnelles, nous conseillons Claude Team. Dans ChatGPT, cela dépend de votre offre.' },
-  { q: 'Et si mon logiciel n’est pas dans la liste ?', a: 'Pour les logiciels fermés (Cegid Quadra, Quadratus, Coala, Isacompta), nous passons par le fichier FEC. Pour les autres cas, prenons rendez-vous pour regarder vos dossiers et vos outils.' },
-];
