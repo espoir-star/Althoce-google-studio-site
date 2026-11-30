@@ -1,0 +1,80 @@
+# Signale à IndexNow (Bing, Yandex…) les pages nouvelles ou modifiées d'althoce.com.
+# - à chaque mise à jour de main, une fois la mise en production Vercel de ce commit terminée ;
+# - chaque jour à 07:30 UTC, pour les articles programmés publiés sans nouveau déploiement ;
+# - à la demande (onglet Actions), avec l'option d'envoyer toutes les pages.
+# Le détail est dans scripts/indexnow.mjs. Aucun secret : la clé IndexNow est publique.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 7 * * *'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Envoyer toutes les pages du sitemap
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          sparse-checkout-cone-mode: true
+
+      - name: Attendre la mise en production Vercel de ce commit
+        id: deploy
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          for i in $(seq 1 60); do
+            id=$(gh api "repos/$REPO/deployments?sha=$SHA&environment=Production" --jq '.[0].id // empty')
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].state // empty')
+              echo "Déploiement $id : ${state:-en attente}"
+              if [ "$state" = "success" ]; then sleep 45; echo "live=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+              if [ "$state" = "failure" ] || [ "$state" = "error" ]; then echo "Mise en production en échec : rien à signaler."; exit 0; fi
+            fi
+            sleep 20
+          done
+          echo "Pas de mise en production terminée après 20 minutes : le passage quotidien prendra le relais."
+
+      - uses: actions/setup-node@v4
+        if: github.event_name != 'push' || steps.deploy.outputs.live == 'true'
+        with:
+          node-version: 22
+
+      - name: Restaurer l'état du dernier passage
+        if: github.event_name != 'push' || steps.deploy.outputs.live == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+
+      - name: Envoyer les pages nouvelles ou modifiées
+        if: github.event_name != 'push' || steps.deploy.outputs.live == 'true'
+        run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}
+
+      - name: Enregistrer l'état
+        if: success() && (github.event_name != 'push' || steps.deploy.outputs.live == 'true')
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-state-${{ github.run_id }}

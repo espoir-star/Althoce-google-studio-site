@@ -55,3 +55,6 @@ test-results/
 
 # Private historical prompts
 docs/archive/local/
+
+# État local du script IndexNow (conservé en CI par le cache GitHub Actions)
+.indexnow/
