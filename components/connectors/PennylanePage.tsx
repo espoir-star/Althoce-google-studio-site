@@ -83,7 +83,7 @@ export default function PennylanePage() {
       </div>
     </div></section>
 
-    <ConnectorPagesMarquee current="pennylane" />
+    <ConnectorPagesMarquee current="pennylane" soft />
 
     <FaqSection id="faq-pennylane" title="Vos questions sur le connecteur Pennylane." description="Des réponses courtes pour décider." items={pennylane.faq} showContactLink={false} />
 

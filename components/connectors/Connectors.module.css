@@ -251,3 +251,10 @@ a.tile:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
   .marqueeTrack[aria-hidden="true"] { display: none; }
   .tile, .pageCard, .brandLogo { transition: none; }
 }
+
+/* Cohérence avec le reste du site (30/11/2026) : angle signature des cartes (cf. Formation.module.css). */
+.permissionPanel, .otherCard, .limitCover article, .surfaces article, .rights article { border-radius: 12px 42px 12px 12px; }
+.pageCard { border-radius: 12px 32px 12px 12px; }
+.rightsIcons article .capIcon { margin-bottom: 4px; }
+.rightsIcons h3 { margin-top: 12px !important; }
+@media (max-width: 600px) { .permissionPanel, .otherCard, .limitCover article, .surfaces article, .rights article { border-radius: 10px 32px 10px 10px; } }
