@@ -61,6 +61,9 @@ const nextConfig: NextConfig = {
       // ─────────────────────────────────────────────────────────────
       // Renommages de routes internes
       // ─────────────────────────────────────────────────────────────
+      // Connecteurs : la racine /connecteurs/ devient /connecteur-mcp/ (30/11/2026), pour porter « MCP » dans l'adresse.
+      { source: '/connecteurs', destination: '/connecteur-mcp/', permanent: true },
+      { source: '/connecteurs/:path+', destination: '/connecteur-mcp/:path+/', permanent: true },
       {
         source: '/agent-ia/ops',
         destination: '/agent-ia/operations',

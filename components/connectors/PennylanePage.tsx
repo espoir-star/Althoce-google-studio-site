@@ -16,8 +16,8 @@ export default function PennylanePage() {
   return <main className={b.page}>
     <section className={s.hero} aria-labelledby="pennylane-title"><div className={`${b.container} ${s.heroGrid}`}>
       <div>
-        <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/connecteurs/">Connecteurs</a><span aria-hidden="true">/</span><span aria-current="page">Pennylane</span></nav>
-        <p className={s.eyebrow}>Connecteur Pennylane pour votre IA</p>
+        <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/connecteur-mcp/">Connecteurs MCP</a><span aria-hidden="true">/</span><span aria-current="page">Pennylane</span></nav>
+        <p className={s.eyebrow}>Connecteur MCP Pennylane</p>
         <h1 id="pennylane-title">Votre IA branchée sur vos dossiers Pennylane.<br /><span>En lecture et en écriture.</span></h1>
         <p className={b.lead}>Avec le connecteur Althoce, votre IA ne se contente pas de lire vos dossiers. Elle catégorise, lettre, rapproche et passe les écritures dans Pennylane. Elle propose, vous validez chaque écriture.</p>
         <ul className={s.aiTools} aria-label="IA compatibles">{AI_TOOLS.map(t => <li key={t}>{t}</li>)}</ul>

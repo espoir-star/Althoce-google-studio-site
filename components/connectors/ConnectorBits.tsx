@@ -12,7 +12,7 @@ const connectorPages = [
 ];
 
 function PageCard({ page, hidden }: { page: typeof connectorPages[number]; hidden?: boolean }) {
-  return <li><a className={s.pageCard} href={`/connecteurs/${page.slug}/`} tabIndex={hidden ? -1 : undefined}>
+  return <li><a className={s.pageCard} href={`/connecteur-mcp/${page.slug}/`} tabIndex={hidden ? -1 : undefined}>
     <span className={s.pageCardMark}><BrandMark name={page.name} logo={page.logo} /></span>
     <strong>{page.name}</strong>
     <span className={s.pageCardText}>{page.text}</span>
@@ -29,7 +29,7 @@ export function ConnectorPagesMarquee({ current, soft = false }: { current?: str
       <ul className={s.marqueeTrack}>{pages.map(p => <PageCard key={p.slug} page={p} />)}</ul>
       <ul className={s.marqueeTrack} aria-hidden="true">{pages.map(p => <PageCard key={p.slug} page={p} hidden />)}</ul>
     </div>
-    {current && <a className={s.allLink} href="/connecteurs/">Voir tous les connecteurs<ArrowUpRight size={16} aria-hidden="true" /></a>}
+    {current && <a className={s.allLink} href="/connecteur-mcp/">Voir tous les connecteurs<ArrowUpRight size={16} aria-hidden="true" /></a>}
   </div></section>;
 }
 

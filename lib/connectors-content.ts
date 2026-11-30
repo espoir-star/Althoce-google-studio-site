@@ -1,5 +1,5 @@
 /**
- * Connecteurs Althoce : contenu des pages /connecteurs/ et /connecteurs/pennylane/.
+ * Connecteurs Althoce : contenu des pages /connecteur-mcp/ et /connecteur-mcp/pennylane/.
  * Le connecteur est un serveur MCP : Claude, ChatGPT et les IA compatibles MCP (Espoir, 26/10/2026).
  * ChatGPT : actions d'écriture confirmées par défaut, MCP complet en bêta (aide OpenAI, 26/10/2026).
  * Uniquement les faits validés par Espoir (brief du 26/10/2026). Aucun chiffre,
@@ -13,7 +13,7 @@ export const CONNECTOR_BOOKING_URL = 'https://calendar.app.google/m6thfjDsXzEqKd
 
 export const pennylane = {
   name: 'Connecteur Pennylane pour votre IA (Claude, ChatGPT, IA compatibles MCP)',
-  url: 'https://althoce.com/connecteurs/pennylane/',
+  url: 'https://althoce.com/connecteur-mcp/pennylane/',
   /* Depuis le 26/10/2026, vente uniquement sur rendez-vous : aucun prix affiché (prix fixé dans l'offre, CGV article 1). */
   read: ['Dossiers', 'Transactions', 'Factures', 'Écritures', 'FEC'],
   write: ['Catégoriser une transaction', 'Affecter un tiers', 'Ventiler une facture fournisseur', 'Lettrer', 'Rapprocher', 'Passer des écritures'],

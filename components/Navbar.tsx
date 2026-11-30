@@ -12,7 +12,7 @@ const groups = [
     {label:'Déploiement & agents IA',text:'Des agents et automatisations sur mesure.',href:'/services/automatisation-ia/',icon:Workflow},
     {label:'Pilotage & maintenance',text:'Suivre, entretenir et faire évoluer vos solutions.',href:'/services/pilotage-ia/',icon:ChartNoAxesCombined},
     {label:'Formation IA',text:'Faire grandir les compétences de vos équipes.',href:'/services/formation-ia/',icon:GraduationCap},
-    {label:'Connecteurs IA',text:'Brancher votre IA sur vos logiciels.',href:'/connecteurs/',icon:Plug},
+    {label:'Connecteurs MCP',text:'Brancher votre IA sur vos logiciels.',href:'/connecteur-mcp/',icon:Plug},
   ]},
   { label:'Solutions', id:'solutions', items:[] },
   { label:'Ressources', id:'ressources', items:[

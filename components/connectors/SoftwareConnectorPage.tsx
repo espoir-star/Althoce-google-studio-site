@@ -14,15 +14,15 @@ function Cell({ value, althoce }: { value: boolean | string; althoce?: boolean }
   return <td className={cls}>{value === true ? <><Check size={20} aria-hidden="true" /><span className={s.srOnly}>Oui</span></> : value === false ? <><Minus size={20} aria-hidden="true" /><span className={s.srOnly}>Non</span></> : value}</td>;
 }
 
-/** Gabarit des pages /connecteurs/<logiciel>/ (production comptable). */
+/** Gabarit des pages /connecteur-mcp/<logiciel>/ (production comptable). */
 export default function SoftwareConnectorPage({ connector: c }: { connector: SoftwareConnector }) {
   const tracking = c.slug.replace(/-/g, '_');
   const faq = [...c.faq, ...commonConnectorFaq(c.short)];
   return <main className={b.page}>
     <section className={s.hero} aria-labelledby="connecteur-title"><div className={`${b.container} ${s.heroGrid}`}>
       <div>
-        <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/connecteurs/">Connecteurs</a><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span></nav>
-        <p className={s.eyebrow}>Connecteur {c.name} pour votre IA</p>
+        <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/connecteur-mcp/">Connecteurs MCP</a><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span></nav>
+        <p className={s.eyebrow}>Connecteur MCP {c.name}</p>
         <h1 id="connecteur-title">{c.h1}<br /><span>{c.h1Span}</span></h1>
         <p className={b.lead}>{c.lead}</p>
         <div className={s.heroActions}>
@@ -88,7 +88,7 @@ export default function SoftwareConnectorPage({ connector: c }: { connector: Sof
     <SecuritySection />
     <ConnectorPagesMarquee current={c.slug} soft />
 
-    <FaqSection id={`faq-${c.slug}`} title={`Vos questions sur le connecteur ${c.name}.`} description="Des réponses courtes pour décider." items={faq} showContactLink={false} />
+    <FaqSection id={`faq-${c.slug}`} title={`Vos questions sur le connecteur MCP ${c.name}.`} description="Des réponses courtes pour décider." items={faq} showContactLink={false} />
 
     <section className={b.callSection} aria-labelledby="connecteur-cta-title"><div className={`${b.container} ${b.callContent}`}>
       <div><h2 id="connecteur-cta-title">Branchez votre IA<br />sur {c.short === 'le logiciel' ? 'votre logiciel' : c.short}.</h2><p>Votre IA propose, vous validez. Un conseiller Althoce le met en place avec vous.</p></div>

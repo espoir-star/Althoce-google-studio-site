@@ -8,12 +8,12 @@ import s from './Connectors.module.css';
 
 const toneClass = { info: s.briefInfo, accord: s.briefAccord, calme: s.briefCalm };
 
-/** Page /connecteurs/demarches-officielles/ : portails et sources officiels. */
+/** Page /connecteur-mcp/demarches-officielles/ : portails et sources officiels. */
 export default function OfficialPortalsPage() {
   return <main className={b.page}>
     <section className={s.hero} aria-labelledby="demarches-title"><div className={`${b.container} ${s.heroGrid}`}>
       <div>
-        <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/connecteurs/">Connecteurs</a><span aria-hidden="true">/</span><span aria-current="page">Démarches officielles</span></nav>
+        <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/connecteur-mcp/">Connecteurs MCP</a><span aria-hidden="true">/</span><span aria-current="page">Démarches officielles</span></nav>
         <p className={s.eyebrow}>Démarches et portails officiels</p>
         <h1 id="demarches-title">Vos démarches officielles,<br /><span>préparées par votre IA.</span></h1>
         <p className={b.lead}>Votre IA consulte chaque jour vos espaces officiels : impots.gouv, Urssaf, net-entreprises, INPI. Elle vous alerte, prépare les démarches et cite ses sources. Elle ne paie, ne déclare et ne signe jamais sans vous.</p>
