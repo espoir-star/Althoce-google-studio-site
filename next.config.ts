@@ -20,7 +20,10 @@ const nextConfig: NextConfig = {
   // Le sitemap rescannant les routes lors de sa revalidation, conserver ces
   // fichiers dans la fonction Vercel plutôt que dépendre du dossier de build.
   outputFileTracingIncludes: {
-    "/sitemap.xml": ["./app/**/page.tsx"],
+    // Les articles (content/blog) aussi : sans eux, chaque revalidation horaire du sitemap
+    // échouait (ENOENT), le cache restait périmé et les robots recevaient parfois une 500
+    // (Google le 23/11/2026, Bing le 30/11/2026).
+    "/sitemap.xml": ["./app/**/page.tsx", "./content/blog/**/*.md"],
     // Polices du PDF du test de maturité IA, lues sur disque au moment du rendu.
     "/api/maturite-lead": ["./lib/maturite/fonts/*.ttf"],
     "/api/maturite-pdf-apercu": ["./lib/maturite/fonts/*.ttf"],
