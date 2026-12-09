@@ -55,6 +55,13 @@ export function trackConnectorClick(connector: string, path: 'essai' | 'rendez_v
     page_location: cleanUrl(location.href),
   });
 }
+/** Clic sur un lien d'appel (tel:). `placement` : emplacement du lien, en minuscules et soulignés. */
+export function trackPhoneClick(placement: string) {
+  if (!initializeAnalytics() || !/^[a-z_]+$/.test(placement)) return;
+  (window as unknown as AnalyticsWindow).gtag?.('event', 'click_to_call', {
+    send_to: GA_ID, placement, page_location: cleanUrl(location.href),
+  });
+}
 export function trackLead(leadType: 'contact' | 'roi' | 'guide' | 'maturite' | 'maturite_plan', resourceSlug?: string) {
   if (!initializeAnalytics()) return;
   (window as unknown as AnalyticsWindow).gtag?.('event', 'generate_lead', {
