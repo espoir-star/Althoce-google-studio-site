@@ -145,6 +145,7 @@ export default function Footer({ showCta = true, positioning = 'cabinet' }: { sh
         .footer-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding:0;list-style:none}
         .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #bbd5f72e;border-radius:999px;color:#c2cfe2;transition:color .15s,border-color .15s,background .15s}
         .footer-social a:hover{color:#fff;border-color:#bbd5f766;background:#ffffff0f}
+        .footer-phone{color:#c2cfe2;text-decoration:none;transition:color .15s}.footer-phone:hover{color:#fff}
         .footer-local-links{border-top:1px solid #bbd5f72e;padding:28px 0}
         .footer-local-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
         .footer-local-grid details{border:1px solid #bbd5f72e;border-radius:8px;padding:0 20px}
@@ -174,7 +175,7 @@ export default function Footer({ showCta = true, positioning = 'cabinet' }: { sh
                 {brand.footer}
               </p>
               <p style={{ fontSize: 13, color: '#a9bdd9' }}>Bordeaux, partout en France</p>
-              <p style={{ fontSize: 14, marginTop: 6 }}><PhoneLink placement="footer" style={{ color: '#dbe7f8', fontWeight: 600, textDecoration: 'none', fontVariantNumeric: 'tabular-nums' }} /></p>
+              <p style={{ fontSize: 14, lineHeight: 1.5, marginTop: 6 }}><PhoneLink placement="footer" className="footer-phone" /></p>
               <ul className="footer-social" aria-label="Althoce sur les réseaux sociaux">
                 {socialProfiles.map((profile) => (
                   <li key={profile.id}>
