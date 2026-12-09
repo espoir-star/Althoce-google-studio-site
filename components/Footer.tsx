@@ -9,6 +9,7 @@ import { Logo } from '@/components/ui/brand/Logo';
 import { cities } from '@/lib/data';
 import { socialProfiles } from '@/lib/organization';
 import { SocialIcon } from '@/components/ui/brand/SocialIcons';
+import { PhoneLink } from './PhoneLink';
 
 const footerCols = [
   {
@@ -173,6 +174,7 @@ export default function Footer({ showCta = true, positioning = 'cabinet' }: { sh
                 {brand.footer}
               </p>
               <p style={{ fontSize: 13, color: '#a9bdd9' }}>Bordeaux, partout en France</p>
+              <p style={{ fontSize: 14, marginTop: 6 }}><PhoneLink placement="footer" style={{ color: '#dbe7f8', fontWeight: 600, textDecoration: 'none', fontVariantNumeric: 'tabular-nums' }} /></p>
               <ul className="footer-social" aria-label="Althoce sur les réseaux sociaux">
                 {socialProfiles.map((profile) => (
                   <li key={profile.id}>

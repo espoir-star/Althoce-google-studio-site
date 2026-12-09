@@ -11,6 +11,9 @@ export const brand = {
 /** Coordonnées publiées sur la page Contact. Une seule source pour les documents remis aux visiteurs. */
 export const contact = {
   email: 'espoir@contact.althoce.com',
+  /** Ligne directe d'Espoir Mwami, fournie par lui le 09/12/2026. Format international pour les visiteurs hors de France. */
+  phone: '+33 6 66 26 97 90',
+  phoneHref: 'tel:+33666269790',
   site: 'althoce.com',
   company: 'ALTHOCE CONSEIL',
   street: '5 rue Fénelon',

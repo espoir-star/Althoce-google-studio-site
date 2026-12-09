@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import ContactForm from './ContactForm';
+import { PhoneLink } from './PhoneLink';
 import { Breadcrumb, FaqSection } from './brand/Sections';
 import { contactFaqs } from '@/lib/cabinet-content';
 import conversation from '@/public/images/home/premier-echange-bureau.webp';
@@ -13,6 +14,6 @@ export default function ContactPageClient() {
       <ContactForm />
     </div></section>
     <FaqSection id="faq-contact" title="Avant notre premier échange." description="Un appel pour faire le point. Le diagnostic complet vient ensuite, si votre situation le justifie." items={contactFaqs} showContactLink={false} />
-    <section id="infos-pratiques" className={`${b.section} ${b.soft}`} aria-labelledby="infos-title"><div className={b.container}><h2 id="infos-title">Restons en contact.</h2><div className={s.info}><div><h3>Par email</h3><a href="mailto:espoir@contact.althoce.com">espoir@contact.althoce.com</a><p>Pour un projet, une formation ou une question.</p></div><div><h3>À Bordeaux</h3><p>ALTHOCE CONSEIL<br />5 rue Fénelon<br />33000 Bordeaux, France</p><p>Sur rendez-vous uniquement.</p></div><div><h3>Nos échanges</h3><p>Du lundi au vendredi, de 9 h à 18 h, heure de Paris.</p><p>À distance et sur place selon votre projet.</p></div></div></div></section>
+    <section id="infos-pratiques" className={`${b.section} ${b.soft}`} aria-labelledby="infos-title"><div className={b.container}><h2 id="infos-title">Restons en contact.</h2><div className={s.info}><div><h3>Par téléphone ou par email</h3><p><PhoneLink placement="contact_page" /></p><p><a href="mailto:espoir@contact.althoce.com">espoir@contact.althoce.com</a></p><p>Pour un projet, une formation ou une question.</p></div><div><h3>À Bordeaux</h3><p>ALTHOCE CONSEIL<br />5 rue Fénelon<br />33000 Bordeaux, France</p><p>Sur rendez-vous uniquement.</p></div><div><h3>Nos échanges</h3><p>Du lundi au vendredi, de 9 h à 18 h, heure de Paris.</p><p>À distance et sur place selon votre projet.</p></div></div></div></section>
   </main>;
 }

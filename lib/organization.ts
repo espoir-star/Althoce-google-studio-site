@@ -74,6 +74,7 @@ export const organizationNode = {
   ],
   vatID: legal.vat,
   email: contact.email,
+  telephone: contact.phoneHref.replace('tel:', ''),
   address: {
     '@type': 'PostalAddress',
     streetAddress: legal.street,
@@ -85,6 +86,7 @@ export const organizationNode = {
     '@type': 'ContactPoint',
     contactType: 'customer service',
     email: contact.email,
+    telephone: contact.phoneHref.replace('tel:', ''),
     areaServed: 'FR',
     availableLanguage: 'French',
   },

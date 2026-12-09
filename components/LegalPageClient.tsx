@@ -25,6 +25,7 @@ const sections = [
             <tr><td>Siège social</td><td>{legal.street}, {legal.postalCode} {legal.city}, France</td></tr>
             <tr><td>Président</td><td>{legal.director}</td></tr>
             <tr><td>Email</td><td><a href={`mailto:${contact.email}`}>{contact.email}</a></td></tr>
+            <tr><td>Téléphone</td><td><a href={contact.phoneHref}>{contact.phone}</a></td></tr>
           </tbody>
         </table>
         <p>Activité lancée en {legal.activitySince} par {legal.director}, sous le statut de micro-entreprise&nbsp;; la société {legal.name} (SAS) est immatriculée depuis le {legal.registeredDateLabel}.</p>
