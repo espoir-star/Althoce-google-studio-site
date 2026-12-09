@@ -35,12 +35,19 @@ export async function readLead(req: Request): Promise<Record<string, unknown>> {
     return data;
   } catch { throw new LeadError(400, 'Message invalide.'); }
 }
+/** Numéro français ou international : chiffres, espaces, points, tirets, parenthèses et « + » en tête ; 8 à 15 chiffres. */
+export function isPhoneNumber(value: string) {
+  if (!/^\+?[0-9 ().-]{8,25}$/.test(value)) return false;
+  const digits = value.replace(/\D/g, '').length;
+  return digits >= 8 && digits <= 15;
+}
 export function validateLead(body: Record<string, unknown>, kind: 'contact' | 'roi') {
   const payload: Record<string, unknown> = {};
   const strings = kind === 'contact'
     ? ['nom','entreprise','email','telephone','taille','budget','description']
     : ['prenom','nom','email','telephone','entreprise','secteur','secteur_personnalise','ca_annuel','poles_actifs','irritants_selectionnes','agents_recommandes_inclus_roi','agents_complementaires_marques','source_url','user_agent'];
-  const required = kind === 'contact' ? ['nom','entreprise','email','description'] : ['prenom','nom','email','telephone','entreprise'];
+  // Téléphone obligatoire sur le formulaire de contact depuis le 09/12/2026 : sans lui, certains contacts étaient injoignables.
+  const required = kind === 'contact' ? ['nom','entreprise','email','telephone','description'] : ['prenom','nom','email','telephone','entreprise'];
   for (const key of strings) {
     const value = body[key] ?? '';
     const limit = key === 'description' ? 5000 : key.includes('agents_') || key === 'irritants_selectionnes' ? 6000 : 500;
@@ -50,6 +57,8 @@ export function validateLead(body: Record<string, unknown>, kind: 'contact' | 'r
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email as string) || (payload.email as string).length > 254)
     throw new LeadError(400, 'Email invalide.');
+  if (kind === 'contact' && !isPhoneNumber(payload.telephone as string))
+    throw new LeadError(400, 'Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.');
   if (kind === 'roi') {
     if (body.consentement_rgpd !== true) throw new LeadError(400, 'Consentement requis.');
     payload.consentement_rgpd = true;

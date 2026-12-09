@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 const source = ts.transpileModule(readFileSync(new URL('../lib/lead-security.ts', import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const { deliverLead, LeadError } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
-const contact = { nom: 'Test', entreprise: 'Exemple', email: 'test@example.com', description: 'Demande de test' };
+const contact = { nom: 'Test', entreprise: 'Exemple', email: 'test@example.com', telephone: '06 00 00 00 00', description: 'Demande de test' };
 const roi = { ...contact, prenom:'Test', telephone:'0600000000', consentement_rgpd:true, effectifs_par_pole:{commercial:2}, effectif:2, salaire_moyen:40000, roi_annuel:12000, gain_mensuel:1000, heures_rendues_sem:5, equivalent_etp:0.1, nb_agents_inclus:1, nb_agents_marques:0 };
 let sequence = 0, calls = 0, sent;
 process.env.N8N_LEAD_WEBHOOK_URL = 'https://example.com/contact';
@@ -12,7 +12,7 @@ const originalFetch = globalThis.fetch;
 globalThis.fetch = async (_, init) => { calls++; sent = JSON.parse(init.body); return Response.json({ok:true, internal:'must not be returned'}); };
 function request(body, headers = {}, raw = false) { return new Request('https://althoce.com/api/contact/', { method:'POST', headers:{'content-type':'application/json','origin':'https://althoce.com','x-forwarded-for':String(++sequence),...headers}, body: raw ? body : JSON.stringify(body) }); }
 try {
-  for (const [body, status] of [[null,400],[[],400],[{},400],[{...contact,nom:{}},400],[{...contact,email:'invalid'},400],[{...contact,description:'x'.repeat(5001)},400]]) assert.equal((await deliverLead(request(body),'contact')).status,status);
+  for (const [body, status] of [[null,400],[[],400],[{},400],[{...contact,nom:{}},400],[{...contact,email:'invalid'},400],[{...contact,description:'x'.repeat(5001)},400],[{...contact,telephone:''},400],[{...contact,telephone:'   '},400],[{...contact,telephone:'abc'},400],[{...contact,telephone:'123'},400],[{...contact,telephone:'0'.repeat(16)},400]]) assert.equal((await deliverLead(request(body),'contact')).status,status);
   assert.equal((await deliverLead(request('{',{},true),'contact')).status,400);
   assert.equal((await deliverLead(request(contact,{'origin':'https://evil.example'}),'contact')).status,403);
   assert.equal((await deliverLead(request(contact,{'content-type':'text/plain'}),'contact')).status,415);
