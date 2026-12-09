@@ -52,7 +52,7 @@ export default function ContactForm() {
     </div>
     <div className={s.row}>
       <div className={s.field}><label htmlFor="ctc-email">Email professionnel *</label><input id="ctc-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={change} /></div>
-      <div className={s.field}><label htmlFor="ctc-telephone">Téléphone</label><input id="ctc-telephone" name="telephone" type="tel" autoComplete="tel" value={form.telephone} onChange={change} /></div>
+      <div className={s.field}><label htmlFor="ctc-telephone">Téléphone *</label><input id="ctc-telephone" name="telephone" type="tel" inputMode="tel" autoComplete="tel" required pattern="\+?[0-9 \(\).\-]{8,25}" title="Un numéro de téléphone, par exemple 06 12 34 56 78 ou +33 6 12 34 56 78." placeholder="06 12 34 56 78" value={form.telephone} onChange={change} /></div>
     </div>
     <div className={s.row}>
       <div className={s.field}><label htmlFor="ctc-taille">Taille de l’équipe</label><select id="ctc-taille" name="taille" value={form.taille} onChange={change}><option value="">Sélectionner…</option>{tailleOptions.map(o=><option key={o}>{o}</option>)}</select></div>
