@@ -149,7 +149,7 @@ Voici un protocole que nous te proposons de suivre :
 
 Cette dernière étape rejoint une piste évoquée par la CNIL : l'organisme pourrait prévoir des « prompts types » directement accessibles dans l'outil, pour des tâches bien identifiées et éprouvées. Par ailleurs, et de façon distincte, la CNIL recommande d'encadrer l'usage par des politiques ou chartes internes qui définissent les usages autorisés et interdits ([CNIL](https://www.cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative)). Pour bâtir ce cadre, tu peux t'appuyer sur [notre méthode pour rédiger une charte IA en entreprise](/blog/charte-ia-en-entreprise-definir-les-usages-les-donnees-ed-15/).
 
-Si tu veux passer de cet exercice à une pratique d'équipe, [notre formation ChatGPT en entreprise, des GPTs à Codex](/services/formation-ia/chatgpt/) détaille le parcours proposé.
+Si tu veux passer de cet exercice à une pratique d'équipe, [notre formation ChatGPT en entreprise, des projets à Codex](/services/formation-ia/chatgpt/) détaille le parcours proposé.
 
 ## Ce qu'apporte une approche sur mesure
 
