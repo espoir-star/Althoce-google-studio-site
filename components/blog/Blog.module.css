@@ -8,7 +8,8 @@
 .reading{grid-template-columns:205px minmax(0,680px);gap:72px}
 .sidebar{background:transparent;border-left:1px solid #dce4ef;border-radius:0;padding:0 0 0 18px}
 .body :global(.blog-prose){font-size:16px;line-height:1.85;color:#43526a;letter-spacing:0}
-.body :global(.blog-prose p){margin:0 0 26px}
+/* Les paragraphes gardent la couleur de lecture de l'article : la règle générale .page p (gris des pages commerciales) ne doit pas s'y appliquer. */
+.body :global(.blog-prose p){margin:0 0 26px;color:inherit}
 .body :global(.blog-prose h2){font-size:30px;font-weight:600;line-height:1.3;margin:64px 0 26px;padding:30px 0 0;border-top:1px solid #dbe4f0;max-width:620px;color:#142d50;scroll-margin-top:108px}
 .body :global(.blog-prose h3){font-size:23px;font-weight:600;line-height:1.4;margin:38px 0 18px;scroll-margin-top:108px}
 .body :global(.blog-prose strong){font-weight:600;color:#1b3558}
