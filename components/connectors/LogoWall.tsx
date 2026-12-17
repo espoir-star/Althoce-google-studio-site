@@ -46,7 +46,8 @@ function WallRow({ items, reverse, duration }: { items: LogoItem[]; reverse?: bo
  * Mur de logos de la page /connecteur-mcp/ : logos sans cases, deux rangées qui défilent en sens inverse,
  * familles en filtres. Pause au survol ; immobile et replié si le visiteur réduit les animations.
  */
-export default function LogoWall() {
+/** `moreHref` : lien « Parlons-en » vers une autre page que le calendrier des connecteurs (La Centrale : /contact/). */
+export default function LogoWall({ moreHref }: { moreHref?: string } = {}) {
   const [filter, setFilter] = useState<string>('tous');
   const family = catalogFamilies.find(f => f.id === filter);
   const items = useMemo(() => family ? family.items : uniqueLogos(interleave(catalogFamilies.map(f => f.items))), [family]);
@@ -68,7 +69,7 @@ export default function LogoWall() {
       {family && <p className={s.wallText}>{family.text}</p>}
       {pages && pages.length > 0
         ? <ul className={s.familyPages} aria-label="Pages connecteurs">{pages.map(p => <li key={p.href}><a href={p.href}>{p.label}<ArrowUpRight size={14} aria-hidden="true" /></a></li>)}</ul>
-        : family?.more && <p className={s.familyMore}>{family.more} <BookingLink connector="hub" placement={`famille_${family.id.replace(/-/g, '_')}`} className={s.familyMoreLink}>Parlons-en</BookingLink></p>}
+        : family?.more && <p className={s.familyMore}>{family.more} {moreHref ? <a href={moreHref} className={s.familyMoreLink}>Parlons-en</a> : <BookingLink connector="hub" placement={`famille_${family.id.replace(/-/g, '_')}`} className={s.familyMoreLink}>Parlons-en</BookingLink>}</p>}
     </div>
   </div>;
 }

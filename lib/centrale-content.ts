@@ -28,6 +28,67 @@ export const centraleVideo = {
   durationLabel: '1 min 18',
 };
 
+/**
+ * Refonte du 17/12/2026 : discours repris du script du film La Centrale (validé par Espoir) et du brief du 10/11/2026.
+ * Les visuels de la page (avant/après, schéma, réglages, plateforme qui grandit) sont des illustrations de principe,
+ * pas des captures du produit.
+ */
+export const centraleHero = {
+  intro: 'Et si vos équipes recevaient du renfort ? Des agents IA installés chez vous, branchés sur vos logiciels, qui préparent le travail pendant que vous gardez la décision.',
+  promises: ['Installée chez vous', 'Branchée sur vos logiciels', 'Construite pour vous'],
+};
+
+/** Avant : des outils IA éparpillés. Formulations génériques, sans marque citée. */
+export const centraleBefore = [
+  'Un outil pour rédiger les mails',
+  'Un autre pour résumer les documents',
+  'Un abonnement de plus à chaque besoin',
+  'Du copier-coller entre chaque outil',
+];
+
+/** Après : les agents réunis sur une seule plateforme (illustration). */
+export const centraleAgents = [
+  { name: 'Collecte de pièces', task: 'Rassemble le dossier' },
+  { name: 'Relation client', task: 'Prépare la réponse' },
+  { name: 'Prospection', task: 'Prépare l’approche' },
+  { name: 'Analyse', task: 'Prépare la synthèse' },
+];
+
+/** Côté droit du schéma : quelle équipe accède à quel agent (exemple). */
+export const centraleTeams = [
+  { id: 'direction', team: 'Direction', agents: 'Tous les agents' },
+  { id: 'comptabilite', team: 'Comptabilité', agents: 'Collecte de pièces, analyse' },
+  { id: 'relation', team: 'Relation client', agents: 'Réponses aux demandes' },
+  { id: 'commercial', team: 'Commercial', agents: 'Prospection' },
+];
+
+/** « C'est vous qui fixez les règles » : les quatre réglages cités dans le film. */
+export const centraleRules = [
+  { id: 'consulter', title: 'Ce que chaque agent consulte', text: 'Vous ouvrez les outils et les dossiers utiles, un par un. Le reste lui reste fermé.' },
+  { id: 'acces', title: 'Qui accède à quel agent', text: 'Chaque collaborateur ne voit que les agents que vous lui ouvrez.' },
+  { id: 'accord', title: 'Rien ne part sans votre accord', text: 'Les agents préparent. L’envoi attend toujours la validation d’une personne de votre équipe.' },
+  { id: 'trace', title: 'Chaque action est tracée', text: 'Vous suivez les usages : qui a demandé quoi, et ce que l’agent a fait.' },
+];
+
+/** Exemple de réglages d'un agent (illustration, pas une capture). */
+export const centraleRuleExample = {
+  agent: 'Agent collecte de pièces',
+  rows: [
+    { action: 'Lire les pièces du dossier', state: 'open' as const, label: 'Autorisé' },
+    { action: 'Préparer une relance', state: 'open' as const, label: 'Autorisé' },
+    { action: 'Envoyer la relance', state: 'review' as const, label: 'Sur votre accord' },
+    { action: 'Modifier la comptabilité', state: 'closed' as const, label: 'Fermé' },
+  ],
+  access: 'Comptabilité, Direction',
+};
+
+/** « Un nouvel agent s'ajoute, sans repartir de zéro. » */
+export const centraleGrowth = [
+  { title: 'Commencer par l’utile', text: 'Un premier agent, sur la tâche qui prend le plus de temps à vos équipes.', agents: 1 },
+  { title: 'Ajouter sans repartir de zéro', text: 'Un nouvel agent s’ajoute sur la même plateforme, avec les mêmes accès et les mêmes règles.', agents: 2 },
+  { title: 'Ajuster avec vous', text: 'Althoce affine chaque agent à partir des retours de vos équipes.', agents: 3 },
+];
+
 export type CentraleUseCase = {
   slug: string;
   title: string;
@@ -98,7 +159,7 @@ export const centraleMethod: MethodStep[] = [
 export const centraleFaqs: Faq[] = [
   { q: 'Comment La Centrale s’intègre-t-elle à nos logiciels actuels ?', a: 'Nous partons des logiciels que vos équipes utilisent déjà. Althoce identifie les données utiles aux agents et vérifie les possibilités de connexion avant de définir le périmètre du projet. Les raccordements sont choisis selon vos outils, vos autorisations et vos règles métier.' },
   { q: 'Les agents peuvent-ils envoyer une réponse sans notre validation ?', a: 'Les agents préparent le travail. Les envois restent soumis à votre validation. Nous définissons avec vous ce que chaque agent peut consulter et les étapes où vos équipes doivent relire et donner leur accord.' },
-  { q: 'Que signifie « IA souveraine » pour La Centrale ?', a: 'La Centrale utilise des modèles open source par défaut. Elle peut être hébergée en France ou sur vos propres serveurs. Le choix de l’environnement, les accès aux données et les validations sont définis avec vous dans le cadre du projet.' },
+  { q: 'Que signifie « IA souveraine » pour La Centrale ?', a: 'Vos données restent dans un environnement sécurisé, réservé à votre entreprise : dans un cloud en France ou sur vos propres serveurs. La Centrale utilise des modèles open source par défaut. Le choix de l’environnement, les accès aux données et les validations sont définis avec vous dans le cadre du projet.' },
   { q: 'Peut-on commencer par un seul besoin ?', a: 'Oui. La Centrale est construite autour de vos priorités. Vous pouvez commencer par un usage, puis ajouter des agents et des outils au fil de vos besoins, avec l’accompagnement d’Althoce.' },
   { q: 'Qui installe la plateforme et forme nos collaborateurs ?', a: 'Althoce prend en charge le cadrage, l’installation, les connexions prévues, la formation de vos équipes et le suivi. Vos collaborateurs prennent en main les agents à partir de situations de leur quotidien. Nous ajustons ensuite les usages avec leurs retours.' },
   { q: 'Que prépare-t-on pour le premier rendez-vous ?', a: 'Venez avec un exemple de tâche qui prend du temps à vos équipes, les outils concernés et les contraintes à respecter. Nous regardons ensemble quel premier usage envisager et les points à vérifier pour le construire sur mesure.' },

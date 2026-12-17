@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowUpRight, Bot, Check, Fingerprint, History, KeyRound, LockKeyhole, Plug, ShieldCheck } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { softwareConnectors } from '@/lib/connectors-software';
@@ -34,7 +35,7 @@ export function ConnectorPagesMarquee({ current, soft = false }: { current?: str
 }
 
 /** Où s'utilise un connecteur : vos logiciels, le connecteur Althoce, puis votre IA ; La Centrale en bandeau compact. */
-const flowSoftware = [
+export const flowSoftware = [
   { name: 'Pennylane', logo: '/logos/connecteurs/pennylane.svg', kind: 'Comptabilité' },
   { name: 'ACD', logo: '/logos/connecteurs/acd.webp', kind: 'Comptabilité' },
   { name: 'Sage', logo: '/logos/connecteurs/sage.svg', kind: 'Gestion' },
@@ -48,47 +49,62 @@ const flowAi = [
   { name: 'Copilot', logo: '/logos/copilot.svg' },
 ];
 
-/* Géométrie du schéma (px), partagée avec le CSS par des variables : une ligne par logiciel, une par IA. */
-const IN = { h: 46, gap: 8, count: flowSoftware.length + 1 };
-const OUT = { h: 58, gap: 14, count: flowAi.length + 1 };
-const span = (g: typeof IN) => g.count * g.h + (g.count - 1) * g.gap;
-const FLOW_H = Math.max(span(IN), span(OUT));
-const FLOW_W = 320;
-const rowY = (g: typeof IN, i: number) => (FLOW_H - span(g)) / 2 + i * (g.h + g.gap) + g.h / 2;
-const inPaths = Array.from({ length: IN.count }, (_, i) => `M0 ${rowY(IN, i)} C ${FLOW_W * 0.26} ${rowY(IN, i)}, ${FLOW_W * 0.2} ${FLOW_H / 2}, ${FLOW_W / 2} ${FLOW_H / 2}`);
-const outPaths = Array.from({ length: OUT.count }, (_, i) => `M${FLOW_W / 2} ${FLOW_H / 2} C ${FLOW_W * 0.8} ${FLOW_H / 2}, ${FLOW_W * 0.74} ${rowY(OUT, i)}, ${FLOW_W} ${rowY(OUT, i)}`);
+export type FlowItem = { key: string; className?: string; content: ReactNode };
+
+/**
+ * Schéma « à gauche, au centre, à droite » : une ligne par élément de gauche converge vers le nœud central,
+ * une ligne repart vers chaque élément de droite, avec des impulsions animées. Géométrie partagée avec le CSS
+ * par des variables (--flow-h, --in-h, --in-gap, --out-h, --out-gap). Utilisé par les connecteurs et La Centrale.
+ */
+export function FlowDiagram({ inLabel, outLabel, inItems, outItems, node, nodeLabel, outRow = { h: 58, gap: 14 } }: { inLabel: ReactNode; outLabel: ReactNode; inItems: FlowItem[]; outItems: FlowItem[]; node: ReactNode; nodeLabel: ReactNode; outRow?: { h: number; gap: number } }) {
+  const IN = { h: 46, gap: 8, count: inItems.length };
+  const OUT = { ...outRow, count: outItems.length };
+  const span = (g: typeof IN) => g.count * g.h + (g.count - 1) * g.gap;
+  const FLOW_H = Math.max(span(IN), span(OUT));
+  const FLOW_W = 320;
+  const rowY = (g: typeof IN, i: number) => (FLOW_H - span(g)) / 2 + i * (g.h + g.gap) + g.h / 2;
+  const inPaths = Array.from({ length: IN.count }, (_, i) => `M0 ${rowY(IN, i)} C ${FLOW_W * 0.26} ${rowY(IN, i)}, ${FLOW_W * 0.2} ${FLOW_H / 2}, ${FLOW_W / 2} ${FLOW_H / 2}`);
+  const outPaths = Array.from({ length: OUT.count }, (_, i) => `M${FLOW_W / 2} ${FLOW_H / 2} C ${FLOW_W * 0.8} ${FLOW_H / 2}, ${FLOW_W * 0.74} ${rowY(OUT, i)}, ${FLOW_W} ${rowY(OUT, i)}`);
+  const vars = { ['--flow-h' as string]: `${FLOW_H}px`, ['--in-h' as string]: `${IN.h}px`, ['--in-gap' as string]: `${IN.gap}px`, ['--out-h' as string]: `${OUT.h}px`, ['--out-gap' as string]: `${OUT.gap}px` };
+  return <div className={s.flow} style={vars}>
+    <p className={`${s.flowLabel} ${s.flowLabelIn}`}>{inLabel}</p>
+    <p className={`${s.flowLabel} ${s.flowLabelOut}`}>{outLabel}</p>
+    <ul className={`${s.flowList} ${s.flowIn}`}>{inItems.map(x => <li key={x.key} className={x.className}>{x.content}</li>)}</ul>
+    <div className={s.flowHub} aria-hidden="true">
+      <svg className={s.flowSvg} viewBox={`0 0 ${FLOW_W} ${FLOW_H}`} preserveAspectRatio="none">
+        {[...inPaths, ...outPaths].map(d => <path key={d} className={s.flowTrack} d={d} />)}
+        {inPaths.map((d, i) => <path key={d} className={s.flowPulse} d={d} style={{ animationDelay: `${-i * 0.37}s` }} />)}
+        {outPaths.map((d, i) => <path key={d} className={s.flowPulse} d={d} style={{ animationDelay: `${-0.9 - i * 0.41}s` }} />)}
+      </svg>
+      <span className={s.flowLine} />
+      <span className={s.flowNode}>{node}</span>
+      <span className={s.flowNodeLabel}>{nodeLabel}</span>
+      <span className={s.flowLine} />
+    </div>
+    <ul className={`${s.flowList} ${s.flowOut}`}>{outItems.map(x => <li key={x.key} className={x.className}>{x.content}</li>)}</ul>
+  </div>;
+}
+
+/** Une ligne « logiciel » du schéma : logo (ou nom), et sa famille. */
+export function softwareFlowItems(list: { name: string; logo?: string; kind: string; current?: boolean }[], currentClass?: string): FlowItem[] {
+  return [
+    ...list.map(x => ({ key: x.name, className: x.current ? currentClass : undefined, content: <>{x.logo && <span className={s.srOnly}>{x.name}</span>}<BrandMark name={x.name} logo={x.logo} /><span className={s.flowKind}>{x.kind}</span></> })),
+    { key: 'autres', className: s.flowMore, content: <><span>Et les vôtres</span><span className={s.flowKind}>CRM, ERP, logiciel métier</span></> },
+  ];
+}
 
 export function SurfacesSection({ id = 'utiliser', soft = false, current }: { id?: string; soft?: boolean; current?: { name: string; logo?: string } }) {
   const software = current
     ? [{ ...current, kind: 'Votre logiciel', current: true }, ...flowSoftware.filter(x => !current.name.startsWith(x.name)).slice(0, flowSoftware.length - 1).map(x => ({ ...x, current: false }))]
     : flowSoftware.map(x => ({ ...x, current: false }));
-  const vars = { ['--flow-h' as string]: `${FLOW_H}px`, ['--in-h' as string]: `${IN.h}px`, ['--in-gap' as string]: `${IN.gap}px`, ['--out-h' as string]: `${OUT.h}px`, ['--out-gap' as string]: `${OUT.gap}px` };
+  const aiItems: FlowItem[] = [
+    // eslint-disable-next-line @next/next/no-img-element
+    ...flowAi.map(x => ({ key: x.name, content: <><img src={x.logo} alt="" width={24} height={24} /><span>{x.name}</span></> })),
+    { key: 'autres', content: <><span className={s.flowBot}><Bot size={16} aria-hidden="true" /></span><span>Autres IA agentiques</span></> },
+  ];
   return <section className={`${b.section} ${soft ? b.soft : ''}`} aria-labelledby={`${id}-title`}><div className={b.container}>
     <div className={s.sectionHeading}><h2 id={`${id}-title`}>Utilisez-le<br /><span>là où vous travaillez.</span></h2><p>Un même connecteur relie tous vos logiciels à l’IA de vos équipes : Claude, ChatGPT, Copilot ou toute autre IA agentique.</p></div>
-    <div className={s.flow} style={vars}>
-      <p className={`${s.flowLabel} ${s.flowLabelIn}`}>Vos logiciels</p>
-      <p className={`${s.flowLabel} ${s.flowLabelOut}`}>Votre IA</p>
-      <ul className={`${s.flowList} ${s.flowIn}`}>
-        {software.map(x => <li key={x.name} className={x.current ? s.flowCurrent : undefined}>{x.logo && <span className={s.srOnly}>{x.name}</span>}<BrandMark name={x.name} logo={x.logo} /><span className={s.flowKind}>{x.kind}</span></li>)}
-        <li className={s.flowMore}><span>Et les vôtres</span><span className={s.flowKind}>CRM, ERP, logiciel métier</span></li>
-      </ul>
-      <div className={s.flowHub} aria-hidden="true">
-        <svg className={s.flowSvg} viewBox={`0 0 ${FLOW_W} ${FLOW_H}`} preserveAspectRatio="none">
-          {[...inPaths, ...outPaths].map(d => <path key={d} className={s.flowTrack} d={d} />)}
-          {inPaths.map((d, i) => <path key={d} className={s.flowPulse} d={d} style={{ animationDelay: `${-i * 0.37}s` }} />)}
-          {outPaths.map((d, i) => <path key={d} className={s.flowPulse} d={d} style={{ animationDelay: `${-0.9 - i * 0.41}s` }} />)}
-        </svg>
-        <span className={s.flowLine} />
-        <span className={s.flowNode}><Plug size={24} /></span>
-        <span className={s.flowNodeLabel}>Connecteur Althoce</span>
-        <span className={s.flowLine} />
-      </div>
-      <ul className={`${s.flowList} ${s.flowOut}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {flowAi.map(x => <li key={x.name}><img src={x.logo} alt="" width={24} height={24} /><span>{x.name}</span></li>)}
-        <li><span className={s.flowBot}><Bot size={16} aria-hidden="true" /></span><span>Autres IA agentiques</span></li>
-      </ul>
-    </div>
+    <FlowDiagram inLabel="Vos logiciels" outLabel="Votre IA" inItems={softwareFlowItems(software, s.flowCurrent)} outItems={aiItems} node={<Plug size={24} />} nodeLabel="Connecteur Althoce" />
     <div className={s.centraleBand}>
       <p className={s.centraleSign}>La Centrale <span>by Althoce</span></p>
       <p className={s.centraleText}>Vous préférez tout réunir ? Le connecteur fonctionne aussi dans La Centrale, la plateforme IA d’Althoce : vos agents, vos accès et vos règles au même endroit.</p>
