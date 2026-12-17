@@ -2,8 +2,9 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Building2, Check, Cloud, Copy
 import { Breadcrumb, FaqSection, MethodSection, PreAuditCTA } from '@/components/brand/Sections';
 import { FlowDiagram, flowSoftware, softwareFlowItems, type FlowItem } from '@/components/connectors/ConnectorBits';
 import LogoWall from '@/components/connectors/LogoWall';
+import { PreAuditLink } from '@/components/PreAuditLink';
 import { Logo } from '@/components/ui/brand/Logo';
-import { centrale, centraleAgents, centraleBefore, centraleFaqs, centraleGrowth, centraleHero, centraleMethod, centraleRuleExample, centraleRules, centraleSectors, centraleTeams, centraleUses } from '@/lib/centrale-content';
+import { centraleAgents, centraleBefore, centraleFaqs, centraleGrowth, centraleHero, centraleMethod, centraleRuleExample, centraleRules, centraleSectors, centraleTeams, centraleUses } from '@/lib/centrale-content';
 import CentraleVideo from './CentraleVideo';
 import v from './CentraleVideo.module.css';
 import CentraleUseCases from './CentraleUseCases';
@@ -33,7 +34,7 @@ export default function CentralePage() {
       <div className={s.heroGrid}>
         <div className={s.heroCopy}><p className={s.signature}>La Centrale <span>by Althoce</span></p><h1 id="centrale-title">Vos agents IA, <br />chez vous, <br /><span>sur une seule plateforme.</span></h1></div>
         <div className={v.heroVideo}><CentraleVideo /></div>
-        <div className={s.heroCta}><p className={s.intro}>{centraleHero.intro}</p><ul className={s.heroPromises}>{centraleHero.promises.map(p => <li key={p}><Check size={15} aria-hidden="true" />{p}</li>)}</ul><div className={s.heroActions}><a href={centrale.contactHref} className={b.primary}>Prendre rendez-vous<ArrowUpRight size={18} aria-hidden="true" /></a><a href="#centrale-usages" className={s.exploreLink}>Voir ce qu’ils préparent<ArrowDown size={16} aria-hidden="true" /></a></div><p className={s.heroNote}>Le premier échange dure trente minutes. Il est offert.</p></div>
+        <div className={s.heroCta}><p className={s.intro}>{centraleHero.intro}</p><ul className={s.heroPromises}>{centraleHero.promises.map(p => <li key={p}><Check size={15} aria-hidden="true" />{p}</li>)}</ul><div className={s.heroActions}><PreAuditLink placement="hero" className={b.primary}>Prendre rendez-vous<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink><a href="#centrale-usages" className={s.exploreLink}>Voir ce qu’ils préparent<ArrowDown size={16} aria-hidden="true" /></a></div><p className={s.heroNote}>Le premier échange dure trente minutes. Il est offert.</p></div>
       </div>
     </div></section>
 
@@ -66,7 +67,7 @@ export default function CentralePage() {
 
     <section id="centrale-usages" className={b.section} aria-labelledby="centrale-usages-title"><div className={b.container}>
       <div className={s.sectionHeading}><h2 id="centrale-usages-title">Confiez-leur un dossier. <br /><span>Ils préparent, vous validez.</span></h2><p>Ils rassemblent les pièces, préparent la réponse et travaillent enfin ensemble. La nuit aussi, le travail se prépare. Et rien ne part sans votre accord.</p></div>
-      <CentraleUseCases cases={centraleUses} contactHref={centrale.contactHref} />
+      <CentraleUseCases cases={centraleUses} />
     </div></section>
 
     <section className={`${b.section} ${b.soft}`} aria-labelledby="centrale-regles-title"><div className={`${b.container} ${s.rulesGrid}`}>
@@ -86,7 +87,7 @@ export default function CentralePage() {
 
     <section className={b.section} aria-labelledby="centrale-logiciels-title"><div className={b.container}>
       <div className={s.sectionHeading}><h2 id="centrale-logiciels-title">Branchée sur vos logiciels. <br /><span>Même ceux qui n’ont pas d’API.</span></h2><p>Vos équipes écrivent simplement à leurs agents, ou leur confient une tâche. Les agents, eux, vont chercher l’information dans vos logiciels, même les plus anciens.</p></div>
-      <LogoWall moreHref={centrale.contactHref} />
+      <LogoWall bookPreAudit />
       <p className={cs.brandNote}>Quelques logiciels déjà branchés par Althoce. Les noms et logos cités appartiennent à leurs éditeurs ; Althoce n’est affilié à aucun d’eux.</p>
       <a href="/connecteur-mcp/" className={s.exploreLink}>Voir tous les connecteurs MCP<ArrowUpRight size={16} aria-hidden="true" /></a>
     </div></section>
@@ -125,9 +126,9 @@ export default function CentralePage() {
     </div></section>
 
     <MethodSection id="accompagnement-centrale" title="Du premier échange aux usages quotidiens." description="Nous définissons le travail à confier aux agents, installons la plateforme et aidons vos équipes à l’utiliser. Althoce reste à vos côtés pour la faire évoluer." steps={centraleMethod} image={atelier} alt="Une équipe échange autour de documents et d’un ordinateur pendant un atelier." />
-    <section className={s.proof} aria-labelledby="centrale-terrain-title"><div className={`${b.container} ${s.proofInner}`}><span className={s.proofIcon}><Layers3 size={28} aria-hidden="true" /></span><div><h2 id="centrale-terrain-title">Déjà sur le terrain.</h2><p>La technologie est déjà en service dans des cabinets d’expertise comptable.</p></div><a href={centrale.contactHref}>Parlons de votre contexte<ArrowUpRight size={18} aria-hidden="true" /></a></div></section>
+    <section className={s.proof} aria-labelledby="centrale-terrain-title"><div className={`${b.container} ${s.proofInner}`}><span className={s.proofIcon}><Layers3 size={28} aria-hidden="true" /></span><div><h2 id="centrale-terrain-title">Déjà sur le terrain.</h2><p>La technologie est déjà en service dans des cabinets d’expertise comptable.</p></div><PreAuditLink placement="terrain">Parlons de votre contexte<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink></div></section>
 
     <FaqSection id="questions-centrale" title="Vos questions, avant de vous lancer." description="Outils, données, validation et accompagnement : les repères pour envisager votre projet." items={centraleFaqs} showContactLink={false} />
-    <PreAuditCTA id="rendez-vous-centrale" title={<>Commençons par <br />un usage concret.</>} description="Un dossier à préparer, des pièces à rassembler, des réponses qui s’accumulent. Parlez-nous de ce qui prend du temps à vos équipes : nous regarderons ensemble par où commencer." ctaLabel="Prendre rendez-vous" note="Le premier échange dure trente minutes, et il est offert." />
+    <PreAuditCTA id="rendez-vous-centrale" title={<>Commençons par <br />un usage concret.</>} description="Un dossier à préparer, des pièces à rassembler, des réponses qui s’accumulent. Parlez-nous de ce qui prend du temps à vos équipes : nous regarderons ensemble par où commencer." note="Le premier échange dure trente minutes, et il est offert." />
   </main>;
 }

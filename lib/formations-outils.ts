@@ -15,7 +15,8 @@ export interface ToolLevel {
   skills: string[];
   prereq: string;
   format: string;
-  link: { href: string; label: string };
+  /** `book` : ouvre le calendrier pré-audit au lieu de `href`. */
+  link: { href: string; label: string; book?: boolean };
 }
 
 export interface ToolCase {
@@ -58,7 +59,7 @@ const levelTwoFormat = 'Formation IA métier personnalisée : 1 journée de 7 he
 const levelThreeFormat = 'Atelier sur mesure : programme et durée définis avec vous lors d’un premier échange.';
 const levelOneLink = { href: '/services/formation-ia/ia-fondamentaux/', label: 'Voir le programme de la Formation IA métier' };
 const levelTwoLink = { href: '/services/formation-ia/ia-avancee/', label: 'Voir le programme de la formation personnalisée' };
-const levelThreeLink = { href: '/contact/', label: 'Préparer un atelier' };
+const levelThreeLink = { href: '', label: 'Préparer un atelier', book: true };
 const buildPrereq = 'Être à l’aise avec les fichiers et les outils de votre poste. Des notions de développement aident, sans être obligatoires.';
 const sensitiveData = 'les informations à ne pas saisir selon votre cadre : secret professionnel, données de santé, données clients identifiantes.';
 

@@ -9,6 +9,12 @@ export const brand = {
 };
 
 /** Coordonnées publiées sur la page Contact. Une seule source pour les documents remis aux visiteurs. */
+/** Calendrier de rendez-vous pré-audit (Google Agenda, visio Google Meet), fourni par Espoir le 17/12/2026. */
+export const PREAUDIT_BOOKING_URL = 'https://calendar.app.google/chmjfEKzNPVkXPGW8';
+
+/** « Comment nous avez-vous connus ? » : liste fermée, contrôlée aussi côté serveur (lib/lead-security.ts). */
+export { CONTACT_CHANNELS as contactChannels } from './contact-channels';
+
 export const contact = {
   email: 'espoir@contact.althoce.com',
   /** Ligne directe d'Espoir Mwami, fournie par lui le 09/12/2026. Format international pour les visiteurs hors de France. */

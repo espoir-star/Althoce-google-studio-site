@@ -1,4 +1,5 @@
 'use client';
+import { PreAuditLink } from '@/components/PreAuditLink';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { steps } from '@/lib/data';
@@ -92,11 +93,11 @@ function Hero() {
               45 collaborateurs, e-commerce industriel B2B, un assistant administratif qui démissionnait tous les 12 à 18 mois faute de soutenabilité du poste. 3 agents IA ops déployés en 6 semaines. Voici comment le distributeur a stabilisé son back-office et triplé son volume sans embauche.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <a href="/contact/" style={{ padding: '14px 28px', borderRadius: 9999, background: '#09090b', color: '#fff', textDecoration: 'none', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, transition: 'transform .15s,box-shadow .15s' }}
+              <PreAuditLink placement="hero" style={{ padding: '14px 28px', borderRadius: 9999, background: '#09090b', color: '#fff', textDecoration: 'none', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, transition: 'transform .15s,box-shadow .15s' }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'scale(1.03)'; (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 6px 24px rgba(0,0,0,.25)'; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'scale(1)'; (e.currentTarget as HTMLAnchorElement).style.boxShadow = 'none'; }}>
                 Discuter de votre projet →
-              </a>
+              </PreAuditLink>
               <a href="#resultats" style={{ padding: '14px 28px', borderRadius: 9999, border: '1.5px solid #e4e4e7', color: '#09090b', textDecoration: 'none', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, background: '#fff', transition: 'border-color .15s' }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = EMERALD; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = '#e4e4e7'; }}>
@@ -645,11 +646,11 @@ function VotreCas() {
             onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'scale(1)'; }}>
             Découvrir Agent IA pour les ops →
           </a>
-          <a href="/contact/" style={{ padding: '14px 28px', borderRadius: 9999, border: `1.5px solid ${EMERALD}40`, color: EMERALD, textDecoration: 'none', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, background: `${EMERALD}08`, transition: 'border-color .15s,background .15s' }}
+          <PreAuditLink placement="final" style={{ padding: '14px 28px', borderRadius: 9999, border: `1.5px solid ${EMERALD}40`, color: EMERALD, textDecoration: 'none', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, background: `${EMERALD}08`, transition: 'border-color .15s,background .15s' }}
             onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = `${EMERALD}80`; (e.currentTarget as HTMLAnchorElement).style.background = `${EMERALD}14`; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = `${EMERALD}40`; (e.currentTarget as HTMLAnchorElement).style.background = `${EMERALD}08`; }}>
             Discuter de votre projet (30 min offertes) →
-          </a>
+          </PreAuditLink>
         </div>
         <div style={{ marginTop: 40, paddingTop: 32, borderTop: '1px solid #e4e4e7' }}>
           <div style={{ fontSize: 12, fontWeight: 800, color: '#a1a1aa', textTransform: 'uppercase', letterSpacing: '.12em', marginBottom: 16 }}>Voir d'autres cas clients</div>

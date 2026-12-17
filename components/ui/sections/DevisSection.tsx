@@ -1,4 +1,5 @@
 'use client';
+import { PreAuditLink } from '@/components/PreAuditLink';
 
 /**
  * Section devis — remplace les anciennes sections Pricing.
@@ -58,11 +59,11 @@ function DarkBlock({ visible }: { visible: boolean }) {
         Après 30 minutes d'échange, vous repartez avec un chiffrage engageant et un périmètre écrit.
         Si un outil du marché suffit, on vous le dit et on ne développe pas.
       </p>
-      <a href="/contact/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 32px', borderRadius: 9999, background: AC, color: '#fff', fontSize: 15, fontWeight: 700, textDecoration: 'none', transition: 'transform .2s', boxShadow: `0 4px 16px ${AC}40` }}
+      <PreAuditLink placement="devis" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 32px', borderRadius: 9999, background: AC, color: '#fff', fontSize: 15, fontWeight: 700, textDecoration: 'none', transition: 'transform .2s', boxShadow: `0 4px 16px ${AC}40` }}
         onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(-2px)'; }}
         onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(0)'; }}>
         Obtenir un devis →
-      </a>
+      </PreAuditLink>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 28px', marginTop: 32 }}>
         {reassurance.map((r) => (
           <div key={r} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 600, color: '#a1a1aa' }}>

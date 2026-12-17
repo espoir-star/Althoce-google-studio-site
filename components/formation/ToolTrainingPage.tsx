@@ -1,3 +1,4 @@
+import { PreAuditLink } from '@/components/PreAuditLink';
 import Image from 'next/image';
 import { ArrowUpRight, Check } from 'lucide-react';
 import TrustStrip from '@/components/brand/TrustStrip';
@@ -24,7 +25,7 @@ export default function ToolTrainingPage({ training: t }: { training: ToolTraini
         <h1>{t.title}.<br /><span>{t.heroSpan}</span></h1>
         <p className={b.lead}>{t.chapo}</p>
         <div className={s.heroActions}>
-          <a className={b.primary} href="/contact/">{t.cta.label}<ArrowUpRight size={18} aria-hidden="true" /></a>
+          <PreAuditLink placement="hero" className={b.primary}>{t.cta.label}<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink>
           <a className={s.secondary} href="#niveaux">Voir les trois niveaux</a>
         </div>
       </div>
@@ -47,7 +48,7 @@ export default function ToolTrainingPage({ training: t }: { training: ToolTraini
         <p>{level.text}</p>
         <ul className={s.skills}>{level.skills.map(x => <li key={x}><Check size={18} aria-hidden="true" /><span>{x}</span></li>)}</ul>
         <dl className={s.levelFacts}><div><dt>Prérequis</dt><dd>{level.prereq}</dd></div><div><dt>Format</dt><dd>{level.format}</dd></div></dl>
-        <a className={s.levelLink} href={level.link.href}>{level.link.label}<ArrowUpRight size={18} aria-hidden="true" /></a>
+        {level.link.book ? <PreAuditLink placement="atelier" className={s.levelLink}>{level.link.label}<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink> : <a className={s.levelLink} href={level.link.href}>{level.link.label}<ArrowUpRight size={18} aria-hidden="true" /></a>}
       </li>)}</ol>
     </div></section>
 
@@ -86,6 +87,6 @@ export default function ToolTrainingPage({ training: t }: { training: ToolTraini
     </div></section>
 
     <FaqSection id="faq" title={`Vos questions sur la ${t.title.charAt(0).toLowerCase()}${t.title.slice(1)}.`} description="Abonnement, niveaux, données et financement : les réponses pour préparer votre formation." items={t.faq} />
-    <PreAuditCTA title={t.cta.title} description={t.cta.text} ctaLabel={t.cta.label} />
+    <PreAuditCTA title={t.cta.title} description={t.cta.text} />
   </main>;
 }

@@ -1,4 +1,5 @@
 'use client';
+import { PreAuditLink } from '@/components/PreAuditLink';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { steps } from '@/lib/data';
@@ -96,12 +97,12 @@ function Hero() {
               120 collaborateurs, 200 tickets par jour, une équipe support 12 personnes saturée par 70 % de questions répétitives. Un agent IA intégré à Zendesk déployé en 4 semaines. Voici comment le SaaS a transformé son support sans supprimer un seul poste.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <a href="/contact/"
+              <PreAuditLink placement="hero"
                 style={{ padding: '14px 28px', borderRadius: 9999, background: '#09090b', color: '#fff', textDecoration: 'none', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, transition: 'transform .15s,box-shadow .15s' }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'scale(1.03)'; (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 6px 24px rgba(0,0,0,.25)'; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'scale(1)'; (e.currentTarget as HTMLAnchorElement).style.boxShadow = 'none'; }}>
                 Discuter de votre projet →
-              </a>
+              </PreAuditLink>
               <a href="#resultats"
                 style={{ padding: '14px 28px', borderRadius: 9999, border: '1.5px solid #e4e4e7', color: '#09090b', textDecoration: 'none', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, background: '#fff', transition: 'border-color .15s' }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = TEAL; }}
@@ -630,12 +631,12 @@ function VotreCas() {
             onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'scale(1)'; }}>
             Découvrir Agent IA pour le service client →
           </a>
-          <a href="/contact/"
+          <PreAuditLink placement="final"
             style={{ padding: '14px 28px', borderRadius: 9999, border: `1.5px solid ${TEAL}40`, color: TEAL, textDecoration: 'none', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6, background: `${TEAL}08`, transition: 'border-color .15s,background .15s' }}
             onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = `${TEAL}80`; (e.currentTarget as HTMLAnchorElement).style.background = `${TEAL}14`; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = `${TEAL}40`; (e.currentTarget as HTMLAnchorElement).style.background = `${TEAL}08`; }}>
             Discuter de votre projet (30 min offertes) →
-          </a>
+          </PreAuditLink>
         </div>
         <div style={{ marginTop: 40, paddingTop: 32, borderTop: '1px solid #e4e4e7' }}>
           <div style={{ fontSize: 12, fontWeight: 800, color: '#a1a1aa', textTransform: 'uppercase', letterSpacing: '.12em', marginBottom: 16 }}>Voir d'autres cas clients</div>

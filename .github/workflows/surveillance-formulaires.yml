@@ -1,0 +1,34 @@
+# Surveillance du circuit des formulaires : vérifie toutes les heures que le serveur n8n (qui reçoit les demandes
+# de contact et du test de maturité) répond. S'il ne répond pas après trois essais, l'action échoue et GitHub
+# prévient par e-mail. Lecture seule, aucun secret. Ajoutée le 17/12/2026 pour être prévenu si n8n tombe un jour.
+name: Surveillance des formulaires
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: surveillance-formulaires
+  cancel-in-progress: true
+
+jobs:
+  n8n:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Vérifier que n8n répond
+        env:
+          URL: https://n8n.althoce.fr/healthz
+        run: |
+          for essai in 1 2 3; do
+            code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$URL" || true)
+            echo "Essai $essai : HTTP $code"
+            if [ "$code" = "200" ]; then echo "n8n répond : les demandes du site peuvent arriver."; exit 0; fi
+            [ "$essai" -lt 3 ] && sleep 30
+          done
+          echo "::error title=n8n ne répond pas::Le serveur n8n ne répond pas (HTTP $code). Les demandes de contact n'arrivent plus dans le tableau des prospects ; seule la notification e-mail directe (si BREVO_API_KEY est définie) les transmet."
+          exit 1

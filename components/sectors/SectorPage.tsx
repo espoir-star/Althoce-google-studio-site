@@ -1,3 +1,4 @@
+import { PreAuditLink } from '@/components/PreAuditLink';
 import Image from "next/image";
 import { ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { sectorFaq, type SectorStory } from "@/lib/sectors-content";
@@ -38,10 +39,10 @@ export default function SectorPage({ story: d }: { story: SectorStory }) {
             <h1>{d.heading}</h1>
             <p className={b.lead}>{d.intro}</p>
             <div className={s.actions}>
-              <a href="/contact/" className={b.primary}>
+              <PreAuditLink placement="hero" className={b.primary}>
                 Parlons de votre projet
                 <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
+              </PreAuditLink>
               <TextLink href="#usages">Voir les exemples d’agents</TextLink>
             </div>
           </div>
