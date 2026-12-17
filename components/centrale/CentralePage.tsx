@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Building2, Check, Cloud, Copy, Eye, FileStack, FileText, Fingerprint, History, Layers3, LockKeyhole, Mail, MessageSquare, Plus, Receipt, Server, ShieldCheck, SlidersHorizontal, Target, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Building2, Check, Cloud, Copy, Eye, FileStack, FileText, Fingerprint, History, Layers3, LockKeyhole, Mail, MessageSquare, Plus, Receipt, Server, ShieldCheck, Target, Users, X } from 'lucide-react';
 import { Breadcrumb, FaqSection, MethodSection, PreAuditCTA } from '@/components/brand/Sections';
 import { FlowDiagram, flowSoftware, softwareFlowItems, type FlowItem } from '@/components/connectors/ConnectorBits';
 import LogoWall from '@/components/connectors/LogoWall';
@@ -108,12 +108,13 @@ export default function CentralePage() {
     <section className={`${b.section} ${s.evolutionSection}`} aria-labelledby="centrale-evolution-title"><div className={b.container}>
       <div className={s.sectionHeading}><h2 id="centrale-evolution-title">Construite pour vous. <br /><span>Elle grandit avec vous.</span></h2><p>Ce n’est pas un outil générique. Vous commencez par une priorité, puis un nouvel agent s’ajoute, sans repartir de zéro.</p></div>
       <ol className={s.growth}>{centraleGrowth.map((g, i) => <li key={g.title}>
+        {i > 0 && <span className={s.growthArrow} aria-hidden="true"><ArrowRight size={15} /></span>}
         <div className={s.platform} aria-hidden="true">
-          <p className={s.platformHead}><span className={s.windowLogo}><Logo variant="white" size={13} /></span>La Centrale</p>
-          <div className={s.slots}>{[0, 1, 2].map(k => k < g.agents
-            ? <span key={k} className={`${s.slot} ${k === g.agents - 1 && i < 2 ? s.slotNew : ''}`}><Bot size={15} />Agent {k + 1}</span>
-            : <span key={k} className={`${s.slot} ${s.slotEmpty}`}><Plus size={15} /></span>)}</div>
-          {i === 2 && <span className={s.tuned}><SlidersHorizontal size={14} />Ajustés avec vos retours</span>}
+          <div className={s.platformHead}><span className={s.windowLogo}><Logo variant="white" size={13} /></span><span>La Centrale</span><span className={s.platformCount}>{g.count}</span></div>
+          <div className={s.tiles}>
+            {Array.from({ length: g.agents }, (_, k) => <span key={k} className={`${s.tile} ${k >= g.agents - g.added ? s.tileNew : ''}`}><Bot size={18} /></span>)}
+            {g.more && <span className={`${s.tile} ${s.tileMore}`}><Plus size={18} /></span>}
+          </div>
         </div>
         <h3>{g.title}</h3><p>{g.text}</p>
       </li>)}</ol>
