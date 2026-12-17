@@ -83,10 +83,11 @@ export const centraleRuleExample = {
 };
 
 /** « Un nouvel agent s'ajoute, sans repartir de zéro. » */
+/** Illustration : 2, puis 3, puis 5 agents et plus (demande d'Espoir du 17/12/2026). `added` : agents ajoutés à l'étape. */
 export const centraleGrowth = [
-  { title: 'Commencer par l’utile', text: 'Un premier agent, sur la tâche qui prend le plus de temps à vos équipes.', agents: 1 },
-  { title: 'Ajouter sans repartir de zéro', text: 'Un nouvel agent s’ajoute sur la même plateforme, avec les mêmes accès et les mêmes règles.', agents: 2 },
-  { title: 'Ajuster avec vous', text: 'Althoce affine chaque agent à partir des retours de vos équipes.', agents: 3 },
+  { title: 'Commencer par l’utile', text: 'Deux premiers agents, sur les tâches qui prennent le plus de temps à vos équipes.', agents: 2, added: 2, count: '2 agents', more: false },
+  { title: 'Ajouter sans repartir de zéro', text: 'Un nouvel agent s’ajoute sur la même plateforme, avec les mêmes accès et les mêmes règles.', agents: 3, added: 1, count: '3 agents', more: false },
+  { title: 'Grandir avec vous', text: 'D’autres agents suivent, au rythme de vos besoins. Althoce les ajuste avec les retours de vos équipes.', agents: 5, added: 2, count: '5 agents et plus', more: true },
 ];
 
 export type CentraleUseCase = {
