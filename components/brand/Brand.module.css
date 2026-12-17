@@ -54,8 +54,19 @@
 .callAction .primary:hover { background: #e7efff; }
 .callContent .callAction > p { font-size: 12px; margin-top: 14px; }
 .callSection :focus-visible { outline-color: white; }
+/* Bandeau avec formulaire (17/12/2026) : texte à gauche, formulaire à droite ; empilés sous 900 px. */
+.callForm { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
+.callIntro { padding-top: 8px; }
+.callPromises { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; }
+.callPromises li { display: flex; align-items: center; gap: 10px; color: #eef3ff; font-size: 15px; }
+.callPromises svg { flex-shrink: 0; color: #b7d3ff; }
+.callSection .callBook { display: flex; gap: 12px; align-items: flex-start; margin-top: 28px; padding: 16px 18px; border-radius: 14px; background: #ffffff14; border: 1px solid #ffffff2e; color: #eef3ff; font-size: 15px; line-height: 1.55; max-width: 460px; }
+.callBook > svg { flex-shrink: 0; margin-top: 2px; color: #b7d3ff; }
+.callBookLink { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.callBookLink:hover { color: #dbe8ff; }
 @media(max-width:1100px) { .container { width: calc(100% - 64px); } .heroGrid, .methodGrid, .faqGrid, .sectionHeading { gap: 40px; } }
 @media(max-width:900px) { .container { width: calc(100% - 48px); } .heroGrid, .methodGrid, .faqGrid, .callContent { grid-template-columns: minmax(0,1fr); gap: 32px; } .section { padding-block: 64px; } .hero { padding-block: 88px 56px; } .methodPhoto { aspect-ratio: 1.6; } .methodSteps { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } .methodSteps li { padding: 0; } .methodSteps li::before { display: none; } .callAction { text-align: left; } }
 @media(max-width:600px) { .container { width: calc(100% - 40px); } .page h1 { font-size: clamp(32px,8.2vw,44px); } .page h2, .callSection h2 { font-size: 30px; } .section { padding-block: 52px; } .sectionHeading { grid-template-columns: 1fr; gap: 20px; margin-bottom: 30px; } .methodSteps { grid-template-columns: 1fr; gap: 0; } .methodSteps li { padding-bottom: 28px; gap: 18px; } .methodSteps li:not(:last-child)::before { display: block; } .methodSteps p, .faqItem p { font-size: 16px; } .faqItem p { padding-right: 0; } .callSection { padding-block: 56px; } .callAction { text-align: center; } .callAction .primary { width: 100%; } }
 @media(max-width:359px) { .container { width: calc(100% - 32px); } .primary { font-size: 13px; gap: 10px; } }
+@media(max-width:900px) { .callForm { grid-template-columns: minmax(0,1fr); gap: 36px; } .callSection .callBook { max-width: none; } }
 @media(prefers-reduced-motion:reduce) { .page *, .callSection * { animation: none !important; transition: none !important; } }

@@ -7,8 +7,6 @@ export const centrale = {
   url: 'https://althoce.com/ia-souveraine/',
   title: 'IA souveraine pour entreprises : La Centrale by Althoce',
   description: 'Vos agents IA sur une seule plateforme sur mesure, reliée à vos outils et hébergée en France ou sur vos serveurs, avec La Centrale by Althoce.',
-  // Même parcours que les CTA des services. Le calendrier connecteurs a un autre objet.
-  contactHref: '/contact/',
 };
 
 /**

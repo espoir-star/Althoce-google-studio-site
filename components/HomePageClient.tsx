@@ -1,3 +1,4 @@
+import { PreAuditLink } from '@/components/PreAuditLink';
 import Image from 'next/image';
 import { ArrowUpRight, ArrowRight, Check, Compass, GraduationCap, Layers3, Plus, RefreshCw } from 'lucide-react';
 import TrustStrip from './brand/TrustStrip';
@@ -44,7 +45,7 @@ function Hero() {
         <p className={s.heroAudience}>{brand.audience}</p>
         <p className={s.lead}>{brand.description}</p>
         <div className={s.actions}>
-          <a className={s.primary} href="/contact/">Réserver mon pré-audit offert<ArrowUpRight size={18} aria-hidden="true" /></a>
+          <PreAuditLink placement="hero" className={s.primary}>Réserver mon pré-audit offert<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink>
           <a className={s.secondary} href="#services">Découvrir nos accompagnements<ArrowRight size={17} aria-hidden="true" /></a>
         </div>
         <p className={s.heroNote}><Check size={16} aria-hidden="true" />30 min offertes<span aria-hidden="true">·</span>Sans engagement</p>

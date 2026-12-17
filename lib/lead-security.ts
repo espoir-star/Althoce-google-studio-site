@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { CONTACT_CHANNELS } from './contact-channels';
 
 export class LeadError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -44,10 +45,11 @@ export function isPhoneNumber(value: string) {
 export function validateLead(body: Record<string, unknown>, kind: 'contact' | 'roi') {
   const payload: Record<string, unknown> = {};
   const strings = kind === 'contact'
-    ? ['nom','entreprise','email','telephone','taille','budget','description']
+    ? ['prenom','nom','entreprise','email','telephone','description','canal','page']
     : ['prenom','nom','email','telephone','entreprise','secteur','secteur_personnalise','ca_annuel','poles_actifs','irritants_selectionnes','agents_recommandes_inclus_roi','agents_complementaires_marques','source_url','user_agent'];
   // Téléphone obligatoire sur le formulaire de contact depuis le 09/12/2026 : sans lui, certains contacts étaient injoignables.
-  const required = kind === 'contact' ? ['nom','entreprise','email','telephone','description'] : ['prenom','nom','email','telephone','entreprise'];
+  // Formulaire de contact refait le 17/12/2026 : prénom et nom séparés, canal d'origine, page d'origine ; plus de taille d'équipe ni de budget.
+  const required = kind === 'contact' ? ['prenom','nom','entreprise','email','telephone','description','canal'] : ['prenom','nom','email','telephone','entreprise'];
   for (const key of strings) {
     const value = body[key] ?? '';
     const limit = key === 'description' ? 5000 : key.includes('agents_') || key === 'irritants_selectionnes' ? 6000 : 500;
@@ -59,6 +61,10 @@ export function validateLead(body: Record<string, unknown>, kind: 'contact' | 'r
     throw new LeadError(400, 'Email invalide.');
   if (kind === 'contact' && !isPhoneNumber(payload.telephone as string))
     throw new LeadError(400, 'Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.');
+  if (kind === 'contact' && !(CONTACT_CHANNELS as readonly string[]).includes(payload.canal as string))
+    throw new LeadError(400, 'Indiquez comment vous nous avez connus.');
+  if (kind === 'contact' && payload.page && (!/^\/[a-z0-9/-]*$/.test(payload.page as string) || (payload.page as string).length > 200))
+    throw new LeadError(400, 'Veuillez vérifier les champs du formulaire.');
   if (kind === 'roi') {
     if (body.consentement_rgpd !== true) throw new LeadError(400, 'Consentement requis.');
     payload.consentement_rgpd = true;
@@ -90,12 +96,18 @@ export type LeadDelivery = {
   enrich?: (payload: Record<string, unknown>) => Promise<Record<string, unknown>>;
   /** Variables d’environnement de destination, par ordre de préférence. La première définie est utilisée. */
   endpoints: string[];
+  /**
+   * Notification facultative (e-mail direct, sans passer par n8n). Renvoie true si elle est partie.
+   * Si la destination principale échoue mais que la notification part, la demande n'est pas perdue : le visiteur voit un succès.
+   */
+  notify?: (payload: Record<string, unknown>, info: { upstreamOk: boolean }) => Promise<boolean>;
   /** Exige que la destination confirme la réception par `{ ok: true }`. */
   requireOk?: boolean;
   success?: Record<string, unknown>;
 };
-export function deliverLead(req: Request, kind: 'contact' | 'roi', verifyHuman?: () => Promise<void>) {
+export function deliverLead(req: Request, kind: 'contact' | 'roi', verifyHuman?: () => Promise<void>, notify?: LeadDelivery['notify']) {
   return deliverPayload(req, {
+    notify,
     validate: body => validateLead(body, kind),
     endpoints: [kind === 'contact' ? 'N8N_LEAD_WEBHOOK_URL' : 'ROI_LEAD_WEBHOOK_URL'],
     requireOk: kind === 'roi',
@@ -109,14 +121,21 @@ export async function deliverPayload(req: Request, delivery: LeadDelivery, verif
     if (verifyHuman) await verifyHuman();
     const validated = delivery.validate(body);
     const payload = delivery.enrich ? await delivery.enrich(validated).catch(() => validated) : validated;
-    const endpoint = delivery.endpoints.map(name => process.env[name]).find(Boolean);
-    if (!endpoint || new URL(endpoint).protocol !== 'https:') throw new LeadError(503, 'Service momentanément indisponible.');
-    const upstream = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(10000) });
-    if (!upstream.ok) throw new LeadError(502, 'Envoi impossible pour le moment. Veuillez réessayer.');
-    if (delivery.requireOk) {
-      const result = await upstream.json().catch(() => null);
-      if (!result || result.ok !== true) throw new LeadError(502, 'Envoi non confirmé. Veuillez réessayer.');
-    } else { await upstream.body?.cancel(); }
+    let upstreamError: unknown = null;
+    try {
+      const endpoint = delivery.endpoints.map(name => process.env[name]).find(Boolean);
+      if (!endpoint || new URL(endpoint).protocol !== 'https:') throw new LeadError(503, 'Service momentanément indisponible.');
+      const upstream = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(10000) });
+      if (!upstream.ok) throw new LeadError(502, 'Envoi impossible pour le moment. Veuillez réessayer.');
+      if (delivery.requireOk) {
+        const result = await upstream.json().catch(() => null);
+        if (!result || result.ok !== true) throw new LeadError(502, 'Envoi non confirmé. Veuillez réessayer.');
+      } else { await upstream.body?.cancel(); }
+    } catch (error) { upstreamError = error; }
+    if (delivery.notify) {
+      const notified = await delivery.notify(payload, { upstreamOk: !upstreamError }).catch(() => false);
+      if (upstreamError && !notified) throw upstreamError;
+    } else if (upstreamError) throw upstreamError;
     return Response.json(delivery.success ?? { ok: true }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     const status = error instanceof LeadError ? error.status : 502;

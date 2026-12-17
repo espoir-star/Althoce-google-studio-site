@@ -5,7 +5,7 @@ import TrustStrip from '@/components/brand/TrustStrip';
 import Program from '@/components/formation/Program';
 import Funding from '@/components/formation/Funding';
 import Footer from '@/components/Footer';
-import { FaqSection, PreAuditCTA, TextLink } from '@/components/brand/Sections';
+import { FaqSection, PreAuditCTA, TextLink, PreAuditTextLink } from '@/components/brand/Sections';
 import { formationDirigeant as f } from '@/lib/coaching-dirigeant';
 import b from '@/components/brand/Brand.module.css';
 import s from '@/components/formation/Formation.module.css';
@@ -79,7 +79,7 @@ export default function FormationDirigeantPage() {
             <p className={b.lead}>Six modules pour pratiquer, poser vos règles d’usage et préparer vos prochaines actions.</p>
             <p className={s.note}><strong>Avant la journée : 45 minutes ensemble.</strong><br />Nous précisons vos priorités, vos outils et deux situations pratiques. Cet entretien en visio est inclus, en dehors des 7 heures pédagogiques.</p>
             <p className={s.note}>De 9 h à 17 h, avec une pause déjeuner de 12 h 30 à 13 h 30, hors temps de formation.</p>
-            <TextLink href="/contact/">Préparer ma formation</TextLink>
+            <PreAuditTextLink placement="coaching">Préparer ma formation</PreAuditTextLink>
           </div>
           <Program name="dirigeant-programme" steps={f.sessions} />
         </div>

@@ -3,11 +3,12 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight, CheckCheck, FileStack, FileText, Layers3, MessageSquare, Plug, Users } from 'lucide-react';
 import type { CentraleUseCase } from '@/lib/centrale-content';
+import { PreAuditLink } from '@/components/PreAuditLink';
 import s from './CentraleUseCases.module.css';
 
 const icons = [FileStack, Users, MessageSquare, Layers3];
 
-export default function CentraleUseCases({ cases, contactHref }: { cases: CentraleUseCase[]; contactHref: string }) {
+export default function CentraleUseCases({ cases }: { cases: CentraleUseCase[] }) {
   const [active, setActive] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
@@ -71,6 +72,6 @@ export default function CentraleUseCases({ cases, contactHref }: { cases: Centra
       </figure>
     </div>)}
 
-    <div className={s.footer}><p>Des exemples pour vous projeter. Vos agents seront conçus autour de vos besoins.</p><a href={contactHref}>Parlons de votre usage<ArrowUpRight size={17} aria-hidden="true" /></a></div>
+    <div className={s.footer}><p>Des exemples pour vous projeter. Vos agents seront conçus autour de vos besoins.</p><PreAuditLink placement="usages">Parlons de votre usage<ArrowUpRight size={17} aria-hidden="true" /></PreAuditLink></div>
   </div>;
 }

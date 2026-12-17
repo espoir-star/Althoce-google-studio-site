@@ -6,6 +6,7 @@ import './globals.css';
 import NavigationProvider from '@/components/NavigationProvider';
 import Navbar from '@/components/Navbar';
 import TrackingConsent from '@/components/TrackingConsent';
+import PreAuditTracker from '@/components/PreAuditTracker';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://althoce.com'),
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-white text-ink font-sans min-h-screen selection:bg-accent/20 selection:text-accent">
         <TrackingConsent />
+        <PreAuditTracker />
         <NavigationProvider>
           <Navbar />
           {children}

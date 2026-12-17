@@ -1,4 +1,5 @@
 'use client';
+import { PreAuditLink } from '@/components/PreAuditLink';
 
 import React, { useEffect, useRef, useState } from 'react';
 import { FAQAccordion } from '@/components/ui/data-display/FAQAccordion';
@@ -637,9 +638,9 @@ export default function AgencesHubPageClient() {
               <span className="agc-hero-pill">20 villes</span>
             </div>
             <div className="agc-hero-ctas">
-              <a href="/contact/" className="agc-hero-btn-dark">
+              <PreAuditLink placement="hero" className="agc-hero-btn-dark">
                 Discuter de votre projet →
-              </a>
+              </PreAuditLink>
               <a href="#mission" className="agc-hero-btn-ghost">
                 Lire notre manifeste ↓
               </a>
@@ -938,12 +939,12 @@ export default function AgencesHubPageClient() {
               <p className="agc-cta-desc">
                 30 minutes offertes avec un expert Althoce. On part de votre cas concret, pas d&apos;un deck générique.
               </p>
-              <a
-                href="/contact/"
+              <PreAuditLink placement="final"
+               
                 className="agc-cta-btn"
               >
                 Réserver 30 min offertes →
-              </a>
+              </PreAuditLink>
               <p style={{ fontSize: 13, color: '#52525b' }}>Sans engagement · Souveraineté France · Humain au centre</p>
             </div>
           </div>

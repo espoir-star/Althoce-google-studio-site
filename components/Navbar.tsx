@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Compass, Workflow, GraduationCap, Plug, ChartNoAxesCombined, BookOpen, Users, Calculator, Gauge, Building2, MessageCircle, Menu, X } from 'lucide-react';
 import { Logo } from '@/components/ui/brand/Logo';
+import { PreAuditLink } from '@/components/PreAuditLink';
 import { MobileSolutionsMenu, SolutionsMenu } from './navigation/SolutionsMenu';
 import s from './Navigation.module.css';
 
@@ -51,7 +52,7 @@ export default function Navbar(){
           {group.id==='solutions'?<SolutionsMenu onNavigate={close}/>:group.items.map(item=><a key={item.href} href={item.href} onClick={close} className={s.item}><span className={s.icon}><item.icon size={21} aria-hidden="true"/></span><span><strong>{item.label}</strong><small>{item.text}</small></span><ArrowUpRight className={s.arrow} size={16} aria-hidden="true"/></a>)}
         </div>}
       </div>)}
-      <a className={s.cta} href="/contact/">Pré-audit offert<ArrowUpRight size={17} aria-hidden="true"/></a>
+      <PreAuditLink placement="header" className={s.cta}>Pré-audit offert<ArrowUpRight size={17} aria-hidden="true"/></PreAuditLink>
     </div>
     <button ref={burger} className={s.burger} type="button" aria-label={mobile?'Fermer le menu':'Ouvrir le menu'} aria-expanded={mobile} aria-controls="nav-mobile" onClick={()=>{setMobile(!mobile);setOpen(null)}}>{mobile?<X size={24}/>:<Menu size={24}/>}</button>
     {mobile&&<div id="nav-mobile" className={s.mobile}>
@@ -59,7 +60,7 @@ export default function Navbar(){
         <button type="button" className={s.mobileTrigger} aria-expanded={open===group.id} aria-controls={`mobile-${group.id}`} onClick={()=>setOpen(open===group.id?null:group.id)}>{group.label}<ChevronDown size={18} aria-hidden="true"/></button>
         {open===group.id&&<div id={`mobile-${group.id}`}>{group.id==='solutions'?<MobileSolutionsMenu onNavigate={close}/>:group.items.map(item=><a key={item.href} className={s.item} href={item.href} onClick={close}><span className={s.icon}><item.icon size={20} aria-hidden="true"/></span><span><strong>{item.label}</strong><small>{item.text}</small></span></a>)}</div>}
       </div>)}</div>
-      <div className={s.mobileBottom}><a className={s.cta} href="/contact/" onClick={close}>Pré-audit offert<ArrowUpRight size={18} aria-hidden="true"/></a><p>30 minutes ensemble. Sans engagement.</p></div>
+      <div className={s.mobileBottom}><PreAuditLink placement="menu_mobile" className={s.cta} onClick={close}>Pré-audit offert<ArrowUpRight size={18} aria-hidden="true"/></PreAuditLink><p>30 minutes ensemble. Sans engagement.</p></div>
     </div>}
   </nav>;
 }

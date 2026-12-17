@@ -1,3 +1,4 @@
+import { PreAuditLink } from '@/components/PreAuditLink';
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -140,10 +141,10 @@ export default function MetierPage({ story: d }: { story: MetierStory }) {
             </h1>
             <p className={b.lead}>{d.intro}</p>
             <div className={s.actions}>
-              <a href="/contact/" className={b.primary}>
+              <PreAuditLink placement="hero" className={b.primary}>
                 Parlons de votre projet
                 <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
+              </PreAuditLink>
             </div>
           </div>
           <div className={s.photo}>

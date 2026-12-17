@@ -1,7 +1,7 @@
 import TrustStrip from './brand/TrustStrip';
 import Image from 'next/image';
 import { ArrowUpRight, ArrowRight, Check } from 'lucide-react';
-import { PhotoHero, TextLink, FaqSection } from './brand/Sections';
+import { PhotoHero, TextLink, FaqSection, PreAuditTextLink } from './brand/Sections';
 import { homeMethod } from '@/lib/home-content';
 import { aboutFaqs } from '@/lib/cabinet-content';
 import { founder } from '@/lib/organization';
@@ -12,7 +12,7 @@ import s from './AboutStory.module.css';
 
 export default function AProposPageClient() {
   return <main className={b.page}>
-    <PhotoHero label="À propos" title={<>Un cabinet IA.<br /><span>Des personnes engagées.</span></>} description="Althoce est un cabinet de conseil et d’intégration IA. Nous accompagnons les professions réglementées et les entreprises dont les données, les décisions et les processus demandent un cadre exigeant." image={office} alt="Deux professionnels échangent sur un projet dans un bureau."><TextLink href="/contact/">Faisons connaissance</TextLink></PhotoHero>
+    <PhotoHero label="À propos" title={<>Un cabinet IA.<br /><span>Des personnes engagées.</span></>} description="Althoce est un cabinet de conseil et d’intégration IA. Nous accompagnons les professions réglementées et les entreprises dont les données, les décisions et les processus demandent un cadre exigeant." image={office} alt="Deux professionnels échangent sur un projet dans un bureau."><PreAuditTextLink placement="hero">Faisons connaissance</PreAuditTextLink></PhotoHero>
     <TrustStrip className={b.container} />
 
     <section className={s.transformation} aria-labelledby="equipes-title">

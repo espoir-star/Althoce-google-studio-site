@@ -1,3 +1,4 @@
+import { PreAuditLink } from '@/components/PreAuditLink';
 import CentraleDiscovery from '@/components/centrale/CentraleDiscovery';
 import { centraleServiceContexts } from '@/lib/centrale-links';
 import Image from 'next/image';
@@ -26,7 +27,7 @@ export default function ServicePage({ service: d }: { service: ServiceStory }) {
   const contentAnchor = ({'pilotage-ia':'suivi','audit-ia':'livrables','agents-ia':'anatomie','automatisation-ia':'cas-concrets','integration-ia':'securite','developpement-ia':'stack','chatbot-ia':'architecture','employe-ia':'anatomie'} as Record<string,string>)[d.slug];
   return <main className={b.page}>
     <section className={s.hero} aria-labelledby="service-title"><div className={`${b.container} ${s.heroGrid}`}>
-      <div><nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">{d.name}</span></nav><h1 id="service-title">{d.title}<br /><span>{d.accent}</span></h1><p className={b.lead}>{d.description}</p><a className={b.primary} href="/contact/">Parlons de votre projet<ArrowUpRight size={18} aria-hidden="true" /></a><p className={s.note}>Pré-audit offert · 30 min · Sans engagement</p></div>
+      <div><nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">{d.name}</span></nav><h1 id="service-title">{d.title}<br /><span>{d.accent}</span></h1><p className={b.lead}>{d.description}</p><PreAuditLink placement="hero" className={b.primary}>Parlons de votre projet<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink><p className={s.note}>Pré-audit offert · 30 min · Sans engagement</p></div>
       <div className={`${s.heroPhoto} ${audit ? s.auditPhoto : ''}`}><Image src={`/images/services/${d.image}.webp`} alt={d.alt} fill priority sizes="(max-width: 900px) 92vw, 52vw" /><span className={s.photoLabel}>{audit ? 'Observer. Comprendre. Choisir.' : 'Le point de départ : votre quotidien.'}</span></div>
     </div></section>
 
