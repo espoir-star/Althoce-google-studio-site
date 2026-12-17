@@ -123,6 +123,7 @@
 .tile { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 12px; background: #e5edfa; color: #2459bd; }
 .tileNew { background: linear-gradient(135deg, #2f6df0, #1f4fc4); color: #fff; box-shadow: 0 8px 18px -8px #2563eb99; }
 .tileMore { background: transparent; border: 1.5px dashed #b9cbe6; color: #6f8fbf; }
+.growthStep { display: none; }
 .page .growth h3 { font-size: 21px; }
 .page .growth p { margin-top: 10px; max-width: 330px; font-size: 15px; }
 @media (max-width: 1100px) {
@@ -141,8 +142,13 @@
   .heroCopy { padding-bottom: 0; }
   .page .hero h1 { font-size: clamp(40px, 6.5vw, 60px); }
   .hero h1 br:nth-of-type(1) { display: none; }
-  .growth { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 560px; }
-  .growthArrow { display: none; }
+  .growth { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .growth li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; padding-left: 54px; }
+  .growth li .platform { margin-bottom: 0; }
+  .growthStep { position: absolute; left: 0; top: 50%; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; background: linear-gradient(135deg, #2f6df0, #1f4fc4); color: #fff; font-size: 15px; font-weight: 700; box-shadow: 0 6px 14px -6px #2563eb99; }
+  .growth li:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: calc(50% + 22px); bottom: -22px; width: 2px; background: repeating-linear-gradient(180deg, #9bb9ed 0 8px, transparent 8px 14px); }
+  .growth li:not(:first-child)::after { content: ''; position: absolute; left: 17px; top: -22px; bottom: calc(50% + 22px); width: 2px; background: repeating-linear-gradient(180deg, #9bb9ed 0 8px, transparent 8px 14px); }
+  .growthArrow { left: 18px; top: -22px; transform: translate(-50%, -50%) rotate(90deg); }
   .page .growth p { max-width: none; }
   .proofInner { flex-wrap: wrap; }
   .proof a { margin-left: 84px; }
@@ -158,6 +164,12 @@
   .scatter li { margin-left: 0 !important; font-size: 15px; }
   .page .rulesList p, .page .growth p, .page .sectors p { font-size: 16px; }
   .platform { border-radius: 10px 28px 10px 10px; }
+  .growth { gap: 40px; }
+  .growth li { grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; padding-left: 46px; }
+  .growthStep { top: 44px; width: 32px; height: 32px; margin-top: -16px; font-size: 14px; }
+  .growth li:not(:last-child)::before { left: 15px; top: 64px; bottom: -20px; }
+  .growth li:not(:first-child)::after { left: 15px; top: -20px; bottom: auto; height: 44px; }
+  .growthArrow { left: 16px; top: -20px; }
   .tiles { gap: 6px; }
   .tile { border-radius: 10px; }
   .hostingIntro { margin-bottom: 30px; }

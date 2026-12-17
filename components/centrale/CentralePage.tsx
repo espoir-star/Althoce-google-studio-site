@@ -109,6 +109,7 @@ export default function CentralePage() {
       <div className={s.sectionHeading}><h2 id="centrale-evolution-title">Construite pour vous. <br /><span>Elle grandit avec vous.</span></h2><p>Ce n’est pas un outil générique. Vous commencez par une priorité, puis un nouvel agent s’ajoute, sans repartir de zéro.</p></div>
       <ol className={s.growth}>{centraleGrowth.map((g, i) => <li key={g.title}>
         {i > 0 && <span className={s.growthArrow} aria-hidden="true"><ArrowRight size={15} /></span>}
+        <span className={s.growthStep} aria-hidden="true">{i + 1}</span>
         <div className={s.platform} aria-hidden="true">
           <div className={s.platformHead}><span className={s.windowLogo}><Logo variant="white" size={13} /></span><span>La Centrale</span><span className={s.platformCount}>{g.count}</span></div>
           <div className={s.tiles}>
@@ -116,7 +117,7 @@ export default function CentralePage() {
             {g.more && <span className={`${s.tile} ${s.tileMore}`}><Plus size={18} /></span>}
           </div>
         </div>
-        <h3>{g.title}</h3><p>{g.text}</p>
+        <div className={s.growthText}><h3>{g.title}</h3><p>{g.text}</p></div>
       </li>)}</ol>
     </div></section>
 
