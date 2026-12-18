@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body className="bg-white text-ink font-sans min-h-screen selection:bg-accent/20 selection:text-accent">
+      <body className="bg-white text-ink font-sans min-h-screen">
         <TrackingConsent />
         <PreAuditTracker />
         <NavigationProvider>

@@ -55,10 +55,13 @@ body {
 /* Titres : interlettrage -3 % (standard davinci), sauf règle propre au composant */
 h1, h2, h3 { letter-spacing: -0.03em; }
 
-/* Premium text selection */
+/* Sélection de texte lisible partout (18/12/2026) : l'ancien bleu clair + texte marine devenait illisible
+   sur les bandeaux bleus, les boutons pleins et le pied de page. Bleu nuit + texte blanc, contraste > 10:1 sur
+   fond blanc comme sur fond bleu. Fond volontairement semi-opaque : Safari ne le retouche pas (il éclaircit
+   les fonds de sélection opaques, ce qui faisait disparaître le libellé des boutons). */
 ::selection {
-  background: #bfdbfe;
-  color: #1e3a5f;
+  background: rgb(15 32 76 / 0.92);
+  color: #fff;
 }
 
 /* Better focus-visible */
