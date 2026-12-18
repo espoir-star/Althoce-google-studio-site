@@ -45,7 +45,7 @@ export function isPhoneNumber(value: string) {
 export function validateLead(body: Record<string, unknown>, kind: 'contact' | 'roi') {
   const payload: Record<string, unknown> = {};
   const strings = kind === 'contact'
-    ? ['prenom','nom','entreprise','email','telephone','description','canal','page']
+    ? ['prenom','nom','entreprise','email','telephone','description','canal','canalAutre','page']
     : ['prenom','nom','email','telephone','entreprise','secteur','secteur_personnalise','ca_annuel','poles_actifs','irritants_selectionnes','agents_recommandes_inclus_roi','agents_complementaires_marques','source_url','user_agent'];
   // Téléphone obligatoire sur le formulaire de contact depuis le 09/12/2026 : sans lui, certains contacts étaient injoignables.
   // Formulaire de contact refait le 17/12/2026 : prénom et nom séparés, canal d'origine, page d'origine ; plus de taille d'équipe ni de budget.
@@ -63,6 +63,16 @@ export function validateLead(body: Record<string, unknown>, kind: 'contact' | 'r
     throw new LeadError(400, 'Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.');
   if (kind === 'contact' && !(CONTACT_CHANNELS as readonly string[]).includes(payload.canal as string))
     throw new LeadError(400, 'Indiquez comment vous nous avez connus.');
+  // « Autre » (17/12/2026) : le visiteur précise le canal. La précision est fusionnée dans `canal` (« Autre : … »),
+  // si bien que n8n, la feuille des prospects et l'e-mail de notification la reçoivent sans autre changement.
+  if (kind === 'contact') {
+    const precision = (payload.canalAutre as string).replace(/\s+/g, ' ');
+    delete payload.canalAutre;
+    if (payload.canal === 'Autre') {
+      if (!precision || precision.length > 120) throw new LeadError(400, 'Précisez comment vous nous avez connus.');
+      payload.canal = `Autre : ${precision}`;
+    }
+  }
   if (kind === 'contact' && payload.page && (!/^\/[a-z0-9/-]*$/.test(payload.page as string) || (payload.page as string).length > 200))
     throw new LeadError(400, 'Veuillez vérifier les champs du formulaire.');
   if (kind === 'roi') {

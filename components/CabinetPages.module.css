@@ -36,6 +36,9 @@
 .field option { color: #101318; }
 .field textarea { resize: vertical; min-height: 128px; }
 .field input::placeholder, .field textarea::placeholder { color: #697487; }
+.fieldReveal { animation: fieldReveal .22s ease-out both; }
+@keyframes fieldReveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fieldReveal { animation: none; } }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: #2563eb; background: #fff; }
 .submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; border: 0; border-radius: 999px; padding: 15px 18px; background: #2563eb; color: white; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .submit:hover { background: #1d4ed8; }

@@ -34,6 +34,14 @@ try {
     assert.ok(verified,'Human verification must run before delivery');
   }
   assert.equal((await deliverLead(request({...contact,injected:'discard'}),'contact')).status,200);
+  // « Autre » : précision obligatoire, fusionnée dans canal ; ignorée pour les autres canaux.
+  assert.equal((await deliverLead(request({...contact,canal:'Autre'}),'contact')).status,400);
+  assert.equal((await deliverLead(request({...contact,canal:'Autre',canalAutre:'   '}),'contact')).status,400);
+  assert.equal((await deliverLead(request({...contact,canal:'Autre',canalAutre:'x'.repeat(121)}),'contact')).status,400);
+  assert.equal((await deliverLead(request({...contact,canal:'Autre',canalAutre:'  Un  podcast '}),'contact')).status,200);
+  assert.equal(sent.canal,'Autre : Un podcast'); assert.equal(sent.canalAutre,undefined);
+  assert.equal((await deliverLead(request({...contact,canalAutre:'ignoré'}),'contact')).status,200);
+  assert.equal(sent.canal,'Google'); assert.equal(sent.canalAutre,undefined);
   assert.equal(sent.injected,undefined);
   assert.equal((await deliverLead(request({...roi,consentement_rgpd:false}),'roi')).status,400);
   assert.equal((await deliverLead(request({...roi,effectif:-1}),'roi')).status,400);

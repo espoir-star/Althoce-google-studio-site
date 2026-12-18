@@ -9,7 +9,7 @@ import { PreAuditLink } from './PreAuditLink';
 import s from './CabinetPages.module.css';
 
 type Variant = 'page' | 'band';
-const EMPTY = { prenom: '', nom: '', entreprise: '', email: '', telephone: '', canal: '', description: '' };
+const EMPTY = { prenom: '', nom: '', entreprise: '', email: '', telephone: '', canal: '', canalAutre: '', description: '' };
 const DEFAULT_ERROR = 'L’envoi n’a pas abouti. Réessayez ou contactez-nous par e-mail.';
 
 /**
@@ -33,7 +33,7 @@ export default function ContactForm({ variant = 'page', placement = 'contact_pag
     if (state === 'loading') return;
     setState('loading');
     try {
-      const res = await fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, page: location.pathname }) });
+      const res = await fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, canalAutre: form.canal === 'Autre' ? form.canalAutre : '', page: location.pathname }) });
       if (!res.ok) {
         const result = await res.json().catch(() => null);
         setErrorMessage(typeof result?.error === 'string' ? result.error : DEFAULT_ERROR);
@@ -69,6 +69,7 @@ export default function ContactForm({ variant = 'page', placement = 'contact_pag
       <div className={s.field}><label htmlFor={id('telephone')}>Téléphone *</label><input id={id('telephone')} name="telephone" type="tel" inputMode="tel" autoComplete="tel" required pattern="\+?[0-9 \(\).\-]{8,25}" title="Un numéro de téléphone, par exemple 06 12 34 56 78 ou +33 6 12 34 56 78." placeholder="06 12 34 56 78" value={form.telephone} onChange={change} /></div>
       <div className={s.field}><label htmlFor={id('canal')}>Comment nous avez-vous connus ? *</label><select id={id('canal')} name="canal" required value={form.canal} onChange={change}><option value="" disabled>Choisir…</option>{contactChannels.map(o => <option key={o} value={o}>{o}</option>)}</select></div>
     </div>
+    {form.canal === 'Autre' && <div className={`${s.field} ${s.fieldReveal}`}><label htmlFor={id('canalAutre')}>Précisez comment vous nous avez connus *</label><input id={id('canalAutre')} name="canalAutre" required maxLength={120} autoComplete="off" value={form.canalAutre} onChange={change} placeholder="Un article, un podcast, un collègue…" /></div>}
     <div className={s.field}><label htmlFor={id('description')}>Votre projet *</label><textarea id={id('description')} name="description" required rows={variant === 'band' ? 4 : 5} maxLength={5000} value={form.description} onChange={change} placeholder="Former votre équipe à l’IA, gagner du temps, explorer une idée… Qu’aimeriez-vous faire évoluer ?" /></div>
     <button className={s.submit} type="submit" disabled={state === 'loading'}>{state === 'loading' ? 'Envoi en cours…' : <>Envoyer ma demande<ArrowRight size={18} aria-hidden="true" /></>}</button>
     {state === 'error' && <p className={s.error} role="alert">{errorMessage} Vos informations sont conservées dans ce formulaire. Vous pouvez aussi écrire à <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>}
