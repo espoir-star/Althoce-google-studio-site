@@ -67,11 +67,13 @@ filets fins, tuiles bleu pâle, une seule animation discrète.
   dessous. Sur la photo : « L’IA travaille pour vos équipes. Pas à leur place. »
   Les logos Claude, ChatGPT, Mistral et Copilot restent dans le bandeau.
 - **Parcours IA** (`components/home/JourneyStairs.tsx`) : un escalier de quatre
-  blocs. Chaque étape ajoute une rangée de tuiles : le diagnostic, les
-  assistants, les agents, puis La Centrale qui réunit le tout. Le texte est posé
-  sous chaque bloc, la formation et le pilotage tiennent sur une ligne en
-  dessous. Chaque étape reste un lien vers la page du service. Aucune animation
-  en boucle.
+  blocs. Chaque étape a son propre visuel, sans répétition : le diagnostic, les
+  logos des assistants (une seule fois, à l’étape « Équiper »), les agents par
+  département, puis La Centrale avec sa liste d’agents en service. Le texte est
+  posé sous chaque bloc. La formation, qui accompagne toutes les étapes, a son
+  propre bloc de la largeur de l’escalier, avec les quatre formats du
+  catalogue ; le pilotage tient sur une ligne en dessous. Chaque bloc reste un
+  lien vers la page du service. Aucune animation en boucle.
 - **Départements** (`components/home/DepartmentHub.tsx`) : même dessin que le
   schéma « Vos logiciels / Vos équipes » de La Centrale. Les neuf départements
   de part et d’autre, avec leurs familles de logiciels, La Centrale au centre.

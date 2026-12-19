@@ -119,10 +119,16 @@ export const homeJourney = {
     { verb: 'Automatiser', title: homeOffers[1].title, text: 'Des agents IA sur mesure dans chaque département, reliés à vos logiciels.', href: homeOffers[1].href, label: 'Découvrir l’automatisation IA' },
     { verb: 'Centraliser', title: 'La Centrale', text: 'Tous vos agents sur une plateforme hébergée en France ou sur vos serveurs.', href: '/ia-souveraine/', label: 'Découvrir La Centrale' },
   ],
-  along: [
-    { offer: 3, text: 'Vos équipes pratiquent sur leurs situations métier.', label: 'Explorer les formations IA' },
-    { offer: 2, text: 'Nous suivons vos solutions et les faisons évoluer.', label: 'Découvrir le pilotage IA' },
-  ],
+  /** La formation accompagne tout le parcours : elle a son bloc, de la largeur de l’escalier. */
+  training: {
+    offer: 3,
+    tag: 'Tout au long du parcours',
+    text: 'Vos équipes pratiquent sur leurs situations métier, à chaque étape.',
+    label: 'Explorer les formations IA',
+    /** Les quatre formats du catalogue (lib/formation-catalogue.ts), en version courte. */
+    formats: ['Formation IA métier', 'Formation personnalisée', 'Dirigeant & Associés', 'Coaching IA Solo'],
+  },
+  upkeep: { offer: 2, text: 'Nous suivons vos solutions et les faisons évoluer.', label: 'Découvrir le pilotage IA' },
   note: 'Vous pouvez commencer à n’importe quelle étape. Une formation peut démarrer sans diagnostic.',
   /** Assistants déployés à l’étape 1 : mêmes logos que le bandeau du haut de page (components/brand/TrustStrip.tsx). */
   tools: [
