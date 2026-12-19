@@ -85,8 +85,8 @@ export const homeFaqs: FAQv2Item[] = [...faqsV2.map((item, index) => faqOverride
  * aucune garantie générale de conformité.
  */
 export const homeHero = {
-  audience: 'Pour les experts-comptables, avocats, notaires, professionnels de santé et du patrimoine, et pour les entreprises aux fortes exigences sur leurs données.',
-  lead: 'Althoce, cabinet de conseil et d’intégration IA, forme vos équipes, déploie Claude, ChatGPT, Mistral ou Copilot dans votre organisation et réunit vos agents IA sur mesure dans une plateforme hébergée en France ou sur vos serveurs.',
+  professions: ['Experts-comptables', 'Avocats', 'Notaires', 'Santé', 'Patrimoine'],
+  lead: 'Althoce, cabinet de conseil et d’intégration IA, forme vos équipes, déploie vos assistants et réunit vos agents sur une plateforme hébergée en France ou sur vos serveurs.',
   toolsLabel: 'Les IA que nous déployons dans votre entreprise',
 };
 
@@ -111,15 +111,15 @@ export const homeSectorLinks = [
  * l’intégration IA et La Centrale ont leur propre page.
  */
 export const homeJourney = {
-  start: { offer: 0, tag: 'Pour commencer', text: 'Repérer les usages utiles, les données sensibles et les priorités, avant de choisir les outils.', label: 'Découvrir l’audit IA' },
+  start: { offer: 0, tag: 'Pour commencer', text: 'Vos usages utiles et vos données sensibles, repérés avant de choisir les outils.', label: 'Découvrir l’audit IA' },
   steps: [
-    { verb: 'Équiper', title: 'Intégration IA', text: 'Les assistants IA du marché, déployés dans votre organisation : choix de l’outil, comptes, réglages de confidentialité et règles d’usage.', href: '/services/integration-ia/', label: 'Découvrir l’intégration IA' },
-    { verb: 'Automatiser', title: homeOffers[1].title, text: 'Des agents IA et des automatisations sur mesure dans chaque département, reliés à vos logiciels et validés avec vos équipes.', href: homeOffers[1].href, label: 'Découvrir l’automatisation IA' },
-    { verb: 'Centraliser', title: 'La Centrale', text: 'Tous vos agents réunis sur une seule plateforme, hébergée en France ou sur vos serveurs, avec vos règles d’accès et des actions tracées.', href: '/ia-souveraine/', label: 'Découvrir La Centrale' },
+    { verb: 'Équiper', title: 'Intégration IA', text: 'Claude, ChatGPT, Mistral ou Copilot, déployés et réglés pour votre organisation.', href: '/services/integration-ia/', label: 'Découvrir l’intégration IA' },
+    { verb: 'Automatiser', title: homeOffers[1].title, text: 'Des agents IA sur mesure dans chaque département, reliés à vos logiciels.', href: homeOffers[1].href, label: 'Découvrir l’automatisation IA' },
+    { verb: 'Centraliser', title: 'La Centrale', text: 'Tous vos agents sur une plateforme hébergée en France ou sur vos serveurs.', href: '/ia-souveraine/', label: 'Découvrir La Centrale' },
   ],
   along: [
-    { offer: 3, text: 'Vos équipes pratiquent sur leurs situations métier, apprennent à vérifier les réponses et à protéger les données.', label: 'Explorer les formations IA' },
-    { offer: 2, text: 'Nous suivons les usages, entretenons vos solutions et les faisons évoluer avec vous, selon le suivi convenu.', label: 'Découvrir le pilotage IA' },
+    { offer: 3, text: 'Vos équipes pratiquent sur leurs situations métier.', label: 'Explorer les formations IA' },
+    { offer: 2, text: 'Nous suivons vos solutions et les faisons évoluer.', label: 'Découvrir le pilotage IA' },
   ],
   note: 'Vous pouvez commencer à n’importe quelle étape. Une formation peut démarrer sans diagnostic.',
   /** Assistants déployés à l’étape 1 : mêmes logos que le bandeau du haut de page (components/brand/TrustStrip.tsx). */
@@ -158,6 +158,7 @@ export const homeDifference = {
   scale: 'La Centrale est conçue pour en réunir des centaines, sur toute l’organisation.',
   scatteredLabel: 'Outils dispersés',
   unitedLabel: 'Réunis dans La Centrale',
+  uniteAction: 'Réunir dans La Centrale',
   scatteredNote: 'Chacun de son côté.',
   toolsLabel: 'Logiciels reliés',
   proofs: [

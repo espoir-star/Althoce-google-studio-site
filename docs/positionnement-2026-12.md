@@ -56,13 +56,27 @@ Huit sections : haut de page, professions, parcours IA, départements et
 différence, façon de travailler, cas concrets, questions fréquentes, appel à
 l’action.
 
-La section « Tous vos départements. Une seule plateforme. » est un schéma
-(`components/home/DepartmentHub.tsx`), à la demande d’Espoir, qui trouvait la
-première version trop chargée en texte : La Centrale au centre, les neuf
-départements en orbite, un seul détaillé à la fois (survol, clavier ou
-défilement automatique avec bouton pause). Un interrupteur « Outils dispersés /
-Réunis dans La Centrale » montre la différence. Chaque département reste un vrai
-lien vers sa page. Sous 960 px, l’orbite devient une grille de tuiles.
+Retours d’Espoir du 19 décembre, appliqués le jour même : moins de texte, plus
+de visuel.
+
+- **Haut de page** : une ligne de professions et une seule phrase, à la place de
+  deux paragraphes. Les logos Claude, ChatGPT, Mistral et Copilot restent juste
+  dessous, dans le bandeau.
+- **Parcours IA** (`components/home/JourneyStairs.tsx`) : un escalier de quatre
+  marches, du diagnostic à La Centrale. Chaque marche est plus haute que la
+  précédente et porte un petit visuel (les assistants, un agent relié aux
+  logiciels, la plateforme). La formation et le pilotage forment le rail sous
+  l’escalier. Chaque marche reste un lien vers la page du service.
+- **Départements** (`components/home/DepartmentHub.tsx`) : La Centrale au centre,
+  les neuf départements en orbite, un seul détaillé à la fois (survol, clavier
+  ou défilement automatique avec bouton pause). Un interrupteur « Outils
+  dispersés → Réunis dans La Centrale » montre la différence : la flèche et le
+  bouton central « Réunir dans La Centrale » invitent à cliquer, et le schéma
+  se réunit tout seul à l’arrivée à l’écran. Chaque département reste un lien
+  vers sa page. Sous 960 px, l’orbite devient une grille de tuiles.
+
+Sans JavaScript ou avec « réduire les animations », ces blocs s’affichent
+complets et immobiles.
 
 Ce qui ne change pas, pour le référencement :
 

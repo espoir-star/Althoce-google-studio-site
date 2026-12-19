@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowUpRight, Calculator, Fingerprint, History, Megaphone, MessageSquare, Package, Pause, Phone, Play, Scale, Server, ShoppingCart, Target, Users, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Calculator, Fingerprint, History, Megaphone, MessageSquare, Package, Pause, Phone, Play, Scale, Server, ShoppingCart, Target, Users, X } from 'lucide-react';
 import { Logo } from '@/components/ui/brand/Logo';
 import type { homeDepartments, homeDifference } from '@/lib/home-content';
 import s from './DepartmentHub.module.css';
@@ -9,7 +9,9 @@ import s from './DepartmentHub.module.css';
 /**
  * Schéma « Tous vos départements. Une seule plateforme. » : La Centrale au centre, les départements en orbite.
  * Un seul département est détaillé à la fois (survol, focus, ou défilement automatique que l’on peut mettre en
- * pause). L’interrupteur montre la différence : outils dispersés, ou agents réunis dans La Centrale.
+ * pause). L’interrupteur montre la différence : outils dispersés, ou agents réunis dans La Centrale. Une flèche
+ * relie les deux états et, dans l’état dispersé, un bouton central invite à réunir. À l’arrivée à l’écran, le
+ * schéma se réunit tout seul après un court instant, pour que la suite se voie sans cliquer.
  * Sans JavaScript ou avec « réduire les animations », le schéma s’affiche réuni, immobile, sur Finance.
  * Sous 960 px, l’orbite devient une grille de neuf tuiles sous La Centrale.
  * Les textes arrivent en propriétés depuis la page (composant serveur) : seuls le schéma et ses icônes sont
@@ -31,6 +33,7 @@ const paths = orbit.map(([x, y]) => {
 });
 const START_ID = 'finance';
 const STEP_MS = 2800;
+const INTRO_MS = 1100;
 
 export default function DepartmentHub({ departments, difference, scatteredItems, centralePath }: Props) {
   const items = departments.slice(0, orbit.length); // une place sur l’orbite par département
@@ -42,6 +45,7 @@ export default function DepartmentHub({ departments, difference, scatteredItems,
   const [hold, setHold] = useState(false);
   const [paused, setPaused] = useState(false);
   const intro = useRef(false);
+  const introTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const el = stage.current;
@@ -49,12 +53,16 @@ export default function DepartmentHub({ departments, difference, scatteredItems,
     setMotion(true);
     // Plus bas que l’écran au chargement : le schéma part dispersé et se réunit quand il apparaît.
     if (el.getBoundingClientRect().top > window.innerHeight) { intro.current = true; setUnited(false); }
+    const stopTimer = () => { window.clearTimeout(introTimer.current); introTimer.current = undefined; };
     const io = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting);
-      if (entry.isIntersecting && intro.current) { intro.current = false; setUnited(true); }
-    }, { threshold: 0.25 });
+      setInView(entry.isIntersecting && entry.intersectionRatio >= 0.2);
+      if (!intro.current) return;
+      // Le schéma est à moitié visible : on laisse voir l’état dispersé un instant, puis on réunit.
+      if (entry.intersectionRatio < 0.5) stopTimer();
+      else if (introTimer.current === undefined) introTimer.current = window.setTimeout(() => { intro.current = false; introTimer.current = undefined; setUnited(true); }, INTRO_MS);
+    }, { threshold: [0, 0.25, 0.55] });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); stopTimer(); };
   }, []);
 
   const running = motion && inView && united && !hold && !paused;
@@ -64,7 +72,7 @@ export default function DepartmentHub({ departments, difference, scatteredItems,
     return () => window.clearInterval(timer);
   }, [running, items.length]);
 
-  const choose = (value: boolean) => { intro.current = false; setUnited(value); };
+  const choose = (value: boolean) => { intro.current = false; window.clearTimeout(introTimer.current); introTimer.current = undefined; setUnited(value); };
   const focusOn = (index: number) => { setActive(index); setHold(true); };
 
   return <div id="decouvrir-la-centrale" className={s.hub} data-united={united} role="group" aria-labelledby="decouvrir-la-centrale-title">
@@ -76,6 +84,7 @@ export default function DepartmentHub({ departments, difference, scatteredItems,
       </div>
       <div className={s.toggle} role="group" aria-label="Comparer avec et sans La Centrale">
         <button type="button" aria-pressed={!united} onClick={() => choose(false)}>{difference.scatteredLabel}</button>
+        <span className={s.toggleArrow} aria-hidden="true"><ArrowRight size={17} /></span>
         <button type="button" aria-pressed={united} onClick={() => choose(true)}>{difference.unitedLabel}</button>
       </div>
     </div>
@@ -89,9 +98,16 @@ export default function DepartmentHub({ departments, difference, scatteredItems,
           <path className={s.pulse} d={d} style={{ animationDelay: `${-i * 0.41}s` }} />
         </g>)}
       </svg>
-      <div className={s.center} aria-hidden="true">
-        <span className={s.centerNode}><Logo variant="white" size={38} /></span>
-        <span className={s.centerLabel}>La Centrale <small>by Althoce</small></span>
+      <div className={s.core}>
+        <div className={s.center} aria-hidden="true">
+          <span className={s.centerNode}><Logo variant="white" size={38} /></span>
+          <span className={s.centerLabel}>La Centrale <small>by Althoce</small></span>
+        </div>
+        {/* État dispersé : l’emplacement de La Centrale, vide, et le bouton qui réunit. */}
+        <div className={s.ghost}>
+          <span className={s.ghostNode} aria-hidden="true"><Logo variant="white" size={34} /></span>
+          <button type="button" className={s.unite} tabIndex={united ? -1 : 0} aria-hidden={united} onClick={() => choose(true)}>{difference.uniteAction}<ArrowRight size={17} aria-hidden="true" /></button>
+        </div>
       </div>
       <span className={s.connector} aria-hidden="true" />
       <nav className={s.nav} aria-label="Agents IA par département">

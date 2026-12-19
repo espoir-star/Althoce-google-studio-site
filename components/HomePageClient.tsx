@@ -1,12 +1,13 @@
 import { PreAuditLink } from '@/components/PreAuditLink';
 import Image from 'next/image';
-import { ArrowUpRight, ArrowRight, Check, Compass, GraduationCap, Layers3, Plug, Plus, RefreshCw, Workflow } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Check, Plus } from 'lucide-react';
 import TrustStrip from './brand/TrustStrip';
 import { PreAuditCTA, FaqItem as SharedFaqItem } from './brand/Sections';
-import { homeOffers, homeFaqs, homeHero, homeProfessions, homeSectorLinks, homeJourney, homeDepartments, homeDifference, homePrinciples } from '@/lib/home-content';
+import { homeFaqs, homeHero, homeProfessions, homeSectorLinks, homeDepartments, homeDifference, homePrinciples } from '@/lib/home-content';
 import { caseStories } from '@/lib/cases-content';
 import CaseStudyCarousel from './home/CaseStudyCarousel';
 import DepartmentHub from './home/DepartmentHub';
+import JourneyStairs from './home/JourneyStairs';
 import cs from './home/CaseStudyCarousel.module.css';
 import { centrale, centraleBefore } from '@/lib/centrale-content';
 import meetingImage from '@/public/images/home/reunion-bureau.webp';
@@ -18,8 +19,6 @@ import s from './HomePage.module.css';
 
 // Accueil de décembre 2026 : professions réglementées, parcours en trois étapes, La Centrale comme différence.
 // Les textes vivent dans lib/home-content.ts ; voir docs/positionnement-2026-12.md.
-const stepIcons = [Plug, Workflow, Layers3];
-const alongIcons = [GraduationCap, RefreshCw];
 
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return <a className={s.textLink} href={href}>{children}<ArrowUpRight size={18} aria-hidden="true" /></a>;
@@ -30,13 +29,13 @@ function Hero() {
     <div className={`${s.container} ${s.heroGrid}`}>
       <div className={s.heroCopy}>
         <h1 id="hero-h1">L’IA des professions réglementées.{' '}<span>De vos premiers outils à votre plateforme souveraine.</span></h1>
-        <p className={s.heroAudience}>{homeHero.audience}</p>
+        <ul className={s.heroProfessions} aria-label="Professions accompagnées">{homeHero.professions.map(item => <li key={item}>{item}</li>)}</ul>
         <p className={s.lead}>{homeHero.lead}</p>
         <div className={s.actions}>
           <PreAuditLink placement="hero" className={s.primary}>Réserver mon pré-audit offert<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink>
           <a className={s.secondary} href="#services">Découvrir nos accompagnements<ArrowRight size={17} aria-hidden="true" /></a>
         </div>
-        <p className={s.heroNote}><Check size={16} aria-hidden="true" />30 min offertes<span aria-hidden="true">·</span>Sans engagement<span className={s.noteBreak} aria-hidden="true">·</span>Échange confidentiel</p>
+        <p className={s.heroNote}><Check size={16} aria-hidden="true" /><span>30 min offertes</span><span aria-hidden="true">·</span><span>Sans engagement</span><span className={s.noteBreak} aria-hidden="true">·</span><span>Échange confidentiel</span></p>
       </div>
       <figure className={s.heroFigure}>
         <div className={s.heroPhoto}>
@@ -80,39 +79,13 @@ function Professions() {
 }
 
 function Journey() {
-  const start = homeOffers[homeJourney.start.offer];
   return <section id="services" className={`${s.section} ${s.soft}`} aria-labelledby="services-title">
     <div className={s.container}>
       <div id="approche" className={s.sectionHeading}>
         <div><h2 id="services-title">Votre parcours IA.<br /><span>Un partenaire à chaque étape.</span></h2></div>
-        <div><p>Nos services IA suivent votre rythme : vous commencez à l’étape qui vous correspond, et nous restons à vos côtés pour la suite.</p><TextLink href="/services/">Explorer tous nos services</TextLink></div>
+        <div><p>Nos services IA suivent votre rythme, et nous restons à vos côtés à chaque étape.</p><TextLink href="/services/">Explorer tous nos services</TextLink></div>
       </div>
-      <a className={s.journeyStart} href={start.href}>
-        <span className={s.offerIcon}><Compass size={25} strokeWidth={1.6} aria-hidden="true" /></span>
-        <div className={s.journeyStartCopy}><span className={s.offerPurpose}>{homeJourney.start.tag}</span><h3>{start.title}</h3><p>{homeJourney.start.text}</p></div>
-        <span className={s.journeyStartLink}>{homeJourney.start.label}<span className={s.cardArrow}><ArrowUpRight size={19} aria-hidden="true" /></span></span>
-      </a>
-      <ol className={s.journeySteps}>{homeJourney.steps.map((step, i) => {
-        const Icon = stepIcons[i];
-        return <li key={step.href}><a className={s.offer} data-tone={i === 2 ? 'blue' : 'paper'} href={step.href}>
-          <div className={s.offerTop}><span className={s.offerIcon}><Icon size={25} strokeWidth={1.6} aria-hidden="true" /></span><span className={s.offerPurpose}><span className={s.stepIndex}>Étape {i + 1}</span>{step.verb}</span></div>
-          <h3>{step.title}</h3><p>{step.text}</p>
-          {i === 0 && <ul className={s.toolChips} aria-label="Assistants IA déployés">{homeJourney.tools.map(tool => <li key={tool.name}><Image src={tool.src} alt="" width={20} height={20} loading="lazy" />{tool.name}</li>)}</ul>}
-          <span className={s.offerLink}>{step.label}<span className={s.cardArrow}><ArrowUpRight size={19} aria-hidden="true" /></span></span>
-        </a></li>;
-      })}</ol>
-      <div className={s.along}>
-        <p className={s.alongLabel}>Tout au long du parcours</p>
-        <div className={s.alongGrid}>{homeJourney.along.map((item, i) => {
-          const offer = homeOffers[item.offer];
-          const Icon = alongIcons[i];
-          return <a key={offer.href} className={s.alongCard} href={offer.href}>
-            <span className={s.offerIcon}><Icon size={23} strokeWidth={1.6} aria-hidden="true" /></span>
-            <div className={s.alongCopy}><h3>{offer.title}</h3><p>{item.text}</p><span className={s.alongLink}>{item.label}<ArrowUpRight size={16} aria-hidden="true" /></span></div>
-          </a>;
-        })}</div>
-      </div>
-      <p className={s.journeyNote}><Check size={16} aria-hidden="true" />{homeJourney.note}</p>
+      <JourneyStairs />
     </div>
   </section>;
 }
