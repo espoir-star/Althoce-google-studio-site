@@ -131,36 +131,40 @@ export const homeJourney = {
   ],
 };
 
-/** Familles de logiciels par département, sans marque. Chaque carte mène à la page du département. */
+/** Familles de logiciels par département, sans marque. Chaque nœud du schéma mène à la page du département. */
 export const homeDepartments = [
-  { title: 'Commercial & prospection', tools: 'CRM, prospection, devis', href: '/agent-ia/commercial/' },
-  { title: 'Marketing & création', tools: 'Outils de création, réseaux sociaux, site web', href: '/agent-ia/marketing/' },
-  { title: 'Finance & comptabilité', tools: 'Comptabilité, banque, facturation', href: '/agent-ia/finance/' },
-  { title: 'Juridique & contrats', tools: 'Contrats, gestion documentaire', href: '/agent-ia/juridique/' },
-  { title: 'Ressources humaines', tools: 'SIRH, paie, recrutement', href: '/agent-ia/rh/' },
-  { title: 'Service client & support', tools: 'Messagerie, tickets, base de connaissances', href: '/agent-ia/service-client/' },
-  { title: 'Accueil téléphonique', tools: 'Téléphonie, agenda, prise de rendez-vous', href: '/agent-ia/telephonique/' },
-  { title: 'Opérations & ADV', tools: 'ERP, commandes, gestion documentaire', href: '/agent-ia/operations/' },
-  { title: 'Achats & fournisseurs', tools: 'Devis, sourcing, suivi des contrats', href: '/agent-ia/achats/' },
+  { id: 'commercial', short: 'Commercial', title: 'Commercial & prospection', tools: 'CRM, prospection, devis', href: '/agent-ia/commercial/' },
+  { id: 'marketing', short: 'Marketing', title: 'Marketing & création', tools: 'Outils de création, réseaux sociaux, site web', href: '/agent-ia/marketing/' },
+  { id: 'finance', short: 'Finance', title: 'Finance & comptabilité', tools: 'Comptabilité, banque, facturation', href: '/agent-ia/finance/' },
+  { id: 'juridique', short: 'Juridique', title: 'Juridique & contrats', tools: 'Contrats, gestion documentaire', href: '/agent-ia/juridique/' },
+  { id: 'rh', short: 'Ressources humaines', title: 'Ressources humaines', tools: 'SIRH, paie, recrutement', href: '/agent-ia/rh/' },
+  { id: 'service-client', short: 'Service client', title: 'Service client & support', tools: 'Messagerie, tickets, base de connaissances', href: '/agent-ia/service-client/' },
+  { id: 'telephonique', short: 'Accueil téléphonique', title: 'Accueil téléphonique', tools: 'Téléphonie, agenda, prise de rendez-vous', href: '/agent-ia/telephonique/' },
+  { id: 'operations', short: 'Opérations', title: 'Opérations & ADV', tools: 'ERP, commandes, gestion documentaire', href: '/agent-ia/operations/' },
+  { id: 'achats', short: 'Achats', title: 'Achats & fournisseurs', tools: 'Devis, sourcing, suivi des contrats', href: '/agent-ia/achats/' },
 ];
 
 /**
- * Notre différence. La colonne « dispersés » reprend centraleBefore (lib/centrale-content.ts) ; la colonne
- * La Centrale reprend les règles de la page /ia-souveraine/. L’ordre de grandeur (« des centaines d’agents »)
- * est une capacité de conception annoncée par Espoir le 18/12/2026, pas un chiffre client.
+ * Notre différence, montrée par le schéma (components/home/DepartmentHub.tsx) : les départements en orbite autour
+ * de La Centrale, et un interrupteur « dispersés / réunis ». L’état « dispersés » reprend centraleBefore
+ * (lib/centrale-content.ts) ; les quatre garanties reprennent les règles de la page /ia-souveraine/. L’ordre de
+ * grandeur (« des centaines d’agents ») est une capacité de conception annoncée par Espoir le 18/12/2026, pas un
+ * chiffre client.
  */
 export const homeDifference = {
-  title: 'Notre différence : vos agents ne restent pas dispersés.',
+  kicker: 'Notre différence',
+  title: 'Vos agents ne restent pas dispersés.',
   text: 'Chaque département a ses agents.',
   scale: 'La Centrale est conçue pour en réunir des centaines, sur toute l’organisation.',
-  scatteredTitle: 'Des outils dispersés',
-  centraleTitle: 'Vos agents réunis dans La Centrale',
-  centrale: [
-    'Tous vos agents au même endroit, reliés à vos logiciels',
-    'Vous décidez qui accède à quel agent',
-    'Rien ne part sans l’accord d’une personne de votre équipe',
-    'Chaque action est tracée',
-    'Une plateforme hébergée en France ou sur vos serveurs',
+  scatteredLabel: 'Outils dispersés',
+  unitedLabel: 'Réunis dans La Centrale',
+  scatteredNote: 'Chacun de son côté.',
+  toolsLabel: 'Logiciels reliés',
+  proofs: [
+    { id: 'acces', label: 'Vous décidez des accès' },
+    { id: 'accord', label: 'Rien ne part sans votre accord' },
+    { id: 'trace', label: 'Chaque action est tracée' },
+    { id: 'hebergement', label: 'Hébergée en France ou sur vos serveurs' },
   ],
 };
 

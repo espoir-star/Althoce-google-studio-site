@@ -56,6 +56,14 @@ Huit sections : haut de page, professions, parcours IA, départements et
 différence, façon de travailler, cas concrets, questions fréquentes, appel à
 l’action.
 
+La section « Tous vos départements. Une seule plateforme. » est un schéma
+(`components/home/DepartmentHub.tsx`), à la demande d’Espoir, qui trouvait la
+première version trop chargée en texte : La Centrale au centre, les neuf
+départements en orbite, un seul détaillé à la fois (survol, clavier ou
+défilement automatique avec bouton pause). Un interrupteur « Outils dispersés /
+Réunis dans La Centrale » montre la différence. Chaque département reste un vrai
+lien vers sa page. Sous 960 px, l’orbite devient une grille de tuiles.
+
 Ce qui ne change pas, pour le référencement :
 
 - le titre Google, la description, l’adresse canonique et les données structurées

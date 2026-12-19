@@ -1,11 +1,12 @@
 import { PreAuditLink } from '@/components/PreAuditLink';
 import Image from 'next/image';
-import { ArrowUpRight, ArrowRight, Check, Compass, GraduationCap, Layers3, Plug, Plus, RefreshCw, Workflow, X } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Check, Compass, GraduationCap, Layers3, Plug, Plus, RefreshCw, Workflow } from 'lucide-react';
 import TrustStrip from './brand/TrustStrip';
 import { PreAuditCTA, FaqItem as SharedFaqItem } from './brand/Sections';
 import { homeOffers, homeFaqs, homeHero, homeProfessions, homeSectorLinks, homeJourney, homeDepartments, homeDifference, homePrinciples } from '@/lib/home-content';
 import { caseStories } from '@/lib/cases-content';
 import CaseStudyCarousel from './home/CaseStudyCarousel';
+import DepartmentHub from './home/DepartmentHub';
 import cs from './home/CaseStudyCarousel.module.css';
 import { centrale, centraleBefore } from '@/lib/centrale-content';
 import meetingImage from '@/public/images/home/reunion-bureau.webp';
@@ -123,25 +124,8 @@ function Departments() {
         <div><h2 id="agents-title">Tous vos départements.<br /><span>Une seule plateforme.</span></h2></div>
         <div><p>Chaque service a ses logiciels et ses tâches répétitives. Nous y relions des agents IA sur mesure, puis nous les réunissons au même endroit.</p><TextLink href="/agent-ia/">Tous les usages par métier</TextLink></div>
       </div>
-      <nav className={s.departments} aria-label="Agents IA par département">{homeDepartments.map(item => <a key={item.href} className={s.department} href={item.href}>
-        <span><strong>{item.title}</strong><span className={s.departmentTools}>{item.tools}</span></span>
-        <ArrowUpRight size={18} aria-hidden="true" />
-      </a>)}</nav>
+      <DepartmentHub departments={homeDepartments} difference={homeDifference} scatteredItems={centraleBefore.slice(2)} centralePath={centrale.path} />
       <p className={s.departmentsNote}>Un logiciel sans connexion prête à l’emploi ? <a href="/connecteur-mcp/">Nous créons le connecteur sur mesure</a>.</p>
-      <div id="decouvrir-la-centrale" className={s.difference} role="group" aria-labelledby="decouvrir-la-centrale-title">
-        <div className={s.differenceHead}><h3 id="decouvrir-la-centrale-title">{homeDifference.title}</h3><p>{homeDifference.text} <strong>{homeDifference.scale}</strong></p></div>
-        <div className={s.differenceGrid}>
-          <div className={s.scattered}>
-            <h4>{homeDifference.scatteredTitle}</h4>
-            <ul>{centraleBefore.map(item => <li key={item}><X size={16} aria-hidden="true" />{item}</li>)}</ul>
-          </div>
-          <div className={s.united}>
-            <h4>{homeDifference.centraleTitle}</h4>
-            <ul>{homeDifference.centrale.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
-            <a className={s.unitedLink} href={centrale.path}>Découvrir La Centrale<span className={s.cardArrow}><ArrowUpRight size={19} aria-hidden="true" /></span></a>
-          </div>
-        </div>
-      </div>
     </div>
   </section>;
 }
