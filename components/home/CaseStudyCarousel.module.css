@@ -23,6 +23,10 @@
 .card .body .client { color: #c8d9f2; font-size: 12px; line-height: 1.5; margin-bottom: 18px; }
 .card .body h3 { color: #fff; font-size: clamp(27px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -.035em; font-weight: 550; text-wrap: initial; }
 .card .body .summary { color: #e4edfb; font-size: 15px; line-height: 1.7; margin-top: 16px; max-width: 46ch; }
+/* Étapes du projet : repères courts tirés de la fiche du cas. */
+.steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: case-step; }
+.steps li { counter-increment: case-step; padding: 5px 12px; border: 1px solid #ffffff42; border-radius: 999px; color: #e4edfb; font-size: 12px; line-height: 1.5; }
+.steps li::before { content: counter(case-step) '. '; color: #c8d9f2; }
 .result { display: flex; align-items: center; gap: 18px; margin-top: auto; padding-block: 24px 18px; }
 .result strong { flex-shrink: 0; font-size: clamp(42px, 4.2vw, 60px); line-height: 1; font-weight: 500; letter-spacing: -.055em; white-space: nowrap; }
 .result span { font-size: 13px; line-height: 1.5; max-width: 24ch; }
@@ -31,7 +35,7 @@
 .linkIcon { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; border: 1px solid #ffffff55; border-radius: 50%; transition: background-color .2s ease, color .2s ease; }
 .card:hover .linkIcon { background: #fff; color: #173d72; }
 .card:focus-visible { outline: 3px solid #fff !important; outline-offset: -7px !important; }
-.pagination { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+.pagination { display: grid; grid-template-columns: repeat(var(--slides, 4), minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
 .pagination button { display: flex; flex-direction: column; align-items: stretch; gap: 9px; min-width: 0; min-height: 52px; padding: 8px 0; border: 0; background: transparent; color: #5b6e88; font-size: 12px; text-align: left; }
 .marker { display: block; position: relative; height: 3px; border-radius: 9px; background: #dce4ef; overflow: hidden; transition: background-color .25s ease; }
 .progress { display: block; width: 100%; height: 100%; background: #285db6; transform-origin: left; }

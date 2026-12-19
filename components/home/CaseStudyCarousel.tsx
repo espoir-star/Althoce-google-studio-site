@@ -91,7 +91,7 @@ export default function CaseStudyCarousel({ children, labels }: { children: Reac
   }
 
   return <div className={s.carousel} role="region" aria-roledescription="carrousel" aria-label="Projets clients Althoce"
-    data-playing={playing} style={{ '--reading-time': `${READING_TIME}ms` } as CSSProperties}
+    data-playing={playing} style={{ '--reading-time': `${READING_TIME}ms`, '--slides': slides.length } as CSSProperties}
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     onFocusCapture={event => {
       if ((event.target as HTMLElement).closest('[data-rotation]')) return;

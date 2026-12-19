@@ -2,14 +2,15 @@ import Image from 'next/image';
 import { heroLogos } from '@/lib/data';
 import s from './TrustStrip.module.css';
 
-export default function TrustStrip({ className = '', inset = false }: { className?: string; inset?: boolean }) {
+/** `toolsLabel` : libellé du bandeau d’outils IA. L’accueil annonce leur déploiement ; les autres pages gardent le libellé d’origine. */
+export default function TrustStrip({ className = '', inset = false, toolsLabel = 'Les IA avec lesquelles nous travaillons' }: { className?: string; inset?: boolean; toolsLabel?: string }) {
   return <div className={`${s.strip} ${inset ? s.inset : ''} ${className}`}>
     <p>Nos partenaires</p>
     <div className={s.logos} aria-label="Nos partenaires">
       {heroLogos.map(({ src, name }) => <Image key={src} src={src} alt={name} width={110} height={34} sizes="110px" loading="lazy" />)}
     </div>
     <div className={s.tools}>
-      <p>Les IA avec lesquelles nous travaillons</p>
+      <p>{toolsLabel}</p>
       <ul aria-label="Outils IA utilisés dans nos missions">
         {[
           { name: 'Claude', src: '/logos/claude.svg' },
