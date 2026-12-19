@@ -71,4 +71,110 @@ const faqOverrides: Record<number, FAQv2Item> = {
   8: { q: 'Comment travaille votre cabinet de conseil et d’intégration IA ?', a: 'Nous formons les équipes, encadrons les usages et intégrons des agents IA ou des automatisations sur mesure. Un atelier, un diagnostic, une formation ou une intégration peut être choisi selon votre besoin. Une formation peut commencer sans diagnostic préalable.' },
   10: { q: 'Comment gardons-nous le contrôle sur les résultats de l’IA ?', a: 'Nous définissons les sources, les droits, les tests et les points de validation avec vos équipes. Les cas ambigus doivent pouvoir être repris par une personne. Les résultats sont vérifiés selon leur usage et le niveau de risque, sans promesse d’absence totale d’erreurs.' },
 };
-export const homeFaqs: FAQv2Item[] = faqsV2.map((item, index) => faqOverrides[index] ?? item);
+// Questions ajoutées après les douze questions historiques : leurs positions (0 à 11) ne changent pas.
+const homeFaqAdditions: FAQv2Item[] = [
+  { q: 'Faut-il choisir entre ChatGPT et une plateforme souveraine ?', a: 'Non, les deux répondent à des besoins différents. Claude, ChatGPT, Mistral ou Copilot aident vos équipes au quotidien, une fois les comptes, les réglages et les règles d’usage définis. Pour vos données les plus sensibles et vos agents sur mesure, La Centrale est hébergée en France ou sur vos serveurs, avec des modèles open source par défaut. Nous définissons avec vous ce qui relève de chaque outil.' },
+];
+export const homeFaqs: FAQv2Item[] = [...faqsV2.map((item, index) => faqOverrides[index] ?? item), ...homeFaqAdditions];
+
+/**
+ * Accueil de décembre 2026 : voir docs/positionnement-2026-12.md.
+ * Textes propres à l’accueil. Les exports partagés ci-dessus (homeOffers, homeMethod) alimentent aussi les pages
+ * villes, le hub services, À propos et les données structurées : ils ne changent pas ici.
+ * Règles : aucune marque de logiciel métier sur l’accueil (elles vivent sur les pages métier), aucun client inventé,
+ * aucune garantie générale de conformité.
+ */
+export const homeHero = {
+  promise: 'Gagnez du temps sur vos dossiers, gardez la main sur vos données.',
+  lead: 'Althoce, cabinet de conseil et d’intégration IA, forme vos équipes, déploie vos assistants et réunit vos agents sur une plateforme hébergée en France ou sur vos serveurs.',
+  /** Phrase posée sur la photo : deux temps, le second en gras. */
+  photo: ['L’IA travaille pour vos équipes.', 'Pas à leur place.'],
+  toolsLabel: 'Les IA que nous déployons dans votre entreprise',
+};
+
+/** Professions qui ont déjà leur page sur le site. Les exemples d’usages reprennent ceux de chaque page. */
+export const homeProfessions = [
+  { title: 'Experts-comptables', text: 'Collecte et relance des pièces, rapprochement bancaire, lettrage, dossier de révision : des agents intégrés à votre production comptable.', href: '/secteurs/comptabilite/', label: 'IA pour les cabinets d’expertise comptable' },
+  { title: 'Avocats et notaires', text: 'Chronologie d’un dossier, collecte des pièces, comparaison de contrats : moins de recherche avant l’analyse.', href: '/secteurs/droit/', label: 'IA pour les avocats et les notaires' },
+  { title: 'Santé', text: 'Demandes au secrétariat, questions pratiques, dossiers qualité : du temps administratif mieux employé.', href: '/secteurs/medical/', label: 'IA pour les cabinets et établissements de santé' },
+  { title: 'Assurance, courtage et patrimoine', text: 'Collecte documentaire, préparation des rendez-vous, suivi des échéances : plus de temps pour le conseil.', href: '/secteurs/assurance-patrimoine/', label: 'IA pour l’assurance et le patrimoine' },
+];
+
+/** « Les entreprises aux mêmes exigences » : secteurs à données sensibles, hors professions libérales. */
+export const homeSectorLinks = [
+  { label: 'Finance', href: '/secteurs/finance/' },
+  { label: 'Immobilier', href: '/secteurs/immobilier/' },
+  { label: 'Industrie', href: '/secteurs/industrie/' },
+  { label: 'Secteur public', href: '/secteurs/secteur-public/' },
+];
+
+/**
+ * Parcours en trois étapes. Les titres et adresses des quatre accompagnements viennent de homeOffers (index) ;
+ * l’intégration IA et La Centrale ont leur propre page.
+ */
+export const homeJourney = {
+  start: { offer: 0, tag: 'Pour commencer', text: 'Vos usages utiles et vos données sensibles, repérés avant de choisir les outils.', label: 'Découvrir l’audit IA' },
+  steps: [
+    { verb: 'Équiper', title: 'Intégration IA', text: 'Claude, ChatGPT, Mistral ou Copilot, déployés et réglés pour votre organisation.', href: '/services/integration-ia/', label: 'Découvrir l’intégration IA' },
+    { verb: 'Automatiser', title: homeOffers[1].title, text: 'Des agents IA sur mesure dans chaque département, reliés à vos logiciels.', href: homeOffers[1].href, label: 'Découvrir l’automatisation IA' },
+    { verb: 'Centraliser', title: 'La Centrale', text: 'Tous vos agents sur une plateforme hébergée en France ou sur vos serveurs.', href: '/ia-souveraine/', label: 'Découvrir La Centrale' },
+  ],
+  along: [
+    { offer: 3, text: 'Vos équipes pratiquent sur leurs situations métier.', label: 'Explorer les formations IA' },
+    { offer: 2, text: 'Nous suivons vos solutions et les faisons évoluer.', label: 'Découvrir le pilotage IA' },
+  ],
+  note: 'Vous pouvez commencer à n’importe quelle étape. Une formation peut démarrer sans diagnostic.',
+  /** Assistants déployés à l’étape 1 : mêmes logos que le bandeau du haut de page (components/brand/TrustStrip.tsx). */
+  tools: [
+    { name: 'Claude', src: '/logos/claude.svg' },
+    { name: 'ChatGPT', src: '/logos/chatgpt.svg' },
+    { name: 'Mistral', src: '/logos/mistral.svg' },
+    { name: 'Copilot', src: '/logos/copilot.svg' },
+  ],
+};
+
+/** Familles de logiciels par département, sans marque. Chaque nœud du schéma mène à la page du département. */
+export const homeDepartments = [
+  { id: 'commercial', short: 'Commercial', title: 'Commercial & prospection', tools: 'CRM, prospection, devis', href: '/agent-ia/commercial/' },
+  { id: 'marketing', short: 'Marketing', title: 'Marketing & création', tools: 'Outils de création, réseaux sociaux, site web', href: '/agent-ia/marketing/' },
+  { id: 'finance', short: 'Finance', title: 'Finance & comptabilité', tools: 'Comptabilité, banque, facturation', href: '/agent-ia/finance/' },
+  { id: 'juridique', short: 'Juridique', title: 'Juridique & contrats', tools: 'Contrats, gestion documentaire', href: '/agent-ia/juridique/' },
+  { id: 'rh', short: 'Ressources humaines', title: 'Ressources humaines', tools: 'SIRH, paie, recrutement', href: '/agent-ia/rh/' },
+  { id: 'service-client', short: 'Service client', title: 'Service client & support', tools: 'Messagerie, tickets, base de connaissances', href: '/agent-ia/service-client/' },
+  { id: 'telephonique', short: 'Accueil téléphonique', title: 'Accueil téléphonique', tools: 'Téléphonie, agenda, prise de rendez-vous', href: '/agent-ia/telephonique/' },
+  { id: 'operations', short: 'Opérations', title: 'Opérations & ADV', tools: 'ERP, commandes, gestion documentaire', href: '/agent-ia/operations/' },
+  { id: 'achats', short: 'Achats', title: 'Achats & fournisseurs', tools: 'Devis, sourcing, suivi des contrats', href: '/agent-ia/achats/' },
+];
+
+/**
+ * Notre différence, montrée par le schéma (components/home/DepartmentHub.tsx) : les départements en orbite autour
+ * de La Centrale, et un interrupteur « dispersés / réunis ». L’état « dispersés » reprend centraleBefore
+ * (lib/centrale-content.ts) ; les quatre garanties reprennent les règles de la page /ia-souveraine/. L’ordre de
+ * grandeur (« des centaines d’agents ») est une capacité de conception annoncée par Espoir le 18/12/2026, pas un
+ * chiffre client.
+ */
+export const homeDifference = {
+  kicker: 'Notre différence',
+  title: 'Vos agents ne restent pas dispersés.',
+  text: 'Chaque département a ses agents.',
+  scale: 'La Centrale est conçue pour en réunir des centaines, sur toute l’organisation.',
+  scatteredLabel: 'Outils dispersés',
+  unitedLabel: 'Réunis dans La Centrale',
+  uniteAction: 'Réunir dans La Centrale',
+  scatteredNote: 'Chacun de son côté.',
+  toolsLabel: 'Logiciels reliés',
+  proofs: [
+    { id: 'acces', label: 'Vous décidez des accès' },
+    { id: 'accord', label: 'Rien ne part sans votre accord' },
+    { id: 'trace', label: 'Chaque action est tracée' },
+    { id: 'hebergement', label: 'Hébergée en France ou sur vos serveurs' },
+  ],
+};
+
+/** Notre façon de travailler : valable pour un cabinet comme pour une entreprise réglementée. */
+export const homePrinciples = [
+  { n: '01', title: 'La confidentialité d’abord.', text: 'Nous n’utilisons que les données autorisées. L’hébergement, les fournisseurs et les accès se choisissent avec vos responsables, secret professionnel compris lorsqu’il s’applique.' },
+  { n: '02', title: 'L’IA prépare. Vous décidez.', text: 'Les agents préparent le travail. La vérification, la décision et la signature restent à vos équipes.' },
+  { n: '03', title: 'Chaque usage laisse une trace.', text: 'Le suivi se prévoit dès le cadrage : qui accède à quoi, et ce que fait chaque agent.' },
+  { n: '04', title: 'Des règles d’usage partagées.', text: 'Nous les définissons avec vos responsables, puis nous formons vos équipes à les appliquer et à vérifier les réponses.' },
+];

@@ -10,7 +10,8 @@ import ts from 'typescript';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = join(root, 'node_modules/.cache/test-maturite-pdf');
 rmSync(out, { recursive: true, force: true });
-const files = ['lib/maturite/pdf.tsx', 'lib/maturite/questions.ts', 'lib/maturite/model.ts', 'lib/maturite/report-content.ts', 'lib/brand-content.ts'];
+// brand-content réexporte la liste des canaux : contact-channels doit être transpilé avec lui.
+const files = ['lib/maturite/pdf.tsx', 'lib/maturite/questions.ts', 'lib/maturite/model.ts', 'lib/maturite/report-content.ts', 'lib/brand-content.ts', 'lib/contact-channels.ts'];
 for (const file of files) {
   const code = ts.transpileModule(readFileSync(join(root, file), 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText
     .replace(/from '(\.{1,2}\/[^']+)'/g, (_, spec) => `from '${spec}.js'`);

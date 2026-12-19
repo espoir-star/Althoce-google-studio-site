@@ -1,0 +1,77 @@
+/* « Votre parcours IA » en escalier (accueil). Mêmes codes que /ia-souveraine/ : blocs blancs à filet fin, coin
+   arrondi en haut à droite, tuiles bleu pâle, bleu nuit pour La Centrale. Un bloc gagne une rangée de tuiles à
+   chaque étape, c’est ce qui dessine l’escalier. Voir JourneyStairs.tsx. */
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* --rise : hauteur du bloc le plus haut (La Centrale). Les autres s’alignent en bas de cette zone. */
+.stairs { --rise: 218px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 12px 0 0; padding: 0; list-style: none; }
+.step { position: relative; min-width: 0; transition: opacity .5s ease calc(var(--i) * 70ms), transform .5s cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 70ms); }
+.stepLink { display: flex; flex-direction: column; height: 100%; color: var(--home-ink, #101318); }
+.rise { display: flex; align-items: flex-end; height: var(--rise); }
+
+.block { width: 100%; padding: 16px; border: 1px solid #cfdef2; border-radius: 12px 28px 12px 12px; background: #fff; box-shadow: 0 14px 34px -26px #14376480; transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .15s ease, box-shadow .22s ease; }
+.stepLink:hover .block, .stepLink:focus-visible .block { transform: translateY(-2px); border-color: #9db7df; box-shadow: 0 18px 36px -24px #14376499; }
+.blockFinal { border-color: transparent; background: linear-gradient(140deg, #0d1f3a, #173e88); box-shadow: 0 22px 46px -26px #0d1f3a99; }
+.stepLink:hover .blockFinal, .stepLink:focus-visible .blockFinal { border-color: transparent; box-shadow: 0 26px 48px -24px #0d1f3ab3; }
+
+.journey .blockHead { display: flex; align-items: center; gap: 9px; height: 22px; color: #17365f; font-size: 13px; font-weight: 650; line-height: 1; }
+.mark { display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; border-radius: 7px; background: #e5edfa; color: #2459bd; font-size: 12px; font-weight: 700; }
+.journey .blockFinal .blockHead { color: #fff; }
+.blockFinal .mark { background: #2563eb; color: #fff; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 44px; gap: 8px; margin-top: 14px; }
+.tile { display: grid; place-items: center; border-radius: 12px; background: #e5edfa; color: #2459bd; }
+.tileLogo { border: 1px solid #e4ebf5; background: #f8fafd; }
+.tileLogo img { width: 22px; height: 22px; object-fit: contain; }
+.blockFinal .tile { background: #ffffff1a; color: #c5dafc; }
+.blockFinal .tileLogo { border-color: transparent; background: #fff; }
+.blockFinal .tileMore { border: 1px dashed #ffffff59; background: transparent; }
+
+/* Flèche entre deux blocs, à la hauteur de la première marche. */
+.next { position: absolute; right: -14px; top: calc(var(--rise) - 28px); z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #d3e0f2; border-radius: 50%; background: #fff; color: #2459bd; box-shadow: 0 6px 14px -8px #14376466; transform: translate(50%, -50%); }
+
+.copy { display: flex; flex: 1; flex-direction: column; padding-top: 22px; }
+.journey .copy h3 { color: inherit; font-size: 21px; line-height: 1.25; }
+.journey .text { margin-top: 8px; font-size: 15px; line-height: 1.6; }
+.link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; color: #2459bd; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.link svg { flex-shrink: 0; transition: transform .18s ease; }
+.stepLink:hover .link, .stepLink:focus-visible .link { color: #163d8c; }
+.stepLink:hover .link svg, .stepLink:focus-visible .link svg { transform: translate(2px, -2px); }
+
+/* Ce qui accompagne tout le parcours : une ligne calée sur les quatre colonnes de l’escalier. */
+.rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: start; margin-top: 40px; padding-top: 26px; border-top: 1px solid #d5e0ef; transition: opacity .5s ease .32s; }
+.journey .railLabel { padding-top: 9px; color: #2459bd; font-size: 12px; font-weight: 650; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+.railItem { display: flex; align-items: flex-start; gap: 12px; min-width: 0; color: var(--home-ink, #101318); }
+.railIcon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #e5edfa; color: #2459bd; }
+.railCopy { min-width: 0; }
+.journey .railCopy h3 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.4; transition: color .15s ease; }
+.railCopy h3 svg { flex-shrink: 0; color: #2459bd; transition: transform .18s ease; }
+.journey .railCopy p { margin: 2px 0 0; font-size: 14px; line-height: 1.55; }
+.railItem:hover h3, .railItem:focus-visible h3 { color: #2459bd; }
+.railItem:hover h3 svg, .railItem:focus-visible h3 svg { transform: translate(2px, -2px); }
+.journey .note { display: flex; align-items: flex-start; gap: 9px; padding-top: 8px; color: #56657a; font-size: 13.5px; line-height: 1.55; }
+.note svg { flex-shrink: 0; margin-top: 3px; color: #2563eb; }
+
+/* Arrivée à l’écran : un simple fondu, de gauche à droite. */
+.journey[data-reveal="pending"] .step { opacity: 0; transform: translateY(10px); }
+.journey[data-reveal="pending"] .rail { opacity: 0; }
+
+@media (max-width: 1099px) {
+  .stairs { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; }
+  .step + .step { margin-top: 26px; padding-top: 26px; border-top: 1px solid #d5e0ef; }
+  .stepLink { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .rise { height: auto; }
+  .next { display: none; }
+  .copy { padding-top: 0; }
+  .link { margin-top: 0; }
+  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; margin-top: 32px; }
+  .journey .railLabel, .journey .note { grid-column: 1 / -1; padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .stepLink { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .rail { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step, .block, .rail, .link svg, .railCopy h3, .railCopy h3 svg { transition: none; }
+  .stepLink:hover .block, .stepLink:focus-visible .block { transform: none; }
+}
