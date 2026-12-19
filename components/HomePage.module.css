@@ -28,9 +28,8 @@
 .heroCopy { padding-block: 8px; }
 .hero h1 { font-size: clamp(36px, 3.7vw, 53px); font-weight: 650; line-height: 1.12; letter-spacing: -.05em; text-wrap: initial; }
 .hero h1 span { display: block; margin-top: 12px; font-size: .64em; line-height: 1.24; letter-spacing: -.035em; text-wrap: balance; }
-.heroProfessions { display: flex; flex-wrap: wrap; margin: 22px 0 0; padding: 0; list-style: none; color: var(--home-ink); font-size: 15.5px; font-weight: 600; line-height: 1.7; letter-spacing: -.01em; }
-.heroProfessions li + li::before { content: '·'; margin-inline: 9px; color: #9aa8bb; }
-.hero .lead { max-width: 540px; margin-top: 14px; }
+.home .heroPromise { margin-top: 22px; color: var(--home-ink); font-size: 17px; font-weight: 600; line-height: 1.5; letter-spacing: -.012em; }
+.hero .lead { max-width: 540px; margin-top: 10px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 26px; }
 .home .heroNote { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; font-size: 12px; margin-top: 10px; color: #596a7e; }
 .heroNote svg { color: #2563eb; }
@@ -93,9 +92,8 @@
   .hero { padding-top: 100px; }
   .hero h1 { font-size: clamp(32px, 8.2vw, 44px); line-height: 1.13; letter-spacing: -.045em; }
   .home .lead { font-size: 16px; line-height: 1.75; margin-top: 18px; }
-  .heroProfessions { gap: 6px; margin-top: 18px; font-size: 13.5px; }
-  .heroProfessions li { padding: 2px 11px; border: 1px solid #d8e2f2; border-radius: 999px; background: #fff; }
-  .heroProfessions li + li::before { content: none; }
+  .home .heroPromise { margin-top: 18px; }
+  .hero .lead { margin-top: 8px; }
   .actions { flex-direction: column; align-items: stretch; margin-top: 22px; }
   .primary { padding-inline: 18px; }
   .home .heroNote { justify-content: center; margin-top: 10px; font-size: 12px; }
@@ -163,7 +161,14 @@ a.agentPill:hover { border-color: #91afe2; background: #e5edfb; color: #194898; 
 .sectorStrip nav a:hover { border-color: #91add8; color: #2459bd; }
 
 
+.departmentLinks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 20px; font-size: 14px; line-height: 1.6; }
+.departmentLinks > span { color: #2459bd; font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+.departmentLinks ul { display: flex; flex-wrap: wrap; gap: 2px 0; margin: 0; padding: 0; list-style: none; }
+.departmentLinks li + li::before { content: '·'; margin-inline: 9px; color: #a3b1c4; }
+.departmentLinks a { color: #33445c; font-weight: 500; }
+.departmentLinks a:hover { color: #2459bd; text-decoration: underline; text-underline-offset: 4px; }
 .home .departmentsNote, .home .casesNote { margin-top: 14px; font-size: 14px; }
+.home .departmentLinks + .departmentsNote { margin-top: 6px; }
 .departmentsNote a, .casesNote a { color: #2459bd; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .departmentsNote a:hover, .casesNote a:hover { color: #163d8c; }
 

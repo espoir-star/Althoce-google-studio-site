@@ -9,7 +9,7 @@ import CaseStudyCarousel from './home/CaseStudyCarousel';
 import DepartmentHub from './home/DepartmentHub';
 import JourneyStairs from './home/JourneyStairs';
 import cs from './home/CaseStudyCarousel.module.css';
-import { centrale, centraleBefore } from '@/lib/centrale-content';
+import { centrale } from '@/lib/centrale-content';
 import meetingImage from '@/public/images/home/reunion-bureau.webp';
 import workingImage from '@/public/images/home/collaboration-bureau.webp';
 import accountingArt from '@/public/images/cases/comptabilite-editorial.webp';
@@ -29,7 +29,7 @@ function Hero() {
     <div className={`${s.container} ${s.heroGrid}`}>
       <div className={s.heroCopy}>
         <h1 id="hero-h1">L’IA des professions réglementées.{' '}<span>De vos premiers outils à votre plateforme souveraine.</span></h1>
-        <ul className={s.heroProfessions} aria-label="Professions accompagnées">{homeHero.professions.map(item => <li key={item}>{item}</li>)}</ul>
+        <p className={s.heroPromise}>{homeHero.promise}</p>
         <p className={s.lead}>{homeHero.lead}</p>
         <div className={s.actions}>
           <PreAuditLink placement="hero" className={s.primary}>Réserver mon pré-audit offert<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink>
@@ -40,7 +40,7 @@ function Hero() {
       <figure className={s.heroFigure}>
         <div className={s.heroPhoto}>
           <Image src={meetingImage} alt="Trois collègues échangent autour d’un projet dans un bureau lumineux." fill priority sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1280px) 48vw, 576px" placeholder="blur" />
-          <div className={s.photoMessage}><p>Vos décisions engagent votre responsabilité.<br /><strong>Nous partons de là.</strong></p></div>
+          <div className={s.photoMessage}><p>{homeHero.photo[0]}<br /><strong>{homeHero.photo[1]}</strong></p></div>
         </div>
       </figure>
     </div>
@@ -97,7 +97,12 @@ function Departments() {
         <div><h2 id="agents-title">Tous vos départements.<br /><span>Une seule plateforme.</span></h2></div>
         <div><p>Chaque service a ses logiciels et ses tâches répétitives. Nous y relions des agents IA sur mesure, puis nous les réunissons au même endroit.</p><TextLink href="/agent-ia/">Tous les usages par métier</TextLink></div>
       </div>
-      <DepartmentHub departments={homeDepartments} difference={homeDifference} scatteredItems={centraleBefore.slice(2)} centralePath={centrale.path} />
+      <DepartmentHub departments={homeDepartments} difference={homeDifference} centralePath={centrale.path} />
+      {/* Le schéma est une illustration : les liens vers les pages des départements vivent ici. */}
+      <nav className={s.departmentLinks} aria-label="Agents IA par département">
+        <span>Par département</span>
+        <ul>{homeDepartments.map(d => <li key={d.id}><a href={d.href}>{d.short}</a></li>)}</ul>
+      </nav>
       <p className={s.departmentsNote}>Un logiciel sans connexion prête à l’emploi ? <a href="/connecteur-mcp/">Nous créons le connecteur sur mesure</a>.</p>
     </div>
   </section>;

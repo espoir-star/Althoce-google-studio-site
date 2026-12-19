@@ -85,8 +85,10 @@ export const homeFaqs: FAQv2Item[] = [...faqsV2.map((item, index) => faqOverride
  * aucune garantie générale de conformité.
  */
 export const homeHero = {
-  professions: ['Experts-comptables', 'Avocats', 'Notaires', 'Santé', 'Patrimoine'],
+  promise: 'Gagnez du temps sur vos dossiers, gardez la main sur vos données.',
   lead: 'Althoce, cabinet de conseil et d’intégration IA, forme vos équipes, déploie vos assistants et réunit vos agents sur une plateforme hébergée en France ou sur vos serveurs.',
+  /** Phrase posée sur la photo : deux temps, le second en gras. */
+  photo: ['L’IA travaille pour vos équipes.', 'Pas à leur place.'],
   toolsLabel: 'Les IA que nous déployons dans votre entreprise',
 };
 

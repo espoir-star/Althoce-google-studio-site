@@ -57,23 +57,29 @@ différence, façon de travailler, cas concrets, questions fréquentes, appel à
 l’action.
 
 Retours d’Espoir du 19 décembre, appliqués le jour même : moins de texte, plus
-de visuel.
+de visuel, puis un rendu plus sobre (« propre, épuré, pas une animation générée
+par IA »). La référence visuelle est la page `/ia-souveraine/` : cartes blanches,
+filets fins, tuiles bleu pâle, une seule animation discrète.
 
-- **Haut de page** : une ligne de professions et une seule phrase, à la place de
-  deux paragraphes. Les logos Claude, ChatGPT, Mistral et Copilot restent juste
-  dessous, dans le bandeau.
+- **Haut de page** : le titre, une phrase de promesse (« Gagnez du temps sur vos
+  dossiers, gardez la main sur vos données. ») et une phrase de présentation.
+  Les professions ne sont plus listées ici : elles ont leur section juste en
+  dessous. Sur la photo : « L’IA travaille pour vos équipes. Pas à leur place. »
+  Les logos Claude, ChatGPT, Mistral et Copilot restent dans le bandeau.
 - **Parcours IA** (`components/home/JourneyStairs.tsx`) : un escalier de quatre
-  marches, du diagnostic à La Centrale. Chaque marche est plus haute que la
-  précédente et porte un petit visuel (les assistants, un agent relié aux
-  logiciels, la plateforme). La formation et le pilotage forment le rail sous
-  l’escalier. Chaque marche reste un lien vers la page du service.
-- **Départements** (`components/home/DepartmentHub.tsx`) : La Centrale au centre,
-  les neuf départements en orbite, un seul détaillé à la fois (survol, clavier
-  ou défilement automatique avec bouton pause). Un interrupteur « Outils
-  dispersés → Réunis dans La Centrale » montre la différence : la flèche et le
-  bouton central « Réunir dans La Centrale » invitent à cliquer, et le schéma
-  se réunit tout seul à l’arrivée à l’écran. Chaque département reste un lien
-  vers sa page. Sous 960 px, l’orbite devient une grille de tuiles.
+  blocs. Chaque étape ajoute une rangée de tuiles : le diagnostic, les
+  assistants, les agents, puis La Centrale qui réunit le tout. Le texte est posé
+  sous chaque bloc, la formation et le pilotage tiennent sur une ligne en
+  dessous. Chaque étape reste un lien vers la page du service. Aucune animation
+  en boucle.
+- **Départements** (`components/home/DepartmentHub.tsx`) : même dessin que le
+  schéma « Vos logiciels / Vos équipes » de La Centrale. Les neuf départements
+  de part et d’autre, avec leurs familles de logiciels, La Centrale au centre.
+  Un interrupteur « Outils dispersés → Réunis dans La Centrale » montre la
+  différence, et le schéma se réunit tout seul à l’arrivée à l’écran. C’est une
+  illustration : les départements n’y sont pas cliquables. Leurs liens sont
+  conservés dans une ligne discrète sous le schéma, car sept de ces pages ne
+  sont liées depuis l’accueil que par là.
 
 Sans JavaScript ou avec « réduire les animations », ces blocs s’affichent
 complets et immobiles.
