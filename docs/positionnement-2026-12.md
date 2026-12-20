@@ -42,7 +42,19 @@ accompagnent tout le parcours. Une formation peut toujours démarrer sans diagno
 - Les règles d’octobre restent valables : aucune garantie générale de conformité,
   aucun client ni chiffre inventé, pas de tarif publié.
 
-## Professions nommées
+## Les deux publics
+
+Retour d’Espoir du 20 décembre : l’accueil était « trop resté profession
+réglementée ». Les deux publics du fil rouge doivent se sentir sur toute la
+page : les professions réglementées, et les entreprises exigeantes sur leurs
+données. Le titre du haut de page les nomme tous les deux, la section suivante
+leur donne chacun un bloc, et les titres des sections parlent d’« activité »,
+d’« exigences », de « cabinet comme entreprise » plutôt que de « profession »
+et d’« obligations ».
+
+Les entreprises sont représentées par quatre secteurs qui ont déjà leur page :
+finance, immobilier, industrie, secteur public. Leurs exemples reprennent la
+description de chaque page.
 
 L’accueil nomme les professions qui ont déjà leur page : experts-comptables
 (`/secteurs/comptabilite/`), avocats et notaires (`/secteurs/droit/`), santé
@@ -52,20 +64,27 @@ L’accueil nomme les professions qui ont déjà leur page : experts-comptables
 
 ## Étape 1 : la page d’accueil (19 décembre 2026)
 
-Huit sections : haut de page, professions, parcours IA, départements et
-différence, façon de travailler, cas concrets, questions fréquentes, appel à
-l’action.
+Huit sections, qui se suivent comme une histoire : pour qui (haut de page, puis
+les deux publics), comment (le parcours IA), ce qui nous distingue (les
+départements réunis dans La Centrale), notre façon de travailler, les preuves
+(cas concrets), puis les questions fréquentes et l’appel à l’action.
 
 Retours d’Espoir du 19 décembre, appliqués le jour même : moins de texte, plus
 de visuel, puis un rendu plus sobre (« propre, épuré, pas une animation générée
 par IA »). La référence visuelle est la page `/ia-souveraine/` : cartes blanches,
 filets fins, tuiles bleu pâle, une seule animation discrète.
 
-- **Haut de page** : le titre, une phrase de promesse (« Gagnez du temps sur vos
-  dossiers, gardez la main sur vos données. ») et une phrase de présentation.
-  Les professions ne sont plus listées ici : elles ont leur section juste en
-  dessous. Sur la photo : « L’IA travaille pour vos équipes. Pas à leur place. »
+- **Haut de page** : trois lignes. Le titre nomme les deux publics (« L’IA des
+  professions réglementées et des entreprises exigeantes sur leurs données. »),
+  une ligne dit le parcours (« De vos premiers outils à votre plateforme
+  souveraine. ») et une phrase présente Althoce et le bénéfice (gagner du temps
+  en gardant la main sur ses données). Les professions ne sont pas listées
+  ici. Sur la photo : « L’IA travaille pour vos équipes. Pas à leur place. »
   Les logos Claude, ChatGPT, Mistral et Copilot restent dans le bandeau.
+- **Les deux publics** : « Votre activité a ses règles. Votre IA aussi. » Un
+  groupe « Professions réglementées » (quatre cartes, experts-comptables en
+  avant) et un groupe « Entreprises exigeantes sur leurs données » (quatre
+  cartes dans un panneau de la même largeur).
 - **Parcours IA** (`components/home/JourneyStairs.tsx`) : un escalier de quatre
   blocs. Chaque étape a son propre visuel, sans répétition : le diagnostic, les
   logos des assistants (une seule fois, à l’étape « Équiper »), les agents par
@@ -120,5 +139,7 @@ remplacée par une illustration du studio.
 
 - La liste des professions nommées sous le titre.
 - L’ordre de grandeur du nombre d’agents (« des centaines » retenu par prudence).
-- Le titre du haut de page : « L’IA des professions réglementées. De vos premiers
-  outils à votre plateforme souveraine. »
+- Le titre du haut de page : « L’IA des professions réglementées et des
+  entreprises exigeantes sur leurs données. »
+- Le titre Google de l’accueil ne nomme encore que les professions
+  réglementées. Il est identique à la production et n’a pas été modifié.

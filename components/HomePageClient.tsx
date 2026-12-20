@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { ArrowUpRight, ArrowRight, Check, Plus } from 'lucide-react';
 import TrustStrip from './brand/TrustStrip';
 import { PreAuditCTA, FaqItem as SharedFaqItem } from './brand/Sections';
-import { homeFaqs, homeHero, homeProfessions, homeSectorLinks, homeDepartments, homeDifference, homePrinciples } from '@/lib/home-content';
+import { homeAudiences, homeFaqs, homeHero, homeProfessions, homeSectorLinks, homeDepartments, homeDifference, homePrinciples } from '@/lib/home-content';
 import { caseStories } from '@/lib/cases-content';
 import CaseStudyCarousel from './home/CaseStudyCarousel';
 import DepartmentHub from './home/DepartmentHub';
@@ -17,7 +17,8 @@ import contractArt from '@/public/images/cases/juridique-editorial.webp';
 import phoneArt from '@/public/images/cases/accueil-telephonique-editorial.webp';
 import s from './HomePage.module.css';
 
-// Accueil de décembre 2026 : professions réglementées, parcours en trois étapes, La Centrale comme différence.
+// Accueil de décembre 2026. Le fil : pour qui (professions réglementées et entreprises exigeantes sur leurs
+// données), comment (le parcours), ce qui nous distingue (La Centrale), notre façon de travailler, les preuves.
 // Les textes vivent dans lib/home-content.ts ; voir docs/positionnement-2026-12.md.
 
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -28,7 +29,7 @@ function Hero() {
   return <section className={s.hero} aria-labelledby="hero-h1">
     <div className={`${s.container} ${s.heroGrid}`}>
       <div className={s.heroCopy}>
-        <h1 id="hero-h1">L’IA des professions réglementées.{' '}<span>De vos premiers outils à votre plateforme souveraine.</span></h1>
+        <h1 id="hero-h1">L’IA des professions réglementées{' '}<span>et des entreprises exigeantes sur leurs données.</span></h1>
         <p className={s.heroPromise}>{homeHero.promise}</p>
         <p className={s.lead}>{homeHero.lead}</p>
         <div className={s.actions}>
@@ -53,10 +54,11 @@ function Professions() {
   return <section id="professions" className={s.section} aria-labelledby="professions-title">
     <div className={s.container}>
       <div className={s.sectionHeading}>
-        <div><h2 id="professions-title">Votre profession a ses règles.<br /><span>Votre IA aussi.</span></h2></div>
-        <div><p>Secret professionnel, responsabilité, données sensibles : chaque projet part des obligations de votre métier.</p><TextLink href="/secteurs/">Voir tous les secteurs</TextLink></div>
+        <div><h2 id="professions-title">Votre activité a ses règles.<br /><span>Votre IA aussi.</span></h2></div>
+        <div><p>{homeAudiences.intro}</p><TextLink href="/secteurs/">Voir tous les secteurs</TextLink></div>
       </div>
-      <div className={s.professions}>
+      <p id="audience-professions" className={s.audienceLabel}>{homeAudiences.professions}</p>
+      <div className={s.professions} role="group" aria-labelledby="audience-professions">
         <article className={s.professionLead}>
           <p className={s.professionTag}>Au cœur de notre activité</p>
           <h3>{lead.title}</h3>
@@ -70,9 +72,12 @@ function Professions() {
           <span className={s.offerLink}>{item.label}<span className={s.cardArrow}><ArrowUpRight size={19} aria-hidden="true" /></span></span>
         </a>)}
       </div>
-      <div className={s.sectorStrip}>
-        <p><strong>Les entreprises aux mêmes exigences.</strong> Dès que vos données sont sensibles, les mêmes principes s’appliquent.</p>
-        <nav aria-label="Autres secteurs">{homeSectorLinks.map(item => <a key={item.href} href={item.href}>{item.label}<ArrowUpRight size={15} aria-hidden="true" /></a>)}</nav>
+      <div className={s.companies} role="group" aria-labelledby="audience-companies">
+        <div className={s.companiesHead}><p id="audience-companies" className={s.audienceLabel}>{homeAudiences.companies}</p><p>{homeAudiences.companiesText}</p></div>
+        <div className={s.companyGrid}>{homeSectorLinks.map(item => <a key={item.href} className={s.company} href={item.href}>
+          <div><h3>{item.label}</h3><p>{item.text}</p></div>
+          <span className={s.cardArrow}><ArrowUpRight size={18} aria-hidden="true" /></span>
+        </a>)}</div>
       </div>
     </div>
   </section>;
@@ -83,7 +88,7 @@ function Journey() {
     <div className={s.container}>
       <div id="approche" className={s.sectionHeading}>
         <div><h2 id="services-title">Votre parcours IA.<br /><span>Un partenaire à chaque étape.</span></h2></div>
-        <div><p>Nos services IA suivent votre rythme, et nous restons à vos côtés à chaque étape.</p><TextLink href="/services/">Explorer tous nos services</TextLink></div>
+        <div><p>Cabinet ou entreprise, nos services IA suivent votre rythme. Nous restons à vos côtés à chaque étape.</p><TextLink href="/services/">Explorer tous nos services</TextLink></div>
       </div>
       <JourneyStairs />
     </div>
@@ -118,7 +123,7 @@ const caseOverview = [
 function CaseStudies() {
   return <section id="cases" className={`${s.section} ${s.soft}`} aria-labelledby="cases-title">
     <div className={s.container}>
-      <div className={s.sectionHeading}><h2 id="cases-title">Ce que l’IA change,<br /><span>dans des métiers exigeants.</span></h2><div><p>Un cabinet comptable, un cabinet d’avocats, un service juridique : des projets concrets, avec leurs étapes.</p><TextLink href="/cas-clients/">Découvrir nos cas clients</TextLink></div></div>
+      <div className={s.sectionHeading}><h2 id="cases-title">Ce que l’IA change,<br /><span>en cabinet comme en entreprise.</span></h2><div><p>Un cabinet comptable, un cabinet d’avocats, le service juridique d’une ETI : des projets concrets, avec leurs étapes.</p><TextLink href="/cas-clients/">Découvrir nos cas clients</TextLink></div></div>
       <CaseStudyCarousel labels={caseOverview.map(item => item.label)}>
         {caseOverview.map(item => {
           const story = caseStories.find(story => story.slug === item.slug)!;
@@ -136,7 +141,7 @@ function CaseStudies() {
         })}
       </CaseStudyCarousel>
       {/* Les deux cas sortis du carrousel gardent un lien depuis l’accueil. */}
-      <p className={s.casesNote}>D’autres projets, dans d’autres métiers : <a href="/cas-clients/negoce-vins-bordelais-agent-ia-sdr/">prospection à l’export</a> et <a href="/cas-clients/saas-b2b-agent-ia-service-client/">service client</a>.</p>
+      <p className={s.casesNote}>D’autres projets en entreprise : <a href="/cas-clients/negoce-vins-bordelais-agent-ia-sdr/">prospection à l’export</a> et <a href="/cas-clients/saas-b2b-agent-ia-service-client/">service client</a>.</p>
     </div>
   </section>;
 }
@@ -148,7 +153,7 @@ function Principles() {
         <div className={s.methodPhoto}><Image src={workingImage} alt="Deux collègues étudient un projet sur ordinateur dans un bureau." fill sizes="(max-width: 900px) calc(100vw - 40px), 44vw" placeholder="blur" /></div>
         <TextLink href="/a-propos/">Découvrir le cabinet Althoce</TextLink>
       </div>
-      <div><h2 id="method-title">Vos obligations sont<br /><span>notre cahier des charges.</span></h2><p className={s.lead}>Notre façon de travailler tient en quatre principes, pour un cabinet comme pour une entreprise réglementée.</p>
+      <div><h2 id="method-title">Vos exigences sont<br /><span>notre cahier des charges.</span></h2><p className={s.lead}>Notre façon de travailler tient en quatre principes, pour un cabinet comme pour une entreprise.</p>
         <ol className={s.methodSteps}>{homePrinciples.map(item => <li key={item.n}><span className={s.stepNumber} aria-hidden="true">{item.n}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol>
       </div>
     </div>

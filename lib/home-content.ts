@@ -85,11 +85,20 @@ export const homeFaqs: FAQv2Item[] = [...faqsV2.map((item, index) => faqOverride
  * aucune garantie générale de conformité.
  */
 export const homeHero = {
-  promise: 'Gagnez du temps sur vos dossiers, gardez la main sur vos données.',
-  lead: 'Althoce, cabinet de conseil et d’intégration IA, forme vos équipes, déploie vos assistants et réunit vos agents sur une plateforme hébergée en France ou sur vos serveurs.',
+  /** Le titre nomme les deux publics ; cette ligne dit le parcours, la suivante qui est Althoce et ce que vous y gagnez. */
+  promise: 'De vos premiers outils à votre plateforme souveraine.',
+  lead: 'Althoce, cabinet de conseil et d’intégration IA, vous aide à gagner du temps en gardant la main sur vos données.',
   /** Phrase posée sur la photo : deux temps, le second en gras. */
   photo: ['L’IA travaille pour vos équipes.', 'Pas à leur place.'],
   toolsLabel: 'Les IA que nous déployons dans votre entreprise',
+};
+
+/** Les deux publics d’Althoce, présentés à égalité dans la section « Votre activité a ses règles ». */
+export const homeAudiences = {
+  intro: 'Secret professionnel, données clients, informations stratégiques : chaque projet part de ce que vous devez protéger.',
+  professions: 'Professions réglementées',
+  companies: 'Entreprises exigeantes sur leurs données',
+  companiesText: 'Dès que vos données sont sensibles, les mêmes principes s’appliquent.',
 };
 
 /** Professions qui ont déjà leur page sur le site. Les exemples d’usages reprennent ceux de chaque page. */
@@ -100,12 +109,12 @@ export const homeProfessions = [
   { title: 'Assurance, courtage et patrimoine', text: 'Collecte documentaire, préparation des rendez-vous, suivi des échéances : plus de temps pour le conseil.', href: '/secteurs/assurance-patrimoine/', label: 'IA pour l’assurance et le patrimoine' },
 ];
 
-/** « Les entreprises aux mêmes exigences » : secteurs à données sensibles, hors professions libérales. */
+/** Entreprises exigeantes sur leurs données. Les exemples reprennent la description de chaque page secteur. */
 export const homeSectorLinks = [
-  { label: 'Finance', href: '/secteurs/finance/' },
-  { label: 'Immobilier', href: '/secteurs/immobilier/' },
-  { label: 'Industrie', href: '/secteurs/industrie/' },
-  { label: 'Secteur public', href: '/secteurs/secteur-public/' },
+  { label: 'Finance', text: 'Dossiers clients, reporting, trésorerie.', href: '/secteurs/finance/' },
+  { label: 'Immobilier', text: 'Transactions, demandes locatives, assemblées.', href: '/secteurs/immobilier/' },
+  { label: 'Industrie', text: 'Offres fournisseurs, documentation qualité.', href: '/secteurs/industrie/' },
+  { label: 'Secteur public', text: 'Courriers, dossiers et procédures.', href: '/secteurs/secteur-public/' },
 ];
 
 /**
@@ -115,7 +124,7 @@ export const homeSectorLinks = [
 export const homeJourney = {
   start: { offer: 0, tag: 'Pour commencer', text: 'Vos usages utiles et vos données sensibles, repérés avant de choisir les outils.', label: 'Découvrir l’audit IA' },
   steps: [
-    { verb: 'Équiper', title: 'Intégration IA', text: 'Claude, ChatGPT, Mistral ou Copilot, déployés et réglés pour votre organisation.', href: '/services/integration-ia/', label: 'Découvrir l’intégration IA' },
+    { verb: 'Équiper', title: 'Intégration IA', text: 'Claude, ChatGPT, Mistral ou Copilot, déployés avec vos réglages et vos règles d’usage.', href: '/services/integration-ia/', label: 'Découvrir l’intégration IA' },
     { verb: 'Automatiser', title: homeOffers[1].title, text: 'Des agents IA sur mesure dans chaque département, reliés à vos logiciels.', href: homeOffers[1].href, label: 'Découvrir l’automatisation IA' },
     { verb: 'Centraliser', title: 'La Centrale', text: 'Tous vos agents sur une plateforme hébergée en France ou sur vos serveurs.', href: '/ia-souveraine/', label: 'Découvrir La Centrale' },
   ],
@@ -177,7 +186,7 @@ export const homeDifference = {
   ],
 };
 
-/** Notre façon de travailler : valable pour un cabinet comme pour une entreprise réglementée. */
+/** Notre façon de travailler : valable pour un cabinet comme pour une entreprise. */
 export const homePrinciples = [
   { n: '01', title: 'La confidentialité d’abord.', text: 'Nous n’utilisons que les données autorisées. L’hébergement, les fournisseurs et les accès se choisissent avec vos responsables, secret professionnel compris lorsqu’il s’applique.' },
   { n: '02', title: 'L’IA prépare. Vous décidez.', text: 'Les agents préparent le travail. La vérification, la décision et la signature restent à vos équipes.' },
