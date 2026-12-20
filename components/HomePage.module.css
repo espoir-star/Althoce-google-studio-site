@@ -165,6 +165,15 @@ a.agentPill:hover { border-color: #91afe2; background: #e5edfb; color: #194898; 
 .home .company p { margin-top: 4px; font-size: 14px; line-height: 1.5; }
 .company:hover, .company:focus-visible { border-color: #91add8; box-shadow: 0 8px 24px #183c6b0c; }
 .company:hover .cardArrow, .company:focus-visible .cardArrow { background: #2459bd; border-color: #2459bd; color: #fff; }
+
+/* Liens vers les pages des départements : une ligne discrète sous le schéma. */
+.departmentLinks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 20px; font-size: 14px; line-height: 1.6; }
+.departmentLinks > span { color: #2459bd; font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+/* Chaque nom porte son point de séparation ; la liste est décalée puis rognée d’autant, pour qu’aucune ligne ne commence par un point. */
+.departmentLinks ul { display: flex; flex-wrap: wrap; gap: 2px 0; margin: 0 0 0 -20px; padding: 0; list-style: none; clip-path: inset(-6px -6px -6px 20px); }
+.departmentLinks li::before { content: '·'; display: inline-block; width: 20px; color: #a3b1c4; text-align: center; }
+.departmentLinks a { color: #33445c; font-weight: 500; }
+.departmentLinks a:hover { color: #2459bd; text-decoration: underline; text-underline-offset: 4px; }
 .home .departmentsNote, .home .casesNote { margin-top: 14px; font-size: 14px; }
 .home .departmentLinks + .departmentsNote { margin-top: 6px; }
 .departmentsNote a, .casesNote a { color: #2459bd; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
@@ -185,4 +194,5 @@ a.agentPill:hover { border-color: #91afe2; background: #e5edfb; color: #194898; 
   .professionLead, .profession { padding: 22px; border-radius: 16px; }
   .companies { padding: 18px; border-radius: 16px; }
   .companyGrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .departmentLinks ul { row-gap: 6px; }
 }
