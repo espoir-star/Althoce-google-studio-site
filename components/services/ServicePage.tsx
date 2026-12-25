@@ -1,5 +1,6 @@
 import { PreAuditLink } from '@/components/PreAuditLink';
 import CentraleDiscovery from '@/components/centrale/CentraleDiscovery';
+import MarketTools from './MarketTools';
 import { centraleServiceContexts } from '@/lib/centrale-links';
 import Image from 'next/image';
 import { ArrowUpRight, ArrowRight, Check, Target, ArrowLeftRight } from 'lucide-react';
@@ -39,6 +40,8 @@ export default function ServicePage({ service: d }: { service: ServiceStory }) {
         </div>
       </div>
     </section>
+
+    {d.slug==='integration-ia' && <MarketTools />}
 
     <section className={b.section} id={contentAnchor} aria-labelledby="example-title"><div className={b.container}>
       <div className={s.sectionHeading}><h2 id="example-title">{d.exampleTitle}</h2><p>{audit ? 'Le diagnostic transforme vos observations en décisions.' : ['agents-ia','automatisation-ia'].includes(d.slug) ? 'Un exemple pour vous projeter. Nous construisons votre solution sur mesure, à partir de votre contexte.' : pilotage ? 'Un rythme de suivi adapté à votre organisation, défini au démarrage.' : 'Un exemple de parcours, à adapter à votre organisation.'}</p></div>

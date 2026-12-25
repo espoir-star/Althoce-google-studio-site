@@ -1,12 +1,13 @@
 /**
- * Formations par outil : Claude, ChatGPT et Copilot. Une page par écosystème, trois niveaux par page.
+ * Formations par outil : Claude, ChatGPT, Mistral et Copilot. Une page par écosystème, trois niveaux par page.
  * Les niveaux 1 et 2 reprennent les formats existants (Formation IA métier et Formation IA métier
  * personnalisée, voir lib/formations.ts) ; le niveau 3 est un atelier sur mesure, sans durée annoncée.
  * Les cas pratiques sont des exercices de formation, pas des références clients.
- * Noms de produits vérifiés le 25 novembre 2026 ; à revoir quand un éditeur renomme une offre.
+ * Noms de produits vérifiés le 25 novembre 2026 (Mistral : le 25 décembre 2026, sur mistral.ai et
+ * docs.mistral.ai) ; à revoir quand un éditeur renomme une offre.
  */
 
-export type ToolSlug = 'claude' | 'chatgpt' | 'copilot';
+export type ToolSlug = 'claude' | 'chatgpt' | 'mistral' | 'copilot';
 
 export interface ToolLevel {
   name: string;            // « Prendre en main »
@@ -29,6 +30,7 @@ export interface ToolCase {
 export interface ToolTraining {
   slug: ToolSlug;
   name: string;            // nom de l'outil
+  logo: string;            // logo de l'éditeur, dans public/logos
   publisher: string;
   title: string;           // « Formation Claude »
   heroSpan: string;
@@ -66,6 +68,7 @@ const sensitiveData = 'les informations à ne pas saisir selon votre cadre : sec
 export const claudeTraining: ToolTraining = {
   slug: 'claude',
   name: 'Claude',
+  logo: '/logos/claude.svg',
   publisher: 'Anthropic',
   title: 'Formation Claude',
   heroSpan: 'De la prise en main à Claude Code.',
@@ -147,6 +150,7 @@ export const claudeTraining: ToolTraining = {
 export const chatgptTraining: ToolTraining = {
   slug: 'chatgpt',
   name: 'ChatGPT',
+  logo: '/logos/chatgpt.svg',
   publisher: 'OpenAI',
   title: 'Formation ChatGPT',
   heroSpan: 'De la prise en main à Codex.',
@@ -226,9 +230,100 @@ export const chatgptTraining: ToolTraining = {
   cta: { title: 'Formons votre équipe à ChatGPT.', text: 'En 30 minutes, faisons le point sur vos usages, le niveau de vos équipes et l’offre ChatGPT dont vous disposez. Nous vous proposons ensuite le bon niveau.', label: 'Parlons de votre formation ChatGPT' },
 };
 
+/**
+ * Mistral : l’assistant s’appelle Vibe (Mistral Vibe) depuis 2026 ; « Le Chat » est l’ancien nom.
+ * Deux modes : Work (échanges et tâches) et Code (Vibe Code). Les anciens « agents » de Le Chat sont
+ * devenus des Skills, les « mémoires » sont devenues « Knowledge ». Le mot « souveraine » reste
+ * réservé à La Centrale (docs/positionnement-2026-12.md) : il ne qualifie pas Mistral ici.
+ */
+export const mistralTraining: ToolTraining = {
+  slug: 'mistral',
+  name: 'Mistral',
+  logo: '/logos/mistral.svg',
+  publisher: 'Mistral AI',
+  title: 'Formation Mistral',
+  heroSpan: 'De la prise en main à Vibe Code.',
+  chapo: 'Formez vos équipes à Vibe, l’assistant de Mistral AI, auparavant appelé Le Chat. Trois niveaux : l’usage au quotidien, les Skills, les bibliothèques et les connecteurs, puis la construction avec Vibe Code. Sur vos cas métier, avec vos règles de confidentialité.',
+  metaTitle: 'Formation Mistral : Vibe (ex Le Chat), Skills et Vibe Code',
+  metaDescription: 'Formation Mistral en entreprise : prise en main de Vibe (ex Le Chat), Skills, bibliothèques et connecteurs, puis Vibe Code pour construire. En présentiel ou en visio.',
+  keywords: ['formation Mistral', 'formation Mistral AI', 'formation Mistral Vibe', 'formation Le Chat Mistral', 'formation Mistral entreprise', 'formation Vibe Code', 'Mistral Skills'],
+  image: { src: '/images/home/collaboration-bureau.webp', alt: 'Deux collègues observent ensemble une tâche sur ordinateur dans leur environnement de travail.' },
+  audiences: [
+    { title: 'Équipes métier', text: 'Clercs, juristes, comptables, assistants : utiliser Vibe chaque jour pour rédiger, synthétiser et vérifier.' },
+    { title: 'Dirigeants et managers', text: 'Fixer les règles d’usage, choisir l’offre adaptée et décider de ce que deviennent vos conversations.' },
+    { title: 'Profils techniques et opérations', text: 'Construire des automatisations avec Vibe Code, en gardant la main sur le résultat.' },
+  ],
+  levels: [
+    {
+      name: 'Prendre en main', title: 'Vibe au quotidien',
+      text: 'Rédiger, synthétiser, analyser un document et vérifier les réponses, avec les bons réflexes de confidentialité.',
+      skills: [
+        'Structurer une demande et obtenir une réponse exploitable.',
+        'Analyser un document ou un tableau, puis vérifier le résultat.',
+        'Rédiger et mettre en forme un document avec Canvas.',
+        'Repérer les données à ne pas confier à l’outil.',
+      ],
+      prereq: 'Usage courant d’un ordinateur. Aucune connaissance en IA.',
+      format: levelOneFormat('Mistral Vibe'), link: levelOneLink,
+    },
+    {
+      name: 'Personnaliser', title: 'Skills, bibliothèques et connecteurs',
+      text: 'Faire travailler Vibe avec vos méthodes, vos documents et vos outils.',
+      skills: [
+        'Créer un Skill qui applique la méthode de votre équipe.',
+        'Réunir vos documents de référence dans une bibliothèque.',
+        'Relier Vibe à vos outils avec les connecteurs, en choisissant les droits accordés.',
+        'Organiser les travaux récurrents en projets.',
+      ],
+      prereq: 'Avoir suivi le niveau 1 ou utiliser Vibe régulièrement. Certaines fonctions demandent une offre payante.',
+      format: levelTwoFormat, link: levelTwoLink,
+    },
+    {
+      name: 'Construire', title: 'Vibe Code',
+      text: 'Passer de l’usage à la construction : scripts, automatisations et petits outils internes.',
+      skills: [
+        'Décrire un besoin à Vibe Code et suivre son travail.',
+        'Automatiser un traitement de fichiers ou un contrôle de données.',
+        'Relire, tester et versionner ce qui a été produit.',
+        'Décider ce qui peut passer en production, et avec quel suivi.',
+      ],
+      prereq: buildPrereq,
+      format: levelThreeFormat, link: levelThreeLink,
+    },
+  ],
+  casesIntro: 'Des exercices construits sur des situations de votre métier, avec des données fictives, anonymisées ou autorisées.',
+  cases: [
+    { field: 'Étude notariale', feature: 'Skill', title: 'Un courrier au format de l’étude', text: 'Un Skill reprend les formules et la présentation de l’étude pour préparer un courrier à partir d’un dossier fictif. Le clerc relit avant envoi.' },
+    { field: 'Direction juridique', feature: 'Bibliothèque', title: 'Retrouver une clause dans vos modèles', text: 'Une bibliothèque réunit des contrats types fictifs. Vibe répond à partir de ces documents ; le juriste vérifie chaque passage dans le texte d’origine.' },
+    { field: 'Courtage en assurance', feature: 'Connecteur', title: 'Préparer un rendez-vous client', text: 'Un connecteur donne accès, en lecture, à une messagerie de démonstration. Vibe résume les derniers échanges et liste les points à aborder.' },
+    { field: 'Opérations', feature: 'Vibe Code', title: 'Contrôler un export avant envoi', text: 'Vibe Code écrit un script qui repère les lignes incomplètes d’un fichier. L’équipe relit le script et le teste sur un échantillon.' },
+  ],
+  dataIntro: 'La confidentialité se règle avant le premier exercice. Nous passons en revue avec vous :',
+  dataPoints: [
+    'l’offre utilisée, individuelle, d’équipe ou Enterprise, et ses conditions d’utilisation des données ;',
+    'le réglage qui autorise ou non l’utilisation de vos conversations pour entraîner les modèles ;',
+    'les connecteurs autorisés et les droits accordés à chacun ;',
+    sensitiveData,
+  ],
+  choose: 'L’assistant de l’éditeur français Mistral AI. Son offre Enterprise peut être déployée dans votre propre environnement.',
+  card: 'Prise en main de Vibe (ex Le Chat), Skills, bibliothèques et connecteurs, puis Vibe Code pour construire.',
+  faq: [
+    { q: 'Le Chat de Mistral existe-t-il encore ?', a: 'Sous un autre nom. Mistral AI a renommé son assistant : Le Chat s’appelle désormais Vibe. Mistral indique que les conversations, les réglages et les abonnements ont été conservés. La formation porte sur la version actuelle, avec ses modes Work et Code.' },
+    { q: 'Faut-il un abonnement payant pour suivre la formation Mistral ?', a: 'Pas pour découvrir : le niveau 1 peut se suivre avec l’offre gratuite. Un usage régulier, en équipe ou avec Vibe Code, demande une offre payante. Nous vérifions avec vous l’offre adaptée avant la session ; les licences ne sont pas incluses dans la formation.' },
+    { q: 'Quelle différence entre le mode Work et le mode Code ?', a: 'Work sert aux échanges et aux tâches en plusieurs étapes : rédiger, analyser, rechercher. Code est le mode de programmation, appelé Vibe Code : il lit des fichiers, lance des commandes et écrit du code, sous votre contrôle.' },
+    { q: 'Vibe Code est-il réservé aux développeurs ?', a: 'Non. Vibe Code sert aussi aux profils opérations et données qui veulent automatiser un traitement. L’atelier part d’un besoin concret et apprend à relire et à tester ce que Vibe Code produit. Des notions de développement aident, sans être obligatoires.' },
+    { q: 'Nos données servent-elles à entraîner les modèles de Mistral ?', a: 'Cela dépend de l’offre et des réglages. Sur plusieurs offres, l’utilisation des conversations pour l’entraînement est activée par défaut et peut être désactivée ; Mistral indique que ses clients Enterprise en sont exclus par défaut. Nous vérifions ces réglages avec vous avant les exercices.' },
+    { q: 'Mistral peut-il être installé sur nos serveurs ?', a: 'Mistral indique que son offre Enterprise peut être déployée sur vos serveurs, dans un cloud privé ou sur son propre cloud. Ce type de déploiement relève d’un projet d’intégration, distinct de la formation. La formation se suit sur l’offre dont vous disposez.' },
+    funding,
+    { q: 'Où se déroule la formation ?', a: 'Dans vos locaux, partout en France, ou en visioconférence. Les niveaux 1 et 2 accueillent jusqu’à 12 participants. L’atelier Vibe Code se prépare selon votre projet.' },
+  ],
+  cta: { title: 'Formons votre équipe à Mistral.', text: 'En 30 minutes, faisons le point sur vos usages, le niveau de vos équipes et l’offre Mistral dont vous disposez. Nous vous proposons ensuite le bon niveau.', label: 'Parlons de votre formation Mistral' },
+};
+
 export const copilotTraining: ToolTraining = {
   slug: 'copilot',
   name: 'Copilot',
+  logo: '/logos/copilot.svg',
   publisher: 'Microsoft',
   title: 'Formation Copilot',
   heroSpan: 'De Word et Teams à Copilot Studio.',
@@ -307,7 +402,8 @@ export const copilotTraining: ToolTraining = {
   cta: { title: 'Formons votre équipe à Copilot.', text: 'En 30 minutes, faisons le point sur vos licences Microsoft 365, le niveau de vos équipes et les agents qui vous seraient utiles. Nous vous proposons ensuite le bon niveau.', label: 'Parlons de votre formation Copilot' },
 };
 
-export const toolTrainings: ToolTraining[] = [claudeTraining, chatgptTraining, copilotTraining];
+/** Même ordre que les logos de l’accueil. */
+export const toolTrainings: ToolTraining[] = [claudeTraining, chatgptTraining, mistralTraining, copilotTraining];
 
 export const toolTrainingUrl = (slug: ToolSlug) => `/services/formation-ia/${slug}/`;
 

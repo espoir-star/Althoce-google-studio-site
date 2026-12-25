@@ -7,9 +7,9 @@ import { serviceStories } from '@/lib/services-content';
 const service = serviceStories.find(item => item.slug === 'integration-ia')!;
 
 export const metadata: Metadata = {
-  title: 'Intégration IA dans vos outils',
+  title: 'Intégration IA dans vos outils : Claude, ChatGPT, Mistral, Copilot',
   description: service.metaDescription,
-  keywords: ['intégration IA', 'intégration LLM', 'connecteur IA CRM', 'IA Salesforce', 'IA HubSpot', 'IA Sage', 'gouvernance IA', 'IA RGPD'],
+  keywords: ['intégration IA', 'intégration IA entreprise', 'déployer ChatGPT en entreprise', 'déployer Claude en entreprise', 'intégration Copilot', 'intégration Mistral', 'intégration LLM', 'connecteur IA CRM', 'gouvernance IA', 'IA RGPD'],
   openGraph: {
     title: "Intégration IA | Althoce",
     description: service.metaDescription,

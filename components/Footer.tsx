@@ -73,6 +73,10 @@ const footerCols = [
         "href": "/services/formation-ia/chatgpt/"
       },
       {
+        "l": "Formation Mistral",
+        "href": "/services/formation-ia/mistral/"
+      },
+      {
         "l": "Formation Copilot",
         "href": "/services/formation-ia/copilot/"
       }
