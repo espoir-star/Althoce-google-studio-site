@@ -6,7 +6,9 @@ const dataUrl = 'data:text/javascript;base64,' + Buffer.from(compile('../lib/roi
 const calcUrl = 'data:text/javascript;base64,' + Buffer.from(compile('../lib/roi/calculator.ts').replace("'./data'", JSON.stringify(dataUrl))).toString('base64');
 const { initialSimulation, exampleSimulation, SECTORS } = await import(dataUrl);
 const { calculateSimulation: calc, validateSimulation: validate, restoreSimulation: restore, buildLeadPayload, submitLead } = await import(calcUrl);
-const securityUrl = 'data:text/javascript;base64,' + Buffer.from(compile('../lib/lead-security.ts')).toString('base64');
+// lead-security importe la liste des canaux : on remplace l'import relatif par le module compilé (comme test-security.mjs).
+const channelsUrl = 'data:text/javascript;base64,' + Buffer.from(compile('../lib/contact-channels.ts')).toString('base64');
+const securityUrl = 'data:text/javascript;base64,' + Buffer.from(compile('../lib/lead-security.ts').replace("'./contact-channels'", JSON.stringify(channelsUrl))).toString('base64');
 const { validateLead } = await import(securityUrl);
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} != ${expected}`);
 const example = exampleSimulation();

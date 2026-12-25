@@ -11,7 +11,8 @@ const dataUrl = code => 'data:text/javascript;base64,' + Buffer.from(code).toStr
 const q = dataUrl(compile('lib/maturite/questions.ts'));
 const m = dataUrl(compile('lib/maturite/model.ts').replace("'./questions'", JSON.stringify(q)));
 const c = dataUrl(compile('lib/maturite/report-content.ts'));
-const sec = dataUrl(compile('lib/lead-security.ts'));
+// lead-security importe la liste des canaux : on remplace l'import relatif par le module compilé (comme test-security.mjs).
+const sec = dataUrl(compile('lib/lead-security.ts').replace("'./contact-channels'", JSON.stringify(dataUrl(compile('lib/contact-channels.ts')))));
 const l = dataUrl(compile('lib/maturite/lead.ts').replace("'../lead-security'", JSON.stringify(sec)).replace("'./questions'", JSON.stringify(q)).replace("'./model'", JSON.stringify(m)).replace("'./report-content'", JSON.stringify(c)));
 const { buildMaturiteLead } = await import(l);
 const { decodeShare } = await import(m);
