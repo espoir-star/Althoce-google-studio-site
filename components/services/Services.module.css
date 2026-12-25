@@ -1,9 +1,9 @@
 .hero { padding-block: 100px 66px; background: radial-gradient(ellipse at 8% 20%,#e6eeff,transparent 62%); }
-.heroGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.heroGrid { display: grid; grid-template-columns: 1fr minmax(0,1fr); gap: 60px; align-items: center; }
 .heroGrid h1 { font-size: clamp(36px,3.8vw,54px); }
 .heroGrid > div:first-child > a[class*="primary"] { margin-top: 26px; }
 .back { display: inline-block; padding-block: 5px 12px; margin-bottom: 12px; color: #2459bd; font-size: 12px; }
-.heroPhoto { position: relative; min-height: 470px; aspect-ratio: 1.14; border-radius: 70px 5px 5px 5px; overflow: hidden; }
+.heroPhoto { position: relative; width: 100%; min-height: 470px; aspect-ratio: 1.14; border-radius: 70px 5px 5px 5px; overflow: hidden; }
 .heroPhoto img { object-fit: cover; }
 .auditPhoto { border-radius: 5px 5px 70px 5px; }
 .photoLabel { position: absolute; inset: auto 0 0; padding: 64px 26px 25px; background: linear-gradient(transparent,#101c35b8); color: white; font-size: 14px; font-weight: 600; }
