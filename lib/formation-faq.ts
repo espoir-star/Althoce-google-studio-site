@@ -2,12 +2,12 @@
 export const formationDetailFaq = {
   "ia-fondamentaux": [
     {
-      "q": "À qui s’adresse la formation ia métier ?",
+      "q": "À qui s’adresse la Formation IA métier ?",
       "a": "Aux équipes de cabinets et d’entreprises souhaitant utiliser l’IA dans leur métier. Un usage courant de l’ordinateur est nécessaire, sans compétence en programmation. Les exemples sont déclinés selon la profession et le niveau du groupe."
     },
     {
       "q": "Quelle différence entre les deux formations IA métier ?",
-      "a": "La formation métier propose un programme commun adapté à une profession. La formule personnalisée comporte un entretien préparatoire de 1 à 2 heures, puis 7 heures de formation autour de deux à trois cas spécifiques à votre organisation. Cet entretien est inclus et organisé avant la journée."
+      "a": "La formation métier suit un programme commun à votre profession, sur des situations types : elle se réserve directement. La formule personnalisée commence par un audit de vos usages, mené lors d’un entretien de 1 à 2 heures avec votre référent, puis consacre ses 7 heures à deux à trois cas de votre organisation. Cet audit est inclus et organisé avant la journée."
     },
     {
       "q": "Quelle durée et quelle taille de groupe prévoir ?",
@@ -32,12 +32,12 @@ export const formationDetailFaq = {
   ],
   "ia-avancee": [
     {
-      "q": "À qui s’adresse la formation ia métier personnalisée ?",
-      "a": "Aux équipes de cabinets et d’entreprises souhaitant utiliser l’IA dans leur métier. Un usage courant de l’ordinateur est nécessaire, sans compétence en programmation. Un référent décrit les processus à travailler pendant la préparation."
+      "q": "À qui s’adresse la Formation IA métier personnalisée ?",
+      "a": "Aux équipes de cabinets et d’entreprises souhaitant utiliser l’IA dans leur métier. Un usage courant de l’ordinateur est nécessaire, sans compétence en programmation. Un référent décrit les outils, les procédures et les règles de l’organisation pendant l’audit qui précède la journée."
     },
     {
       "q": "Quelle différence entre les deux formations IA métier ?",
-      "a": "La formation métier propose un programme commun adapté à une profession. La formule personnalisée comporte un entretien préparatoire de 1 à 2 heures, puis 7 heures de formation autour de deux à trois cas spécifiques à votre organisation. Cet entretien est inclus et organisé avant la journée."
+      "a": "La formation métier suit un programme commun à votre profession, sur des situations types : elle se réserve directement. La formule personnalisée commence par un audit de vos usages, mené lors d’un entretien de 1 à 2 heures avec votre référent, puis consacre ses 7 heures à deux à trois cas de votre organisation. Cet audit est inclus et organisé avant la journée."
     },
     {
       "q": "Quelle durée et quelle taille de groupe prévoir ?",
