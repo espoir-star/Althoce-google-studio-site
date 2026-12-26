@@ -10,6 +10,22 @@ export interface RichLinkText {
   after: string;
 }
 
+export type PracticalIcon = 'duree' | 'attestation' | 'accessibilite' | 'perimetre' | 'frais' | 'groupe' | 'lieu' | 'prerequis' | 'donnees';
+export interface PracticalItem { icon: PracticalIcon; title: string; text: string }
+export interface NextCard { kicker: string; title: string; text: string; href: string }
+
+/**
+ * Durée des formations d'équipe (demande du 26 décembre 2026) : une journée de 7 heures est le minimum.
+ * Si les cas d'usage le demandent, la formation s'étend sur deux ou trois journées.
+ */
+export const teamDurationNote = { title: '7 heures, c’est le minimum.', text: 'Ce programme décrit la journée de base. Si vos cas d’usage le demandent, la formation se prolonge sur deux ou trois journées.' };
+export const teamPractical: PracticalItem[] = [
+  { icon: 'duree', title: 'Durée', text: 'À partir d’une journée de 7 heures. Deux ou trois journées si vos cas d’usage le demandent.' },
+  { icon: 'attestation', title: 'Évaluation et attestation', text: 'Évaluation des acquis et attestation de réalisation, selon les modalités de l’organisme porteur.' },
+  { icon: 'accessibilite', title: 'Accessibilité', text: 'Les besoins d’accessibilité sont étudiés avant la session.' },
+  { icon: 'perimetre', title: 'Périmètre', text: 'Les réalisations sont pédagogiques : aucune mise en production n’est incluse. Licences, API et frais éventuels sont précisés séparément.' },
+];
+
 export interface FormationDetail {
   slug: string;
   accent: string;
@@ -29,14 +45,20 @@ export interface FormationDetail {
   showFunding?: boolean;
   infos: FormationInfoItem[];
   infoNote?: RichLinkText;    // encart sous la grille d'infos
+  /** Étape qui précède la journée (formation personnalisée : l'audit des usages). */
+  prep?: { title: [string, string]; text: string; points: { title: string; text: string }[] };
   objectifsTitre: string;
   objectifs: string[];
   timeline: TimelineModule[];
   deliverables: string[];     // « Ce que vos équipes repartent avec »
-  allerPlusLoin: RichLinkText;
   ctaTitle: string;
   ctaBody: string;
-  mentions: string;
+  /** Informations pratiques, une tuile par sujet (remplace l'ancien paragraphe « mentions »). */
+  practical: PracticalItem[];
+  /** Carte « pour aller plus loin » propre à la formation (les deux autres cartes sont communes). */
+  next: NextCard;
+  /** Rappel affiché avec le programme : la journée décrite est la durée minimale. */
+  durationNote?: { title: string; text: string };
   faq: { q: string; a: string }[];
 }
 
@@ -47,19 +69,21 @@ export const fondamentaux: FormationDetail = {
   "educationalLevel": "Beginner",
   "objectifsTitre": "Des compétences pour votre quotidien.",
   "followup": "Un point de suivi à J+30 pour revenir sur les usages et les difficultés rencontrées.",
-  "mentions": "Évaluation des acquis et attestation de réalisation selon les modalités de l’organisme porteur. Les besoins d’accessibilité sont étudiés avant la session. Licences, API et frais éventuels sont précisés séparément. Les réalisations sont pédagogiques : aucune mise en production n’est incluse.",
+  practical: teamPractical,
+  durationNote: teamDurationNote,
+  next: { kicker: 'Des cas propres à votre organisation ?', title: 'Formation IA métier personnalisée', text: 'Construite après un audit de vos usages, autour de deux à trois cas de votre organisation.', href: '/services/formation-ia/ia-avancee/' },
   "programIntro": "Sept modules alternent démonstrations, exercices et vérifications. De 9h à 17h, avec une heure de déjeuner hors des 7 heures pédagogiques.",
   "slug": "ia-fondamentaux",
   "level": "Métier",
   "title": "Formation IA métier",
   "breadcrumbLabel": "Formation IA métier",
-  "chapo": "Professions réglementées et entreprises exigeantes : apprenez à utiliser l’IA dans votre métier. Prompts, assistants, connexions et prototypes, avec confidentialité et vérification à chaque étape.",
-  "metaTitle": "Formation IA métier : fondamentaux et pratique en 7 h",
-  "metaDescription": "Formation IA métier en 7 h pour professions réglementées et entreprises exigeantes : prompts, assistants, connexions et prototypes, avec suivi à J+30.",
+  "chapo": "Pour les professions réglementées et les entreprises exigeantes : le programme de votre métier, prêt à démarrer. Prompts, assistants, connexions et prototypes sur des situations types, avec confidentialité et vérification à chaque étape.",
+  "metaTitle": "Formation IA métier : fondamentaux et pratique dès 7 h",
+  "metaDescription": "Formation IA métier dès 7 h pour professions réglementées et entreprises exigeantes : prompts, assistants, connexions et prototypes, avec suivi à J+30.",
   "infos": [
     {
       "label": "Durée",
-      "value": "1 journée · 7 heures"
+      "value": "À partir d’une journée · 7 heures"
     },
     {
       "label": "Public",
@@ -146,12 +170,6 @@ export const fondamentaux: FormationDetail = {
     "Un tableau de bord prototype et une grille de vérification.",
     "Un bilan des acquis et une attestation de réalisation."
   ],
-  "allerPlusLoin": {
-    "before": "Pour travailler sur deux à trois cas spécifiques à votre organisation, découvrez la ",
-    "linkText": "formation IA métier personnalisée",
-    "href": "/services/formation-ia/ia-avancee/",
-    "after": ", préparée avec votre référent avant la journée."
-  },
   "ctaTitle": "Former vos équipes dans le cadre de leur métier.",
   "ctaBody": "Un premier échange offert pour préciser les usages, les participants et les exigences de votre activité.",
   faq: formationDetailFaq['ia-fondamentaux']
@@ -163,23 +181,34 @@ export const avancee: FormationDetail = {
   "educationalLevel": "Beginner",
   "objectifsTitre": "Des compétences pour votre quotidien.",
   "followup": "Un point de suivi à J+30 pour revenir sur les usages et les difficultés rencontrées.",
-  "mentions": "Évaluation des acquis et attestation de réalisation selon les modalités de l’organisme porteur. Les besoins d’accessibilité sont étudiés avant la session. Licences, API et frais éventuels sont précisés séparément. Les réalisations sont pédagogiques : aucune mise en production n’est incluse.",
-  "programIntro": "Sept modules alternent démonstrations, exercices et vérifications. De 9h à 17h, avec une heure de déjeuner hors des 7 heures pédagogiques.",
+  practical: teamPractical,
+  durationNote: teamDurationNote,
+  next: { kicker: 'Passer en production ?', title: 'Intégration IA sur mesure', text: 'Pour connecter une solution à votre environnement réel, nous cadrons une mission distincte de la formation.', href: '/services/integration-ia/' },
+  "programIntro": "La trame est commune ; le contenu de chaque module vient de votre audit. De 9h à 17h, avec une heure de déjeuner hors des 7 heures pédagogiques.",
+  "prep": {
+    "title": ["D’abord l’audit.", "Ensuite la formation."],
+    "text": "Avant la formation, nous faisons le point avec votre référent sur la façon dont votre organisation travaille. Deux à trois cas sont retenus, et la formation se construit autour d’eux.",
+    "points": [
+      { "title": "Vos outils", "text": "Les assistants et les logiciels en place, et ceux que vous autorisez." },
+      { "title": "Vos procédures", "text": "Les tâches et les cas que vos équipes veulent traiter." },
+      { "title": "Vos règles", "text": "Les données à protéger, les accès et les validations à garder." }
+    ]
+  },
   "slug": "ia-avancee",
   "level": "Personnalisée",
   "title": "Formation IA métier personnalisée",
   "breadcrumbLabel": "Formation personnalisée",
-  "chapo": "Une journée préparée autour de deux à trois cas de votre organisation. Pour les professions réglementées et les entreprises exigeantes, les exercices s’adaptent à vos outils, à vos données et au quotidien des collaborateurs.",
-  "metaTitle": "Formation IA personnalisée : vos cas métier en 7 h",
-  "metaDescription": "Formation IA personnalisée en 7 h pour professions réglementées et entreprises exigeantes. Vos cas métier, entretien préparatoire et suivi à J+30.",
+  "chapo": "La formation commence par un audit de vos usages : vos outils, vos procédures, vos règles. Nous construisons ensuite la formation autour de deux à trois cas de votre organisation. Pour les professions réglementées et les entreprises exigeantes sur leurs données.",
+  "metaTitle": "Formation IA personnalisée : vos cas métier dès 7 h",
+  "metaDescription": "Formation IA personnalisée pour professions réglementées et entreprises exigeantes : un audit de vos usages, puis 7 h ou plus sur vos cas métier. Suivi à J+30.",
   "infos": [
     {
       "label": "Formation",
-      "value": "1 journée · 7 heures pédagogiques"
+      "value": "À partir d’une journée · 7 heures pédagogiques"
     },
     {
-      "label": "Préparation",
-      "value": "Entretien de 1 à 2 h inclus, avant la journée"
+      "label": "Avant la formation",
+      "value": "Audit de vos usages · entretien de 1 à 2 h, inclus"
     },
     {
       "label": "Groupe",
@@ -191,7 +220,7 @@ export const avancee: FormationDetail = {
     }
   ],
   "infoNote": {
-    "before": "L’entretien préalable ne fait pas partie des 7 heures et ne constitue pas un audit technique. Pour un programme commun à votre profession, découvrez la ",
+    "before": "Cet audit des usages ne fait pas partie des heures de formation et ne remplace pas un diagnostic technique de vos systèmes. Pour un programme commun à votre profession, découvrez la ",
     "linkText": "formation IA métier",
     "href": "/services/formation-ia/ia-fondamentaux/",
     "after": "."
@@ -268,12 +297,6 @@ export const avancee: FormationDetail = {
     "Des modèles de consignes, un prototype de workflow et, si pertinent, un tableau de bord d’exercice.",
     "Les règles de validation, le plan d’adoption et le bilan des acquis."
   ],
-  "allerPlusLoin": {
-    "before": "Pour connecter une solution à votre environnement réel et la mettre en production, nous cadrons une mission d’",
-    "linkText": "intégration IA sur mesure",
-    "href": "/services/integration-ia/",
-    "after": " distincte de la formation."
-  },
   "ctaTitle": "Préparons une formation autour de vos usages.",
   "ctaBody": "Parlons des cas à travailler, des outils et des responsabilités de votre équipe lors d’un premier échange offert.",
   faq: formationDetailFaq['ia-avancee']
@@ -326,11 +349,11 @@ export function buildFormationJsonLd(f: FormationDetail) {
 export const formationFaq = [
   {
     "q": "Quelle formation IA choisir pour mon activité ?",
-    "a": "La Formation IA métier propose un programme adapté à votre profession. La Formation IA métier personnalisée se prépare autour de deux à trois cas propres à votre organisation. Le Coaching IA Solo accompagne un indépendant sur une journée ; la Formation IA Dirigeant & Associés réunit 1 à 5 décideurs pour travailler leurs usages, la gouvernance et une feuille de route à 90 jours."
+    "a": "La Formation IA métier suit le programme de votre profession et se réserve directement. La Formation IA métier personnalisée commence par un audit de vos usages, puis se construit autour de deux à trois cas de votre organisation. Le Coaching IA Solo accompagne un indépendant sur une journée ; la Formation IA Dirigeant & Associés réunit 1 à 5 décideurs pour travailler leurs usages, la gouvernance et une feuille de route à 90 jours."
   },
   {
     "q": "Quelles sont les durées des parcours Althoce ?",
-    "a": "Les formations métier et la Formation IA Dirigeant & Associés durent 7 heures sur une journée. Le parcours dirigeant inclut un entretien préparatoire de 45 minutes, distinct des 7 heures. Le Coaching IA Solo comprend 4h30 en visioconférence sur une journée."
+    "a": "Les formations métier durent au minimum 7 heures, soit une journée, et s’étendent sur deux ou trois journées si vos cas d’usage le demandent. La Formation IA Dirigeant & Associés dure 7 heures sur une journée et inclut un entretien préparatoire de 45 minutes, distinct des 7 heures. Le Coaching IA Solo comprend 4h30 en visioconférence sur une journée."
   },
   {
     "q": "Les formations conviennent-elles aux professions réglementées ?",
@@ -338,7 +361,7 @@ export const formationFaq = [
   },
   {
     "q": "Faut-il réaliser un diagnostic avant la formation ?",
-    "a": "Non. Une formation peut être achetée directement. Le questionnaire et les entretiens préparatoires des formules personnalisée et Dirigeant & Associés servent à préparer la pédagogie. Ils ne constituent pas un audit technique."
+    "a": "Non. Une formation peut être achetée directement. La formule personnalisée commence par un audit de vos usages, inclus : un entretien de 1 à 2 heures qui sert à construire la formation. Le parcours Dirigeant & Associés prévoit lui aussi un entretien préparatoire. Ni l’un ni l’autre ne remplace un diagnostic technique."
   },
   {
     "q": "Les formations comprennent-elles un agent IA en production ?",

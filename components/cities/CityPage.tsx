@@ -29,7 +29,7 @@ export default function CityPage({story:d}:{story:CityStory}){return <main class
     <div className={s.formationIntro}>
       <div>
         <h2 id="formations-title">Formations IA {cityLocation(d)}.<br/><span>Faites grandir les compétences.</span></h2>
-        <p className={b.lead}>Un programme métier, une journée personnalisée ou un coaching individuel : vos équipes apprennent à utiliser l’IA, vérifier ses réponses et préserver la confidentialité sur des données autorisées. Découvrez les quatre parcours et leurs programmes.</p>
+        <p className={b.lead}>Un programme métier, une formation personnalisée ou un coaching individuel : vos équipes apprennent à utiliser l’IA, vérifier ses réponses et préserver la confidentialité sur des données autorisées. Découvrez les quatre parcours et leurs programmes.</p>
         <TextLink href={`/formation-ia-${d.slug}/`}>Découvrir les formations IA {cityLocation(d)}</TextLink>
       </div>
       <div className={s.formationPhoto}>
