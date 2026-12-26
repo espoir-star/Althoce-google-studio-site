@@ -16,7 +16,7 @@ const facts = [
   { label: 'Suivi', value: 'Un point à J+30 après les niveaux 1 et 2' },
 ];
 
-/** Gabarit commun des pages Formation Claude, Formation ChatGPT et Formation Copilot. */
+/** Gabarit commun des pages Formation Claude, ChatGPT, Mistral et Copilot. */
 export default function ToolTrainingPage({ training: t }: { training: ToolTraining }) {
   return <main className={b.page}>
     <section className={f.hero}><div className={`${b.container} ${f.grid}`}>
@@ -69,12 +69,12 @@ export default function ToolTrainingPage({ training: t }: { training: ToolTraini
     </div></section>
 
     <section className={b.section} aria-labelledby="comparer-title"><div className={b.container}>
-      <div className={b.sectionHeading}><h2 id="comparer-title">Claude, ChatGPT<br /><span>ou Copilot ?</span></h2><p>Notre conseil : partir de l’outil que vos équipes utilisent déjà, puis choisir selon la tâche. Le niveau 1 peut comparer les outils sur les mêmes exercices.</p></div>
+      <div className={b.sectionHeading}><h2 id="comparer-title">Claude, ChatGPT,<br /><span>Mistral ou Copilot ?</span></h2><p>Notre conseil : partir de l’outil que vos équipes utilisent déjà, puis choisir selon la tâche. Le niveau 1 peut comparer les outils sur les mêmes exercices.</p></div>
       <div className={s.compare}>{toolTrainings.map(o => o.slug === t.slug
         ? <div key={o.slug} className={s.current}><span className={s.here}>Cette page</span><h3>{o.name}</h3><p>{o.choose}</p></div>
         : <a key={o.slug} href={toolTrainingUrl(o.slug)}><h3>{o.name}</h3><p>{o.choose}</p><span className={s.compareLink}>{o.title}<ArrowUpRight size={18} aria-hidden="true" /></span></a>)}
       </div>
-      <p className={f.note}>Claude est un produit d’Anthropic, ChatGPT et Codex sont des produits d’OpenAI, Copilot est un produit de Microsoft. Althoce n’est affilié à aucune de ces sociétés.</p>
+      <p className={f.note}>Claude est un produit d’Anthropic, ChatGPT et Codex sont des produits d’OpenAI, Vibe est un produit de Mistral AI, Copilot est un produit de Microsoft. Althoce n’est affilié à aucune de ces sociétés.</p>
     </div></section>
 
     <section className={`${b.section} ${f.soft}`} aria-labelledby="session-title"><div className={`${b.container} ${f.grid}`}>

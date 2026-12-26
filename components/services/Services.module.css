@@ -36,6 +36,19 @@
 .related { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 18px; }
 .directory { border-block: 1px solid #dce3ee; margin-top: 32px; }
 .directory summary { min-height: 62px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; list-style: none; }.directory summary::-webkit-details-marker { display: none; }.directory summary span { font-size: 24px; color: #2563eb; }.directory[open] summary span { transform: rotate(45deg); }
+/* Intégration IA : les quatre IA du marché (components/services/MarketTools.tsx). */
+.tools { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+.tool { display: flex; flex-direction: column; padding: 26px; border: 1px solid #cfdef2; border-radius: 12px 28px 12px 12px; background: #fff; color: #101318; transition: border-color .2s ease, box-shadow .2s ease; }
+.tool:hover,.tool:focus-visible { border-color: #9bb9ed; box-shadow: 0 18px 45px -28px #214d9666; }
+.toolLogo { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #e5edfa; }
+.toolPublisher { margin-top: 20px; color: #2459bd; font-size: 12px; font-weight: 650; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+.tools .tool h3 { margin-top: 4px; font-size: 24px; }
+.tools .tool p { margin-top: 10px; font-size: 15px; line-height: 1.65; }
+.toolLink { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 22px; color: #2459bd; font-size: 15px; font-weight: 600; }
+.tools + .toolsNote { margin-top: 20px; font-size: 14px; color: #596a82; }
+@media(max-width:1100px) { .tools { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .tools { grid-template-columns: minmax(0,1fr); gap: 14px; }.tool { padding: 22px; } }
+@media(prefers-reduced-motion:reduce) { .tool { transition: none; } }
 .directory nav,.metiers nav { display: flex; flex-wrap: wrap; gap: 6px 24px; padding-bottom: 20px; }
 .directory nav a,.metiers nav a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #2459bd; font-size: 14px; }
 .metiers { margin-top: 24px; }.metiers nav { padding-top: 10px; }
