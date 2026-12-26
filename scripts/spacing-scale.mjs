@@ -5,6 +5,7 @@
  * Toute marge, tout remplissage et tout écart (margin, padding, gap) prend sa valeur dans
  * 0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144 ou 233 px.
  *
+ * Les écarts écrits dans une variable (--gap, --row-gap) sont contrôlés là où la variable est définie.
  * Les marges latérales des conteneurs suivent la même règle : dans width: calc(100% - 68px),
  * c'est la marge de chaque côté (34px) qui est contrôlée.
  *
@@ -35,7 +36,7 @@ export function nearest(px) {
   return best;
 }
 
-const SPACING = /^(?:(?:margin|padding)(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?|gap|row-gap|column-gap|grid-gap)$/;
+const SPACING = /^(?:(?:margin|padding)(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?|gap|row-gap|column-gap|grid-gap|--[\w-]*gap)$/;
 /** Largeurs qui fixent une marge latérale : calc(100% - Npx), soit N/2 de chaque côté. */
 const GUTTER = /^(?:width|max-width|inline-size)$/;
 const SKIP_DIRS = new Set(['node_modules', '.next', '.git', '.claude', 'graphify-out', 'public', 'docs']);
