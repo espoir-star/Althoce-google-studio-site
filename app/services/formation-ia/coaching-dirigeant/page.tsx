@@ -4,8 +4,9 @@ import { ArrowUpRight } from 'lucide-react';
 import TrustStrip from '@/components/brand/TrustStrip';
 import Program from '@/components/formation/Program';
 import Funding from '@/components/formation/Funding';
+import { NextCards, teamCards } from '@/components/formation/SessionInfo';
 import Footer from '@/components/Footer';
-import { FaqSection, PreAuditCTA, TextLink, PreAuditTextLink } from '@/components/brand/Sections';
+import { FaqSection, PreAuditCTA, PreAuditTextLink } from '@/components/brand/Sections';
 import { formationDirigeant as f } from '@/lib/coaching-dirigeant';
 import b from '@/components/brand/Brand.module.css';
 import s from '@/components/formation/Formation.module.css';
@@ -99,7 +100,7 @@ export default function FormationDirigeantPage() {
       <section className={[b.section, s.soft].join(' ')}>
         <div className={[b.container, s.grid].join(' ')}>
           <div><h2>Un premier pas.<br /><span>Puis un point à J+30.</span></h2><p className={b.lead}>Vous repartez avec vos supports, votre bilan des acquis et une action à engager. Un mois après, nous faisons le point sur les usages essayés et les obstacles rencontrés.</p></div>
-          <div><h3>Préparer la suite avec vos équipes.</h3><p className={s.note}>Votre feuille de route donne des repères pour leur montée en compétence. Les formations métier peuvent prolonger ce travail, selon vos priorités.</p><TextLink href="/services/formation-ia/ia-fondamentaux/">Formation IA métier pour vos équipes</TextLink><br /><TextLink href="/services/formation-ia/ia-avancee/">Découvrir la formation personnalisée</TextLink></div>
+          <div><h3>Préparer la suite avec vos équipes.</h3><p className={s.note}>Votre feuille de route donne des repères pour leur montée en compétence. Les formations métier peuvent prolonger ce travail, selon vos priorités.</p><NextCards cards={teamCards} pair /></div>
         </div>
       </section>
       <section className={b.section}><div className={b.container}><Funding /></div></section>

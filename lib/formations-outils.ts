@@ -56,8 +56,8 @@ const funding = {
   a: 'Une prise en charge peut être étudiée via notre organisme partenaire, selon votre situation et les conditions de votre financeur. Elle n’est pas automatique : nous précisons les modalités avant toute démarche.',
 };
 
-const levelOneFormat = (tool: string) => `Formation IA métier : 1 journée de 7 heures, centrée sur ${tool}, en présentiel ou en visioconférence.`;
-const levelTwoFormat = 'Formation IA métier personnalisée : un audit de vos usages (entretien de 1 à 2 heures), puis 1 journée de 7 heures sur vos cas.';
+const levelOneFormat = (tool: string) => `Formation IA métier : à partir d’une journée de 7 heures, centrée sur ${tool}, en présentiel ou en visioconférence.`;
+const levelTwoFormat = 'Formation IA métier personnalisée : un audit de vos usages (entretien de 1 à 2 heures), puis une journée de 7 heures ou plus sur vos cas.';
 const levelThreeFormat = 'Atelier sur mesure : programme et durée définis avec vous lors d’un premier échange.';
 const levelOneLink = { href: '/services/formation-ia/ia-fondamentaux/', label: 'Voir le programme de la Formation IA métier' };
 const levelTwoLink = { href: '/services/formation-ia/ia-avancee/', label: 'Voir le programme de la formation personnalisée' };

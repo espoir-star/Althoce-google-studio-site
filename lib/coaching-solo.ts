@@ -7,7 +7,13 @@ export const coachingSolo: FormationDetail = {
   "educationalLevel": "Beginner",
   "objectifsTitre": "Des compétences pour votre quotidien.",
   "followup": "Un point individuel à J+15 pour revenir sur votre pratique et votre plan d’action.",
-  "mentions": "Usage courant d’un ordinateur requis ; aucune programmation nécessaire. Données fictives, anonymisées ou autorisées. Licences et frais d’API éventuels en supplément. Le coaching comprend des exercices et prototypes ; aucune intégration complexe ou mise en production n’est incluse.",
+  practical: [
+    { icon: 'prerequis', title: 'Prérequis', text: 'Usage courant d’un ordinateur requis ; aucune programmation nécessaire.' },
+    { icon: 'donnees', title: 'Données', text: 'Données fictives, anonymisées ou autorisées.' },
+    { icon: 'frais', title: 'Licences et frais', text: 'Licences et frais d’API éventuels en supplément.' },
+    { icon: 'perimetre', title: 'Périmètre', text: 'Le coaching comprend des exercices et prototypes ; aucune intégration complexe ou mise en production n’est incluse.' },
+  ],
+  next: { kicker: 'Déployer ensuite dans vos outils ?', title: 'Intégration IA', text: 'Pour déployer un agent ou une automatisation dans vos outils, un accompagnement cadré séparément.', href: '/services/integration-ia/' },
   "programIntro": "Trois modules de 1h30, sur la même journée. Pause de 10h30 à 10h45 et déjeuner de 12h15 à 13h15, hors des 4h30 pédagogiques.",
   "slug": "coaching-independant",
   "individual": true,
@@ -90,12 +96,6 @@ export const coachingSolo: FormationDetail = {
     "Des modèles de prompts et des supports pratiques.",
     "Un plan d’action individuel et un point de suivi à J+15."
   ],
-  "allerPlusLoin": {
-    "before": "Pour déployer ensuite un agent ou une automatisation dans vos outils, découvrez notre accompagnement en ",
-    "linkText": "intégration IA",
-    "href": "/services/integration-ia/",
-    "after": ", cadré séparément."
-  },
   "ctaTitle": "Prenez une journée pour votre pratique de l’IA.",
   "ctaBody": "Un premier échange offert pour choisir les deux cas métier à travailler et préparer votre session individuelle.",
   "faq": [

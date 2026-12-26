@@ -2,8 +2,10 @@ import { PreAuditLink } from '@/components/PreAuditLink';
 import Image from 'next/image';
 import { ArrowUpRight, Check } from 'lucide-react';
 import TrustStrip from '@/components/brand/TrustStrip';
-import { TextLink, PreAuditCTA, FaqSection } from '@/components/brand/Sections';
+import { PreAuditCTA, FaqSection } from '@/components/brand/Sections';
 import Funding from './Funding';
+import { NextCards, PracticalTiles, dirigeantCard, hubCard, soloCard } from './SessionInfo';
+import type { PracticalItem } from '@/lib/formations';
 import { toolTrainings, toolTrainingUrl, type ToolTraining } from '@/lib/formations-outils';
 import b from '../brand/Brand.module.css';
 import f from './Formation.module.css';
@@ -14,6 +16,13 @@ const facts = [
   { label: 'Format', value: 'En présentiel ou en visioconférence' },
   { label: 'Groupe', value: 'Jusqu’à 12 participants aux niveaux 1 et 2' },
   { label: 'Suivi', value: 'Un point à J+30 après les niveaux 1 et 2' },
+];
+
+const practical: PracticalItem[] = [
+  { icon: 'duree', title: 'Durée', text: 'Niveaux 1 et 2 : à partir d’une journée de 7 heures. Niveau 3 : durée définie avec vous.' },
+  { icon: 'attestation', title: 'Évaluation et attestation', text: 'Pour les niveaux 1 et 2 : évaluation des acquis et attestation de réalisation, selon les modalités de l’organisme porteur.' },
+  { icon: 'accessibilite', title: 'Accessibilité', text: 'Les besoins d’accessibilité sont étudiés avant la session.' },
+  { icon: 'frais', title: 'Licences et abonnements', text: 'Licences, abonnements et frais éventuels sont précisés séparément.' },
 ];
 
 /** Gabarit commun des pages Formation Claude, ChatGPT, Mistral et Copilot. */
@@ -77,13 +86,11 @@ export default function ToolTrainingPage({ training: t }: { training: ToolTraini
       <p className={f.note}>Claude est un produit d’Anthropic, ChatGPT et Codex sont des produits d’OpenAI, Vibe est un produit de Mistral AI, Copilot est un produit de Microsoft. Althoce n’est affilié à aucune de ces sociétés.</p>
     </div></section>
 
-    <section className={`${b.section} ${f.soft}`} aria-labelledby="session-title"><div className={`${b.container} ${f.grid}`}>
-      <div><h2 id="session-title">Préparons une session<br /><span>adaptée à votre équipe.</span></h2><p className={b.lead}>Pour les niveaux 1 et 2 : évaluation des acquis et attestation de réalisation selon les modalités de l’organisme porteur. Les besoins d’accessibilité sont étudiés avant la session. Licences, abonnements et frais éventuels sont précisés séparément.</p></div>
-      <div>
-        <Funding />
-        <p className={f.note}>Vous dirigez l’entreprise ? <a href="/services/formation-ia/coaching-dirigeant/">Découvrez la Formation IA Dirigeant & Associés.</a> Vous êtes indépendant ? <a href="/services/formation-ia/coaching-independant/">Le Coaching IA Solo</a> se suit en individuel, en visio.</p>
-        <TextLink href="/services/formation-ia/">Découvrir tous les parcours</TextLink>
-      </div>
+    <section className={`${b.section} ${f.soft}`} id="modalites" aria-labelledby="session-title"><div className={b.container}>
+      <div className={b.sectionHeading}><h2 id="session-title">Préparons une session<br /><span>adaptée à votre équipe.</span></h2><p>Durée, attestation, accessibilité et financement : l’essentiel avant de réserver.</p></div>
+      <PracticalTiles items={practical} />
+      <Funding />
+      <NextCards cards={[dirigeantCard, soloCard, hubCard]} />
     </div></section>
 
     <FaqSection id="faq" title={`Vos questions sur la ${t.title.charAt(0).toLowerCase()}${t.title.slice(1)}.`} description="Abonnement, niveaux, données et financement : les réponses pour préparer votre formation." items={t.faq} />

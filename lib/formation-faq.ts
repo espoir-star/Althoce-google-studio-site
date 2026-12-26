@@ -7,11 +7,11 @@ export const formationDetailFaq = {
     },
     {
       "q": "Quelle différence entre les deux formations IA métier ?",
-      "a": "La formation métier suit un programme commun à votre profession, sur des situations types : elle se réserve directement. La formule personnalisée commence par un audit de vos usages, mené lors d’un entretien de 1 à 2 heures avec votre référent, puis consacre ses 7 heures à deux à trois cas de votre organisation. Cet audit est inclus et organisé avant la journée."
+      "a": "La formation métier suit un programme commun à votre profession, sur des situations types : elle se réserve directement. La formule personnalisée commence par un audit de vos usages, mené lors d’un entretien de 1 à 2 heures avec votre référent, puis se consacre à deux à trois cas de votre organisation. Cet audit est inclus et organisé avant la formation."
     },
     {
       "q": "Quelle durée et quelle taille de groupe prévoir ?",
-      "a": "La formation dure 7 heures pédagogiques, de 9h à 17h avec une heure de déjeuner. Le tarif de base couvre 1 à 10 participants ; les 11e et 12e participants font l’objet d’un supplément. Au-delà de 12, plusieurs journées distinctes sont organisées."
+      "a": "La formation dure au minimum 7 heures pédagogiques, soit une journée de 9h à 17h avec une heure de déjeuner. Si vos cas d’usage le demandent, elle s’étend sur deux ou trois journées. Le tarif de base couvre 1 à 10 participants ; les 11e et 12e participants font l’objet d’un supplément. Au-delà de 12, plusieurs journées distinctes sont organisées."
     },
     {
       "q": "Que crée-t-on pendant les ateliers ?",
@@ -33,15 +33,15 @@ export const formationDetailFaq = {
   "ia-avancee": [
     {
       "q": "À qui s’adresse la Formation IA métier personnalisée ?",
-      "a": "Aux équipes de cabinets et d’entreprises souhaitant utiliser l’IA dans leur métier. Un usage courant de l’ordinateur est nécessaire, sans compétence en programmation. Un référent décrit les outils, les procédures et les règles de l’organisation pendant l’audit qui précède la journée."
+      "a": "Aux équipes de cabinets et d’entreprises souhaitant utiliser l’IA dans leur métier. Un usage courant de l’ordinateur est nécessaire, sans compétence en programmation. Un référent décrit les outils, les procédures et les règles de l’organisation pendant l’audit qui précède la formation."
     },
     {
       "q": "Quelle différence entre les deux formations IA métier ?",
-      "a": "La formation métier suit un programme commun à votre profession, sur des situations types : elle se réserve directement. La formule personnalisée commence par un audit de vos usages, mené lors d’un entretien de 1 à 2 heures avec votre référent, puis consacre ses 7 heures à deux à trois cas de votre organisation. Cet audit est inclus et organisé avant la journée."
+      "a": "La formation métier suit un programme commun à votre profession, sur des situations types : elle se réserve directement. La formule personnalisée commence par un audit de vos usages, mené lors d’un entretien de 1 à 2 heures avec votre référent, puis se consacre à deux à trois cas de votre organisation. Cet audit est inclus et organisé avant la formation."
     },
     {
       "q": "Quelle durée et quelle taille de groupe prévoir ?",
-      "a": "La formation dure 7 heures pédagogiques, de 9h à 17h avec une heure de déjeuner. Le tarif de base couvre 1 à 10 participants ; les 11e et 12e participants font l’objet d’un supplément. Au-delà de 12, plusieurs journées distinctes sont organisées."
+      "a": "La formation dure au minimum 7 heures pédagogiques, soit une journée de 9h à 17h avec une heure de déjeuner. Si vos cas d’usage le demandent, elle s’étend sur deux ou trois journées. Le tarif de base couvre 1 à 10 participants ; les 11e et 12e participants font l’objet d’un supplément. Au-delà de 12, plusieurs journées distinctes sont organisées."
     },
     {
       "q": "Que crée-t-on pendant les ateliers ?",
