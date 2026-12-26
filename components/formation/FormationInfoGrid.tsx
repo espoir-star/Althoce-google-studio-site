@@ -18,13 +18,13 @@ export default function FormationInfoGrid({ items }: FormationInfoGridProps) {
   return (
     <div
       className="frm-info-grid"
-      style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}
+      style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 13 }}
     >
       {items.map((item, i) => (
         <div
           key={i}
           style={{
-            padding: '22px 20px',
+            padding: '21px 21px',
             borderRadius: 16,
             border: '1px solid #e4e4e7',
             background: '#fff',

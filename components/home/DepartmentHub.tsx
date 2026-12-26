@@ -19,7 +19,7 @@ type Props = { departments: typeof homeDepartments; difference: typeof homeDiffe
 const icons = { commercial: Target, marketing: Megaphone, finance: Calculator, juridique: Scale, rh: Users, 'service-client': MessageSquare, telephonique: Phone, operations: Package, achats: ShoppingCart };
 
 // Géométrie partagée avec le CSS (--row-h, --row-gap, --flow-h) : cinq lignes à gauche, les autres à droite.
-const ROW_H = 54, ROW_GAP = 10, LEFT = 5, FLOW_W = 320;
+const ROW_H = 54, ROW_GAP = 8, LEFT = 5, FLOW_W = 320;
 const span = (count: number) => count * ROW_H + (count - 1) * ROW_GAP;
 // Décalage de chaque ligne dans l’état « dispersés » : x, y (px) et rotation (deg).
 const scatter: [number, number, number][] = [[-18, 0, -0.6], [24, 0, 0.5], [-6, 0, -0.4], [30, 0, 0.6], [-22, 0, -0.5], [22, 0, 0.5], [-26, 0, -0.6], [16, 0, 0.4], [-12, 0, -0.5]];
