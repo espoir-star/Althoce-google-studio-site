@@ -3,7 +3,9 @@ import CentraleDiscovery from '@/components/centrale/CentraleDiscovery';
 import MarketTools from './MarketTools';
 import { centraleServiceContexts } from '@/lib/centrale-links';
 import Image from 'next/image';
-import { ArrowUpRight, ArrowRight, Check, Target, ArrowLeftRight } from 'lucide-react';
+import { Activity, ArrowLeftRight, ArrowRight, ArrowUpRight, BarChart3, BookOpen, Bot, Cable, Check, Cog, Handshake, Headphones, LayoutDashboard, LifeBuoy, ListChecks, Mail, MessagesSquare, Plug, Scale, SlidersHorizontal, Target, TrendingUp, Users, Wrench, type LucideIcon } from 'lucide-react';
+import { NextCards } from '../formation/SessionInfo';
+import type { NextCard } from '@/lib/formations';
 import { TextLink, FaqSection } from '../brand/Sections';
 import { homeMethod } from '@/lib/home-content';
 import { serviceStories, type ServiceStory } from '@/lib/services-content';
@@ -11,9 +13,43 @@ import { agentMetiers } from '@/lib/data';
 import b from '../brand/Brand.module.css';
 import s from './Services.module.css';
 
-export function MissionPath() {
-  return <ol className={s.method}>{homeMethod.map(step=><li key={step.n}><span>{step.n}</span><h3>{step.title}</h3><p>{step.purpose}</p></li>)}</ol>;
+/** Les quatre étapes du parcours, chacune reliée à sa page. L'étape de la page ouverte est signalée. */
+const methodPages = [
+  { href: '/services/audit-ia/', label: 'Diagnostic IA' },
+  { href: '/services/integration-ia/', label: 'Intégration IA' },
+  { href: '/services/automatisation-ia/', label: 'Déploiement & agents IA' },
+  { href: '/services/pilotage-ia/', label: 'Pilotage & maintenance' },
+];
+const methodStep: Record<string, number> = { 'audit-ia': 0, 'integration-ia': 1, 'automatisation-ia': 2, 'agents-ia': 2, 'developpement-ia': 2, 'chatbot-ia': 2, 'employe-ia': 2, 'pilotage-ia': 3 };
+export function MissionPath({ current }: { current?: string }) {
+  const here = current === undefined ? -1 : methodStep[current] ?? -1;
+  return <ol className={s.method}>{homeMethod.map((step, i) => {
+    const page = methodPages[i];
+    const self = page.href === `/services/${current}/`;
+    return <li key={step.n} className={i === here ? s.methodHere : undefined} aria-current={i === here ? 'step' : undefined}>
+      <span>{step.n}</span><h3>{step.title}</h3><p>{step.purpose}</p>
+      {i === here && <small className={s.methodBadge}>Vous êtes ici</small>}
+      {!self && <a className={s.methodLink} href={page.href}>{page.label}<ArrowUpRight size={15} aria-hidden="true" /></a>}
+    </li>;
+  })}</ol>;
 }
+/** Une icône par usage, dans l'ordre des trois cartes de chaque page. */
+const useIcons: Record<string, LucideIcon[]> = {
+  'pilotage-ia': [Activity, Wrench, TrendingUp],
+  'audit-ia': [ListChecks, Users, Cable],
+  'agents-ia': [Handshake, Cog, Headphones],
+  'automatisation-ia': [Mail, Handshake, BarChart3],
+  'integration-ia': [Scale, SlidersHorizontal, Plug],
+  'developpement-ia': [LayoutDashboard, Bot, Cable],
+  'chatbot-ia': [MessagesSquare, LifeBuoy, BookOpen],
+  'employe-ia': [Handshake, LifeBuoy, Cog],
+};
+const fallbackIcons: LucideIcon[] = [ArrowUpRight, Target, ArrowLeftRight];
+const moreCards: NextCard[] = [
+  { kicker: 'Des exemples', title: 'Explorer nos cas clients', text: 'Le contexte, la solution et l’accompagnement, mission par mission.', href: '/cas-clients/' },
+  { kicker: 'Se situer', title: 'Vous situer avec le test de maturité IA', text: 'Quinze questions pour situer votre structure, sans inscription.', href: '/test-maturite-ia/' },
+  { kicker: 'Le cabinet', title: 'Découvrir le cabinet', text: 'Qui nous sommes et notre façon de travailler.', href: '/a-propos/' },
+];
 export function ServiceLinks({ current }: { current?: string }) {
   return <details className={s.directory}><summary>Tous nos services IA<span aria-hidden="true">+</span></summary><nav className={s.serviceCards} aria-label="Tous les services IA">{serviceStories.filter(x=>x.slug!==current).map(x=><a key={x.slug} href={`/services/${x.slug}/`}><span><strong>{x.name}</strong><small>{x.accent}</small></span><ArrowUpRight size={19} aria-hidden="true" /></a>)}<a href="/services/formation-ia/"><span><strong>Formation IA</strong><small>Faire grandir les compétences.</small></span><ArrowUpRight size={19} aria-hidden="true" /></a></nav></details>;
 }
@@ -46,7 +82,7 @@ export default function ServicePage({ service: d }: { service: ServiceStory }) {
     <section className={b.section} id={contentAnchor} aria-labelledby="example-title"><div className={b.container}>
       <div className={s.sectionHeading}><h2 id="example-title">{d.exampleTitle}</h2><p>{audit ? 'Le diagnostic transforme vos observations en décisions.' : ['agents-ia','automatisation-ia'].includes(d.slug) ? 'Un exemple pour vous projeter. Nous construisons votre solution sur mesure, à partir de votre contexte.' : pilotage ? 'Un rythme de suivi adapté à votre organisation, défini au démarrage.' : 'Un exemple de parcours, à adapter à votre organisation.'}</p></div>
       <div className={`${s.example} ${audit ? s.auditExample : ''}`}>{d.example.map((item,i)=><div key={item}><span className={s.exampleNumber}>{String(i+1).padStart(2,'0')}</span><p>{item}</p>{i<2&&<ArrowRight aria-hidden="true" size={24} />}</div>)}</div>
-      <div className={s.uses}>{d.uses.map((item,i)=><article key={item.title}><span aria-hidden="true">{i === 0 ? <ArrowUpRight size={28} /> : i === 1 ? <Target size={28} /> : <ArrowLeftRight size={28} />}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+      <div className={s.uses}>{d.uses.map((item,i)=>{const Icon=(useIcons[d.slug]??fallbackIcons)[i]??Target;return <article key={item.title}><Icon size={22} aria-hidden="true" />{item.kicker&&<small>{item.kicker}</small>}<h3>{item.title}</h3><p>{item.text}</p></article>;})}</div>
       {d.slug==='agents-ia'&&<div className={s.metiers}><TextLink href="/agent-ia/">Explorer des exemples d’agents IA par métier</TextLink><nav aria-label="Métiers des agents IA">{agentMetiers.map(item=><a key={item.href} href={item.href}>{item.title}<ArrowUpRight size={14} aria-hidden="true" /></a>)}</nav></div>}
     </div></section>
 
@@ -56,7 +92,7 @@ export default function ServicePage({ service: d }: { service: ServiceStory }) {
     </div></section>
 
     {centraleContext && <CentraleDiscovery context={centraleContext} />}
-    <section className={b.section} aria-labelledby="mission-title"><div className={b.container}><div className={s.sectionHeading}><h2 id="mission-title">Avec vous,<br /><span>du début à la suite.</span></h2><p>Une méthode commune, adaptée à votre besoin. Les décisions sont prises avec les personnes qui utiliseront la solution.</p></div><MissionPath /><div className={s.related}><TextLink href="/a-propos/">Découvrir le cabinet</TextLink><TextLink href="/cas-clients/">Explorer nos cas clients</TextLink>{!audit&&<TextLink href="/services/audit-ia/">Clarifier vos priorités avec un audit IA</TextLink>}{audit&&<TextLink href="/test-maturite-ia/">Vous situer avec le test de maturité IA</TextLink>}</div>{!pilotage&&<TextLink href="/services/pilotage-ia/">Faire durer votre projet avec le pilotage IA</TextLink>}<ServiceLinks current={d.slug} />{['automatisation-ia','integration-ia'].includes(d.slug)&&<MetierLinks />}</div></section>
+    <section className={b.section} aria-labelledby="mission-title"><div className={b.container}><div className={s.sectionHeading}><h2 id="mission-title">Avec vous,<br /><span>du début à la suite.</span></h2><p>Une méthode commune, adaptée à votre besoin. Les décisions sont prises avec les personnes qui utiliseront la solution.</p></div><MissionPath current={d.slug} /><NextCards cards={moreCards} /><ServiceLinks current={d.slug} />{['automatisation-ia','integration-ia'].includes(d.slug)&&<MetierLinks />}</div></section>
     <FaqSection id="faq-service" title={`Vos questions sur ${faqSubject[d.slug]}.`} description="Des repères pour décider de la prochaine étape." items={d.faq} />
   </main>;
 }
