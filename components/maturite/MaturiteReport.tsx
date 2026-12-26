@@ -136,7 +136,7 @@ export function Report({ profile, answers, result, sector, shared, unlocked, con
     {readable && <>
     <section className={m.block} aria-labelledby="maturite-dims-title">
       <h3 id="maturite-dims-title">Cinq dimensions</h3>
-      <div className={locked ? undefined : m.dimLayout} style={locked ? { marginTop: 20 } : undefined}>
+      <div className={locked ? undefined : m.dimLayout} style={locked ? { marginTop: 21 } : undefined}>
         {!locked && <Radar dims={result.dims} />}
         <ul className={m.dimList}>{DIMENSIONS.map((dimension, i) => {
           const score = result.dims[dimension.id], band = result.bands[dimension.id];
