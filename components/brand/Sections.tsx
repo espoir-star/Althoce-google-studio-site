@@ -3,7 +3,7 @@ import Image, { type StaticImageData } from 'next/image';
 import { ArrowUpRight, CalendarDays, Check, Plus } from 'lucide-react';
 import ContactForm from '../ContactForm';
 import { PreAuditLink } from '../PreAuditLink';
-import { nb } from '@/lib/typo';
+import { nb, prose } from '@/lib/typo';
 import s from './Brand.module.css';
 
 export type Faq = { q: string; a: string };
@@ -40,7 +40,7 @@ export function PreAuditCTA({ id = 'pre-audit', title = <>Et si l’IA renforça
   return <section id={id} className={s.callSection} aria-labelledby={`${id}-title`}><div className={`${s.container} ${s.callContent} ${s.callForm}`}>
     <div className={s.callIntro}>
       <h2 id={`${id}-title`}>{title}</h2>
-      <p>{nb(description)}</p>
+      <p>{prose(description)}</p>
       <ul className={s.callPromises}><li><Check size={16} aria-hidden="true" />Réponse sous 24 heures ouvrées</li><li><Check size={16} aria-hidden="true" />{note}</li></ul>
       <p className={s.callBook}><CalendarDays size={18} aria-hidden="true" /><span>Vous préférez choisir un créneau ? <PreAuditLink placement="bandeau" className={s.callBookLink}>Réserver directement<ArrowUpRight size={15} aria-hidden="true" /></PreAuditLink></span></p>
     </div>

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { centrale } from '@/lib/centrale-content';
 import { centraleLinks, type CentraleLinkContext } from '@/lib/centrale-links';
+import { nb } from '@/lib/typo';
 import JourneyScene from '../home/JourneyScenes';
 import { Question, TwoTone } from './Story';
 import st from './Story.module.css';
@@ -14,7 +15,7 @@ export default function CentraleStory({ context, question, className = '' }: { c
       <div className={s.copy}>
         <Question>{question}</Question>
         <h2 id="decouvrir-la-centrale-title"><TwoTone text={copy.title} /></h2>
-        <p>{copy.description}</p>
+        <p>{nb(copy.description)}</p>
         <a className={`${st.outline} ${s.action}`} href={centrale.path}>Découvrir La Centrale<ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
       <JourneyScene step="centraliser" />

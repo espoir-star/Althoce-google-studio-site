@@ -2,8 +2,10 @@
 
 Demande d’Espoir du 28 décembre 2026, après la mise en production du nouvel
 accueil : appliquer la même identité aux pages principales, « page par page »,
-dans cet ordre : services, formations, métiers, secteurs. Chaque étape a sa
-branche et sa PR, une prévisualisation, puis son accord avant la production.
+dans cet ordre : services, formations, métiers, secteurs. Le même jour, en
+validant les formations, il a ajouté les pages villes « conseil IA ». Chaque
+étape a sa branche et sa PR, une prévisualisation, puis son accord avant la
+production.
 
 Références : `docs/positionnement-2026-12.md` (textes et fil rouge) et
 `CLAUDE.md` (espacements).
@@ -30,8 +32,9 @@ Références : `docs/positionnement-2026-12.md` (textes et fil rouge) et
 
 ## Ce qui ne bouge jamais
 
-Titre Google, description, adresse, adresse canonique, H1, questions fréquentes,
-ancres et liens internes déjà présents. Les données structurées restent fidèles
+Titre Google, description, adresse, adresse canonique, H1, ancres et liens
+internes déjà présents. Les questions fréquentes ne changent que pour devenir
+plus utiles. Les données structurées restent fidèles
 à ce que la page affiche. Chaque page est comparée avant et après.
 
 ## Constat, par famille
@@ -43,7 +46,7 @@ ancres et liens internes déjà présents. Les données structurées restent fid
 | Métiers | 10 | `MetierPage`, `AgentIAHubPageClient` | Trois cartes de texte, une photo d’atelier commune à neuf pages. Aucune démonstration de l’agent au travail. |
 | Secteurs | 14 | `SectorPage` | Page longue en cartes, exemples en texte seul, pas de lien vers le parcours. « Expert-comptable » mérite la page la plus soignée. |
 
-## Les quatre étapes
+## Les cinq étapes
 
 ### Étape 1 : services (9 pages)
 
@@ -75,6 +78,12 @@ commun (`components/story/`), réutilisé ensuite partout.
   client, Achats, Accueil téléphonique.
 - Une démonstration de l’agent au travail par métier, à partir des exemples déjà
   écrits (`lib/metier-dossiers.ts`), et le cas client correspondant.
+- Les trois tâches de chaque métier en deux colonnes : ce que l’agent prépare,
+  ce que l’équipe valide.
+- Pas de cas client sur la page RH : le dossier recrutement attend une revue
+  juridique, et la page promet qu’aucun agent ne classe les personnes.
+- Mise en scène dans `lib/metier-pages.ts`, démonstrations rendues par
+  `components/story/Scene.tsx`.
 
 ### Étape 4 : secteurs (14 pages)
 
@@ -83,11 +92,42 @@ commun (`components/story/`), réutilisé ensuite partout.
 - Les logiciels du secteur reliés par les connecteurs quand ils existent au
   catalogue, le cadre des données propre au secteur, les exemples d’agents
   montrés plutôt que listés.
+- Mise en scène dans `lib/sector-pages.ts`, textes dans `lib/sectors-content.ts`.
+- La Centrale est mise en scène sur les pages droit, finance, expert-comptable,
+  assurance et patrimoine, industrie. Pas sur la page santé : l’hébergement des
+  données de santé se cadre avant toute promesse.
+- Annuaire commun aux pages d’ensemble métiers et secteurs :
+  `components/story/Directory.tsx`.
+
+### Étape 5 : villes « conseil IA » (20 pages)
+
+- `/agences/` et les 19 pages « Agence IA » par ville : un seul gabarit, avec ce
+  qui est propre à chaque ville mis en avant, sur le modèle des villes de
+  formation.
+
+### Reprise du contenu (étapes 3, 4 et 5)
+
+Retour d’Espoir du 28 décembre 2026 : la forme était bonne, pas le contenu. Des
+cas d’usage datés, un récit de ville sans logique (« Partir de votre terrain »),
+des exemples posés au hasard. La page experts-comptables sert de modèle.
+
+- **Le même récit partout** : ce qui change dans l’activité, une situation du
+  quotidien, le travail étape par étape, l’installation, la preuve, la suite.
+- **« Pourquoi maintenant ? »** (`components/story/WhyNow.tsx`) : trois faits
+  datés par page, chacun avec sa source. Registre et dates de relecture :
+  `docs/sources-pages-2026-12.md`.
+- **Le travail dans l’ordre** (`components/story/WorkCycle.tsx`) : les exemples
+  suivent les étapes du métier, avec ce que l’agent prépare et ce que l’équipe
+  décide. Un secteur qui réunit plusieurs activités (avocats et notaires,
+  transaction, gestion et syndic) les présente l’une après l’autre.
+- **Villes** : le récit de l’accueil, avec son parcours en quatre étapes. Les
+  exemples des étapes 1 et 3 et les quatre activités sont propres à la ville.
+- **Experts-comptables** : textes inchangés, seulement rangés par étape.
 
 ### Ensuite, à décider avec Espoir
 
-Pages « Agence IA » par ville (19), cas clients (10), À propos, La Centrale et
-connecteurs (déjà proches de l’accueil), texte commun `brand`, menu.
+Cas clients (10), À propos, La Centrale et connecteurs (déjà proches de
+l’accueil), texte commun `brand`, menu.
 
 ## Contrôles à chaque étape
 
@@ -99,6 +139,8 @@ ordinateur, tablette et téléphone.
 ## Avancement
 
 - [x] Étape 1 : services (en production le 28 décembre 2026, PR 65)
-- [x] Étape 2 : formations (28 décembre 2026, branche `feat/adn-pages-formations`, à valider avant la mise en production)
-- [ ] Étape 3 : métiers
-- [ ] Étape 4 : secteurs
+- [x] Étape 2 : formations (en production le 28 décembre 2026, PR 66)
+- [x] Étape 3 : métiers (28 décembre 2026)
+- [x] Étape 4 : secteurs (28 décembre 2026)
+- [x] Étape 5 : villes « conseil IA » (28 décembre 2026)
+- [x] Reprise du contenu des étapes 3, 4 et 5 (28 décembre 2026, branche `feat/adn-pages-villes`, PR 69 qui réunit les trois étapes, à valider avant la mise en production)

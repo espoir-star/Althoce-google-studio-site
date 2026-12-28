@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
+import { nb } from '@/lib/typo';
 import Reveal from '../home/Reveal';
 import s from './Demo.module.css';
 
@@ -14,7 +15,7 @@ export default function Demo({ moments, caption, children }: { moments: readonly
   return <Reveal className={s.demo} threshold={0.3}>
     <div className={s.side}>
       {caption && <div className={s.caption}><span>{caption.kicker}</span><h3>{caption.title}</h3></div>}
-      <ol className={s.moments}>{moments.map((moment, i) => <li key={moment} style={at(i)}><span className={s.number} aria-hidden="true">{i + 1}</span><span>{moment}</span></li>)}</ol>
+      <ol className={s.moments}>{moments.map((moment, i) => <li key={moment} style={at(i)}><span className={s.number} aria-hidden="true">{i + 1}</span><span>{nb(moment)}</span></li>)}</ol>
     </div>
     <div className={s.scene} aria-hidden="true"><div className={s.stack}>{children}</div></div>
   </Reveal>;

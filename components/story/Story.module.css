@@ -3,11 +3,11 @@
    poids : une classe l’emporte toujours, quel que soit l’ordre de chargement des feuilles de style. */
 .story { --ink: #101318; --muted: #555d69; --line: #e1e7ef; --blue: #2459bd; color: var(--ink); background: #fff; font-size: 16px; line-height: 1.7; }
 :where(.story) *, :where(.story) *::before, :where(.story) *::after { box-sizing: border-box; }
-:where(.story) :is(h1, h2, h3, p, figure) { margin: 0; }
-:where(.story) :is(h1, h2, h3) { text-wrap: balance; }
+:where(.story) :is(h1, h2, h3, h4, p, figure) { margin: 0; }
+:where(.story) :is(h1, h2, h3, h4) { text-wrap: balance; }
 :where(.story) h1 { font-size: clamp(36px, 3.7vw, 53px); font-weight: 650; letter-spacing: -.05em; line-height: 1.12; }
 :where(.story) h2 { font-size: clamp(30px, 3vw, 42px); font-weight: 650; letter-spacing: -.045em; line-height: 1.2; }
-:where(.story) h3 { font-size: 19px; font-weight: 600; letter-spacing: -.025em; line-height: 1.35; }
+:where(.story) :is(h3, h4) { font-size: 19px; font-weight: 600; letter-spacing: -.025em; line-height: 1.35; }
 :where(.story) p { color: var(--muted); text-wrap: pretty; }
 :where(.story) a { text-decoration: none; }
 :where(.story) svg { flex-shrink: 0; }
@@ -66,6 +66,8 @@
 .rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
 .rows > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 21px; align-items: start; padding-block: 21px; border-top: 1px solid var(--line); }
 .rowIcon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #e5edfa; color: #2459bd; }
+/* À qui la page s’adresse, au-dessus du H1. */
+.audience { margin: 0 0 13px; color: #4a5a70; font-size: 14px; font-weight: 500; line-height: 1.5; }
 .kicker { display: block; margin-bottom: 3px; color: #2459bd; font-size: 12px; font-weight: 650; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
 .rows p { margin-top: 3px; font-size: 15px; line-height: 1.6; }
 
@@ -85,6 +87,7 @@
 /* Ligne de liens discrète (métiers, départements). */
 .inline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 13px; margin-top: 34px; font-size: 14px; line-height: 1.6; }
 .inline > span, .inline > a { flex-shrink: 0; color: #2459bd; font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+.inline > a { padding-block: 3px; }
 .inline ul { display: flex; flex-wrap: wrap; gap: 2px 0; margin: 0 0 0 -20px; padding: 0; list-style: none; clip-path: inset(-6px -6px -6px 20px); }
 .inline li::before { content: '·'; display: inline-block; width: 20px; color: #a3b1c4; text-align: center; }
 .inline li a { display: inline-block; padding-block: 3px; color: #33445c; font-weight: 500; }
@@ -100,7 +103,8 @@
 .sheet li svg { margin-top: 3px; color: #2563eb; }
 
 /* Cas client : la carte de l’accueil, seule. */
-.caseNote { margin-top: 13px; font-size: 14px; }
+.caseNote { margin-top: 21px; color: #48566a; font-size: 14px; }
+.caseNote a { color: #1d4ed8; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 1100px) {
   .container { width: calc(100% - 68px); }

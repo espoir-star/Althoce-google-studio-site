@@ -33,6 +33,18 @@ export const centraleLinks = {
     title: 'Vos exigences donnent le cadre.',
     description: 'Données sensibles, accès à encadrer, décisions à valider : La Centrale réunit vos agents IA dans une plateforme sur mesure, installée en France ou sur vos serveurs selon votre projet.',
   },
+  comptabilite: {
+    title: 'Vos dossiers clients,|dans votre environnement.',
+    description: 'Collecte, rapprochement, préparation des bilans : La Centrale réunit les agents du cabinet dans une plateforme sur mesure, hébergée en France ou sur vos serveurs. Les accès se définissent par collaborateur et par dossier.',
+  },
+  patrimoine: {
+    title: 'La confiance de vos clients,|dans un cadre maîtrisé.',
+    description: 'La Centrale réunit vos agents dans une plateforme sur mesure, hébergée en France ou sur vos serveurs. Vous décidez des données accessibles ; le conseil reste entre les mains de vos professionnels.',
+  },
+  ville: {
+    title: 'Vos agents réunis.|Vos données chez vous.',
+    description: 'La Centrale rassemble vos agents IA sur une plateforme souveraine, hébergée en France ou sur vos serveurs. Vous décidez des accès, rien ne part sans votre accord et chaque action est tracée.',
+  },
   finance: {
     title: 'Vos dossiers financiers, dans un cadre maîtrisé.',
     description: 'La Centrale peut réunir la préparation des pièces et des analyses avec des agents reliés aux outils retenus. Les données accessibles sont définies avec vous ; votre équipe garde la validation des conclusions.',
@@ -62,7 +74,10 @@ export const centraleServiceContexts: Partial<Record<string, CentraleLinkContext
 };
 
 export const centraleSectorContexts: Partial<Record<string, CentraleLinkContext>> = {
+  comptabilite: 'comptabilite',
   droit: 'droit',
+  finance: 'finance',
+  'assurance-patrimoine': 'patrimoine',
   industrie: 'industrie',
 };
 

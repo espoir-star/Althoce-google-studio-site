@@ -2,7 +2,7 @@ import { cloneElement, isValidElement, type ReactNode } from 'react';
 import Image from 'next/image';
 import { ArrowUpRight, Check, type LucideIcon } from 'lucide-react';
 import { PreAuditLink } from '@/components/PreAuditLink';
-import { nb } from '@/lib/typo';
+import { dots, nb, prose } from '@/lib/typo';
 import s from './Story.module.css';
 
 /**
@@ -49,16 +49,17 @@ export function Crumbs({ items }: { items: Crumb[] }) {
 }
 
 type HeroProps = {
-  id: string; crumbs: Crumb[]; title: ReactNode; lead: string;
+  id: string; crumbs: Crumb[]; /** À qui la page s’adresse. */ audience?: string; title: ReactNode; lead: string;
   photo: { src: string; alt: string; message: [string, string]; position?: string };
   cta: string; secondary?: ReactNode; children?: ReactNode;
 };
 /** Haut de page : le message à gauche, une photo et une phrase à droite, puis ce qui suit (parcours, partenaires). */
-export function StoryHero({ id, crumbs, title, lead, photo, cta, secondary, children }: HeroProps) {
+export function StoryHero({ id, crumbs, audience, title, lead, photo, cta, secondary, children }: HeroProps) {
   return <section className={s.hero} aria-labelledby={id}>
     <div className={`${s.container} ${s.heroGrid}`}>
       <div>
         <Crumbs items={crumbs} />
+        {audience && <p className={s.audience}>{dots(audience)}</p>}
         <h1 id={id}>{title}</h1>
         <p className={s.lead}>{nb(lead)}</p>
         <div className={s.actions}><PreAuditLink placement="hero" className={s.primary}>{cta}<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink>{secondary}</div>
@@ -94,4 +95,4 @@ export function Sheet({ icon: Icon, title, items, children }: { icon: LucideIcon
     {children}
   </div>;
 }
-export const textItems = (items: readonly string[]) => items.map(item => ({ key: item, node: nb(item) }));
+export const textItems = (items: readonly string[]) => items.map(item => ({ key: item, node: prose(item) }));

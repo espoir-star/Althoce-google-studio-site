@@ -1,116 +1,69 @@
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { FaqSection, PreAuditCTA } from "./brand/Sections";
-import { MetierDirectory } from "./metiers/MetierPage";
-import RelatedExpertise from "./expertise/RelatedExpertise";
-import { metierHubFaq } from "@/lib/metiers-content";
-import b from "./brand/Brand.module.css";
-import s from "./expertise/Expertise.module.css";
+import { ArrowDown, ArrowUpRight, Calculator } from 'lucide-react';
+import { metierFamilies, metierHubDemo, metierPages } from '@/lib/metier-pages';
+import { metierHubFaq, metierStories } from '@/lib/metiers-content';
+import { professionalMetierNavigation, sectorNavigation } from '@/lib/solutions-navigation';
+import { nb } from '@/lib/typo';
+import { FaqSection, PreAuditCTA } from './brand/Sections';
+import CaseResults from './story/CaseResults';
+import CentraleStory from './story/CentraleStory';
+import Demo from './story/Demo';
+import Directory from './story/Directory';
+import JourneyStrip from './story/JourneyStrip';
+import Scene from './story/Scene';
+import { InlineLinks, Question, Section, SectionHeading, StoryHero, TwoTone } from './story/Story';
+import st from './story/Story.module.css';
+
+const accountant = professionalMetierNavigation[0];
+/** Les dix métiers. L’expert-comptable a sa page parmi les secteurs, il est rangé ici avec les fonctions de gestion. */
+const metierLink = (slug: string) => {
+  if (slug === 'comptabilite') return { icon: Calculator, title: accountant.label, text: accountant.description, href: accountant.href };
+  const { dossier } = metierStories.find(item => item.slug === slug)!;
+  return { icon: metierPages[slug].icon, title: dossier.label, text: dossier.focus, href: `/agent-ia/${slug}/` };
+};
+
+// Page « Usages IA par métier ». Mise en scène : lib/metier-pages.ts ; règles : docs/plan-adn-pages-2026-12.md.
 export default function AgentIAHubPageClient() {
-  return (
-    <main className={b.page}>
-      <section className={s.hero}>
-        <div className={`${b.container} ${s.heroGrid}`}>
-          <div>
-            <nav className={b.breadcrumb} aria-label="Fil d’Ariane">
-              <a href="/">Accueil</a>
-              <span>/</span>
-              <span aria-current="page">Usages IA par métier</span>
-            </nav>
-            <h1>Des agents IA pour le travail qui se répète.</h1>
-            <p className={b.lead}>
-              Préparer une relance, comparer des devis, retrouver une pièce :
-              Althoce crée des agents sur mesure dans vos outils et forme les
-              équipes qui les utilisent.
-            </p>
-            <div className={s.actions}>
-              <a href="#metiers" className={b.primary}>
-                Trouver les usages de mon équipe
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-          <div className={s.photo}>
-            <Image
-              src="/images/services/metiers-collaboration.webp"
-              alt="Des collègues échangent autour de leurs documents au bureau."
-              fill
-              priority
-              sizes="(max-width:800px) 90vw, 46vw"
-            />
-          </div>
-        </div>
-      </section>
-      <section className={`${b.section} ${s.soft}`} id="metiers">
-        <div className={b.container}>
-          <div className={s.heading}>
-            <h2>Quels usages pour votre métier ?</h2>
-          </div>
-          <MetierDirectory />
-        </div>
-      </section>
-      <section className={b.section} id="agents">
-        <div className={`${b.container} ${s.split}`}>
-          <div className={`${s.photo} ${s.photoWide}`}>
-            <Image
-              src="/images/services/diagnostic.webp"
-              alt="Deux professionnels préparent un projet à partir de leurs documents."
-              fill
-              sizes="(max-width:800px) 90vw, 46vw"
-            />
-          </div>
-          <div>
-            <h2>Un premier usage utile, puis la suite.</h2>
-            <div className={s.projectSteps}>
-              <div>
-                <h3>Choisir la tâche</h3>
-                <p>
-                  Nous regardons ce qui prend du temps, les outils utilisés et
-                  le résultat attendu par votre équipe.
-                </p>
-              </div>
-              <div>
-                <h3>Construire et tester</h3>
-                <p>
-                  L’agent est adapté à vos documents et à vos règles. Votre
-                  équipe l’essaie avant sa mise en service.
-                </p>
-              </div>
-              <div>
-                <h3>Former et accompagner</h3>
-                <p>
-                  Nous transmettons la méthode d’utilisation et organisons le
-                  suivi pour ajuster l’agent aux retours du quotidien.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <FaqSection
-        id="faq"
-        title="Avant de choisir votre premier agent."
-        description="Le fonctionnement et l’accompagnement Althoce."
-        items={metierHubFaq}
-        showContactLink={false}
-      />
-      <PreAuditCTA
-        id="footer-pre-audit"
-        title="Quelle tâche aimeriez-vous déléguer à un agent ?"
-        description="Partons d’un exemple de votre quotidien. Nous vous aiderons à voir ce qui peut être simplifié et comment commencer."
-      />
-      <div className={b.container}>
-        <RelatedExpertise
-          links={[
-            { label: "L’IA dans votre secteur", href: "/secteurs/", text: "" },
-            {
-              label: "La Centrale, pour réunir vos agents",
-              href: "/ia-souveraine/",
-              text: "",
-            },
-          ]}
-        />
-      </div>
-    </main>
-  );
+  return <main className={st.story}>
+    <StoryHero
+      id="metiers-hub-title" crumbs={[{ label: 'Usages IA par métier' }]}
+      title={<>Des agents IA <span className={st.accent}>pour le travail qui se répète.</span></>}
+      lead="Préparer une relance, comparer des devis, retrouver une pièce : Althoce crée des agents sur mesure dans vos outils et forme les équipes qui les utilisent."
+      photo={{ src: '/images/services/metiers-collaboration.webp', alt: 'Des collègues échangent autour de leurs documents au bureau.', message: ['Votre quotidien,', 'comme point de départ.'] }}
+      cta="Parlons de votre projet"
+      secondary={<a className={st.secondary} href="#metiers">Trouver les usages de mon équipe<ArrowDown size={17} aria-hidden="true" /></a>}
+    ><JourneyStrip step="automatiser" path="/agent-ia/" /></StoryHero>
+
+    <Section id="metiers" titleId="metiers-title">
+      <SectionHeading id="metiers-title" question="Que fait votre équipe ?" title="Quels usages|pour votre métier ?"><p>Dix métiers, des tâches précises. Chaque page montre un agent au travail et ce que votre équipe valide.</p></SectionHeading>
+      <Directory groups={metierFamilies.map(family => ({ label: family.label, items: family.slugs.map(metierLink) }))} />
+      <InlineLinks name="Usages IA par secteur" label={<a href="/secteurs/">Et par secteur</a>} items={sectorNavigation.map(item => ({ title: item.label, href: item.href }))} />
+    </Section>
+
+    <Section id="exemple" titleId="exemple-title" className={st.soft}>
+      <SectionHeading id="exemple-title" question="À quoi cela ressemble ?" title="Le travail est préparé.|Votre équipe décide."><p>Un agent par tâche, relié à vos outils. Rien ne part sans la validation que vous avez choisie.</p></SectionHeading>
+      <Demo moments={metierHubDemo.moments}><Scene blocks={metierHubDemo.blocks} /></Demo>
+    </Section>
+
+    <Section id="agents" titleId="agents-title">
+      <SectionHeading id="agents-title" question="Par quoi commencer ?" title="Un premier usage utile,|puis la suite."><p>Nous commençons par une tâche prioritaire. D’autres usages s’ajoutent ensuite, quand votre équipe est prête.</p></SectionHeading>
+      <ol className={st.columns}>
+        <li><h3>Choisir la tâche</h3><p>Nous regardons ce qui prend du temps, les outils utilisés et le résultat attendu par votre équipe.</p></li>
+        <li><h3>Construire et tester</h3><p>L’agent est adapté à vos documents et à vos règles. Votre équipe l’essaie avant sa mise en service.</p></li>
+        <li><h3>Former et accompagner</h3><p>Nous transmettons la méthode d’utilisation et organisons le suivi pour ajuster l’agent aux retours du quotidien.</p></li>
+      </ol>
+    </Section>
+
+    <Section titleId="case-title" className={st.soft}>
+      <SectionHeading id="case-title" question="Et chez un client ?" title="Un projet réel,|avant et après."><a className={st.textLink} href="/cas-clients/">Voir tous nos cas clients<ArrowUpRight size={18} aria-hidden="true" /></a></SectionHeading>
+      <CaseResults metier="operations" />
+    </Section>
+
+    <CentraleStory context="agents" question="Et pour réunir vos agents ?" />
+
+    <FaqSection
+      id="faq" className={st.soft} description="Le fonctionnement et l’accompagnement Althoce." items={metierHubFaq} showContactLink={false}
+      heading={<><Question>Encore une question ?</Question><h2 id="faq-title"><TwoTone text="Avant de choisir|votre premier agent." /></h2></>}
+    />
+    <PreAuditCTA id="footer-pre-audit" title={nb('Quelle tâche aimeriez-vous déléguer à un agent ?')} description="Partons d’un exemple de votre quotidien. Nous vous aiderons à voir ce qui peut être simplifié et comment commencer." />
+  </main>;
 }

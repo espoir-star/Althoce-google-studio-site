@@ -8,6 +8,45 @@ import {
 import s from "./Resources.module.css";
 import GuideCarousel from "./GuideCarousel";
 
+/** La couverture dessinée d’un guide, seule. */
+export function GuideCover({ guide: g }: { guide: Guide }) {
+  return (
+    <div className={`${s.cover} ${s[g.theme]}`} aria-hidden="true">
+      <span className={s.brand}>althoce.</span>
+      <span className={s.coverTitle}>{g.title}</span>
+      <div className={s.solutions}>
+        {g.solutions?.map((solution) => (
+          <span key={solution} className={s.solution}>
+            {solution === "claude" ? (
+              <>
+                <img src="/logos/claude.svg" alt="" width={22} height={22} />
+                <span>Claude</span>
+              </>
+            ) : solution === "pennylane" ? (
+              <img
+                src="/logos/pennylane.svg"
+                alt=""
+                width={105}
+                height={22}
+              />
+            ) : (
+              <>
+                {solution === "meta" && (
+                  <img src="/logos/meta.svg" alt="" width={24} height={18} />
+                )}
+                <span>
+                  {solution === "meta" ? "Meta Ads" : "Microsoft Copilot"}
+                </span>
+              </>
+            )}
+          </span>
+        ))}
+      </div>
+      <span className={s.mark}>{g.mark}</span>
+      <span className={s.coverFoot}>LES GUIDES PRATIQUES</span>
+    </div>
+  );
+}
 export function ResourceCard({ guide: g }: { guide: Guide }) {
   return (
     <a
@@ -16,40 +55,7 @@ export function ResourceCard({ guide: g }: { guide: Guide }) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <div className={`${s.cover} ${s[g.theme]}`} aria-hidden="true">
-        <span className={s.brand}>althoce.</span>
-        <span className={s.coverTitle}>{g.title}</span>
-        <div className={s.solutions}>
-          {g.solutions?.map((solution) => (
-            <span key={solution} className={s.solution}>
-              {solution === "claude" ? (
-                <>
-                  <img src="/logos/claude.svg" alt="" width={22} height={22} />
-                  <span>Claude</span>
-                </>
-              ) : solution === "pennylane" ? (
-                <img
-                  src="/logos/pennylane.svg"
-                  alt=""
-                  width={105}
-                  height={22}
-                />
-              ) : (
-                <>
-                  {solution === "meta" && (
-                    <img src="/logos/meta.svg" alt="" width={24} height={18} />
-                  )}
-                  <span>
-                    {solution === "meta" ? "Meta Ads" : "Microsoft Copilot"}
-                  </span>
-                </>
-              )}
-            </span>
-          ))}
-        </div>
-        <span className={s.mark}>{g.mark}</span>
-        <span className={s.coverFoot}>LES GUIDES PRATIQUES</span>
-      </div>
+      <GuideCover guide={g} />
       <div className={s.copy}>
         <span className={s.audience}>{g.audience}</span>
         <h3>{g.title}</h3>
