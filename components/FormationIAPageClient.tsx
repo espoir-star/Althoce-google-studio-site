@@ -15,7 +15,7 @@ import st from './story/Story.module.css';
 
 const practical: PracticalItem[] = [
   { icon: 'duree', title: 'Durée', text: 'Formations métier : à partir d’une journée de 7 heures, davantage si vos cas d’usage le demandent.' },
-  { icon: 'groupe', title: 'Groupe', text: 'Jusqu’à 12 participants pour les formations métier ; 1 à 5 décideurs pour le parcours Dirigeant & Associés.' },
+  { icon: 'groupe', title: 'Petits groupes', text: '12 participants maximum par groupe, pour accompagner chacun. Jusqu’à 5 décideurs pour Dirigeant & Associés.' },
   { icon: 'lieu', title: 'Lieu', text: 'En présentiel ou en visioconférence. Le coaching Solo est individuel, en visio.' },
   { icon: 'accessibilite', title: 'Accessibilité', text: 'Nous préparons les modalités et les besoins d’aménagement avec vous.' },
 ];

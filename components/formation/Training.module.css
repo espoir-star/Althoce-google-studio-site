@@ -17,7 +17,7 @@
 .courses { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #e1e7ef; }
 .courses li { border-top: 1px solid #e1e7ef; }
 .courses a { display: grid; grid-template-columns: 144px minmax(0, 1fr) 233px 34px; gap: 34px; align-items: center; padding-block: 21px; color: #101318; }
-.group { color: #44546a; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.group { color: #44546a; font-size: 14px; font-weight: 500; line-height: 1.5; text-wrap: balance; }
 .people { display: grid; grid-template-columns: repeat(6, 13px); gap: 5px; margin-bottom: 8px; }
 .people i { width: 13px; height: 13px; border-radius: 50%; background: #c3d6f5; transition: background-color .2s ease; }
 .people i[data-first] { background: #2563eb; }
@@ -30,6 +30,9 @@
 .courses a:hover h3, .courses a:focus-visible h3 { color: #2459bd; }
 .courses a:is(:hover, :focus-visible) > span:last-child { border-color: #2459bd; background: #2459bd; color: #fff; }
 .courses a:is(:hover, :focus-visible) .people i { background: #2563eb; }
+
+/* Sous le tableau : la limite vaut par groupe, pas pour toute l’équipe. */
+.courses + .groups { margin-top: 34px; }
 
 /* Programme commun ou sur mesure : deux moitiés d’un même cadre, alignées ligne à ligne par sous-grille. */
 .versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border: 1px solid #d5e2f4; border-radius: 13px 42px 13px 13px; background: #fff; box-shadow: 0 24px 60px -38px #14376466; }

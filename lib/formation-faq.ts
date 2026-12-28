@@ -11,7 +11,7 @@ export const formationDetailFaq = {
     },
     {
       "q": "Quelle durée et quelle taille de groupe prévoir ?",
-      "a": "La formation dure au minimum 7 heures pédagogiques, soit une journée de 9h à 17h avec une heure de déjeuner. Si vos cas d’usage le demandent, elle s’étend sur deux ou trois journées. Le tarif de base couvre 1 à 10 participants ; les 11e et 12e participants font l’objet d’un supplément. Au-delà de 12, plusieurs journées distinctes sont organisées."
+      "a": "La formation dure au minimum 7 heures pédagogiques, soit une journée de 9h à 17h avec une heure de déjeuner. Si vos cas d’usage le demandent, elle s’étend sur deux ou trois journées. Elle se suit en petits groupes, pour accompagner chaque participant. Le tarif de base couvre 1 à 10 participants ; les 11e et 12e font l’objet d’un supplément. Si votre équipe compte plus de 12 personnes, nous organisons plusieurs groupes, sur des journées distinctes."
     },
     {
       "q": "Que crée-t-on pendant les ateliers ?",
@@ -41,7 +41,7 @@ export const formationDetailFaq = {
     },
     {
       "q": "Quelle durée et quelle taille de groupe prévoir ?",
-      "a": "La formation dure au minimum 7 heures pédagogiques, soit une journée de 9h à 17h avec une heure de déjeuner. Si vos cas d’usage le demandent, elle s’étend sur deux ou trois journées. Le tarif de base couvre 1 à 10 participants ; les 11e et 12e participants font l’objet d’un supplément. Au-delà de 12, plusieurs journées distinctes sont organisées."
+      "a": "La formation dure au minimum 7 heures pédagogiques, soit une journée de 9h à 17h avec une heure de déjeuner. Si vos cas d’usage le demandent, elle s’étend sur deux ou trois journées. Elle se suit en petits groupes, pour accompagner chaque participant. Le tarif de base couvre 1 à 10 participants ; les 11e et 12e font l’objet d’un supplément. Si votre équipe compte plus de 12 personnes, nous organisons plusieurs groupes, sur des journées distinctes."
     },
     {
       "q": "Que crée-t-on pendant les ateliers ?",

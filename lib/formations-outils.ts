@@ -145,7 +145,7 @@ export const claudeTraining: ToolTraining = {
     { q: 'Quelle différence entre un projet, un Skill et un connecteur ?', a: 'Un projet réunit les documents et les consignes d’un même sujet. Un Skill décrit une méthode que Claude applique dès que la tâche s’y prête, dans toutes vos conversations. Un connecteur relie Claude à un outil, comme une messagerie ou un espace de stockage, avec les droits que vous choisissez.' },
     { q: 'Nos données servent-elles à entraîner Claude ?', a: 'Cela dépend de l’offre et des réglages. Les offres pour les entreprises relèvent des conditions commerciales d’Anthropic ; les offres individuelles proposent un réglage à vérifier. Nous passons ces points en revue avec vous avant les exercices.' },
     funding,
-    { q: 'Où se déroule la formation ?', a: 'Dans vos locaux, partout en France, ou en visioconférence. Les niveaux 1 et 2 accueillent jusqu’à 12 participants. L’atelier Claude Code se prépare selon votre projet.' },
+    { q: 'Où se déroule la formation ?', a: 'Dans vos locaux, partout en France, ou en visioconférence. Les niveaux 1 et 2 se suivent en petits groupes de 12 participants maximum, pour accompagner chacun. L’atelier Claude Code se prépare selon votre projet.' },
   ],
   cta: { title: 'Formons votre équipe à Claude.', text: 'En 30 minutes, faisons le point sur vos usages, le niveau de vos équipes et l’offre Claude dont vous disposez. Nous vous proposons ensuite le bon niveau.', label: 'Parlons de votre formation Claude' },
 };
@@ -320,7 +320,7 @@ export const mistralTraining: ToolTraining = {
     { q: 'Nos données servent-elles à entraîner les modèles de Mistral ?', a: 'Cela dépend de l’offre et des réglages. Sur plusieurs offres, l’utilisation des conversations pour l’entraînement est activée par défaut et peut être désactivée ; Mistral indique que ses clients Enterprise en sont exclus par défaut. Nous vérifions ces réglages avec vous avant les exercices.' },
     { q: 'Mistral peut-il être installé sur nos serveurs ?', a: 'Mistral indique que son offre Enterprise peut être déployée sur vos serveurs, dans un cloud privé ou sur son propre cloud. Ce type de déploiement relève d’un projet d’intégration, distinct de la formation. La formation se suit sur l’offre dont vous disposez.' },
     funding,
-    { q: 'Où se déroule la formation ?', a: 'Dans vos locaux, partout en France, ou en visioconférence. Les niveaux 1 et 2 accueillent jusqu’à 12 participants. L’atelier Vibe Code se prépare selon votre projet.' },
+    { q: 'Où se déroule la formation ?', a: 'Dans vos locaux, partout en France, ou en visioconférence. Les niveaux 1 et 2 se suivent en petits groupes de 12 participants maximum, pour accompagner chacun. L’atelier Vibe Code se prépare selon votre projet.' },
   ],
   cta: { title: 'Formons votre équipe à Mistral.', text: 'En 30 minutes, faisons le point sur vos usages, le niveau de vos équipes et l’offre Mistral dont vous disposez. Nous vous proposons ensuite le bon niveau.', label: 'Parlons de votre formation Mistral' },
 };

@@ -17,7 +17,7 @@ import s from './Training.module.css';
 const facts = [
   { label: 'Parcours', value: 'Trois niveaux, du débutant à la construction' },
   { label: 'Format', value: 'En présentiel ou en visioconférence' },
-  { label: 'Groupe', value: 'Jusqu’à 12 participants aux niveaux 1 et 2' },
+  { label: 'Petits groupes', value: 'Niveaux 1 et 2 : 12 participants maximum par groupe' },
   { label: 'Suivi', value: 'Un point à J+30 après les niveaux 1 et 2' },
 ];
 

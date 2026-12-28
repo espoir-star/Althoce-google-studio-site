@@ -98,7 +98,7 @@ export const trainingViews: Record<TrainingSlug, TrainingView> = {
     outcome: { title: 'La journée se termine.|Les usages commencent.', text: 'Vous gardez vos outils, leurs instructions et une méthode pour les faire évoluer.', items: coachingSolo.deliverables.map(text => ({ text })), followup: { title: 'Après le coaching', text: coachingSolo.followup! } },
     compare: false,
     conditions: { title: 'Préparons une session|adaptée à votre activité.', text: 'Prérequis, données et périmètre : l’essentiel avant de réserver.', items: coachingSolo.practical, funding: false },
-    next: { title: 'Continuer|à votre rythme.', links: [solo.next, dirigeantLink, { title: fondamentaux.title, text: 'Pour une équipe, jusqu’à 12 participants : le programme de votre profession.', href: '/services/formation-ia/ia-fondamentaux/' }, allTrainings] },
+    next: { title: 'Continuer|à votre rythme.', links: [solo.next, dirigeantLink, { title: fondamentaux.title, text: 'Pour une équipe, en petits groupes : le programme de votre profession.', href: '/services/formation-ia/ia-fondamentaux/' }, allTrainings] },
     faq: { id: 'faq', title: 'Vos questions|sur le Coaching IA Solo.', description: 'Niveau, ateliers et suivi : les réponses pour préparer votre formation.', items: coachingSolo.faq },
   },
   'coaching-dirigeant': {

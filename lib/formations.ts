@@ -93,8 +93,8 @@ export const fondamentaux: FormationDetail = {
       "value": "Professionnels et équipes · usage courant d’un ordinateur"
     },
     {
-      "label": "Groupe",
-      "value": "1 à 10 inclus · 12 participants maximum"
+      "label": "Petits groupes",
+      "value": "12 participants maximum par groupe, pour accompagner chacun"
     },
     {
       "label": "Format",
@@ -214,8 +214,8 @@ export const avancee: FormationDetail = {
       "value": "Audit de vos usages · entretien de 1 à 2 h, inclus"
     },
     {
-      "label": "Groupe",
-      "value": "1 à 10 inclus · 12 participants maximum"
+      "label": "Petits groupes",
+      "value": "12 participants maximum par groupe, pour accompagner chacun"
     },
     {
       "label": "Format",

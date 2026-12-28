@@ -53,7 +53,7 @@ export default function FormationCityPage({ slug }: { slug: string }) {
   const facts = [
     { label: 'Où', value: `${d.city.region}. Sur site ou en visio.` },
     { label: 'Durée', value: 'Formations métier : à partir d’une journée de 7 heures' },
-    { label: 'Groupe', value: 'Équipes : 12 maximum · Dirigeants : 5 maximum' },
+    { label: 'Petits groupes', value: '12 personnes maximum par groupe, pour accompagner chacun' },
     { label: 'Suivi', value: 'Équipes et dirigeants à J+30 · Solo à J+15' },
   ];
   return <><Schema d={d} /><main className={st.story}>
@@ -70,7 +70,7 @@ export default function FormationCityPage({ slug }: { slug: string }) {
       <SectionHeading id="quotidien-title" question={`Pourquoi se former ${place} ?`} title="Votre quotidien.|Le fil conducteur de la formation."><p>{d.intro}</p></SectionHeading>
       <ul className={st.columns}>
         <li><h3>Avant</h3><p>Nous échangeons sur les participants, leur niveau et leurs tâches.</p></li>
-        <li><h3>Pendant</h3><p>Vos équipes pratiquent sur des documents autorisés, anonymisés ou fictifs.</p></li>
+        <li><h3>Pendant</h3><p>Vos équipes pratiquent en petits groupes, sur des documents autorisés, anonymisés ou fictifs.</p></li>
         <li><h3>Après</h3><p>Un point de suivi revient sur les usages et les difficultés rencontrées.</p></li>
       </ul>
     </Section>
