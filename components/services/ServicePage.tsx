@@ -1,9 +1,9 @@
-import { ArrowDown, ArrowUpRight, Check, FileCheck2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, FileCheck2 } from 'lucide-react';
 import CentraleStory from '@/components/story/CentraleStory';
 import CaseBand from '@/components/story/CaseBand';
 import Demo from '@/components/story/Demo';
 import JourneyStrip from '@/components/story/JourneyStrip';
-import { InlineLinks, LinkRows, Question, Section, SectionHeading, StoryHero, TwoTone, type StoryLink } from '@/components/story/Story';
+import { InlineLinks, LinkRows, Question, Section, SectionHeading, Sheet, StoryHero, textItems, TwoTone, type StoryLink } from '@/components/story/Story';
 import { centraleServiceContexts } from '@/lib/centrale-links';
 import { agentMetiers } from '@/lib/data';
 import { servicePages } from '@/lib/service-pages';
@@ -75,10 +75,7 @@ export default function ServicePage({ service: d }: { service: ServiceStory }) {
           <p className={st.lead}>{d.next}</p>
           <a className={st.textLink} href={page.deliveryLink.href}>{page.deliveryLink.label}<ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
-        <div className={s.sheet}>
-          <p className={s.sheetHead}><span className={st.rowIcon}><FileCheck2 size={20} strokeWidth={1.75} aria-hidden="true" /></span>Ce qui vous est remis</p>
-          <ul>{d.delivery.map(item => <li key={item}><Check size={18} strokeWidth={2.25} aria-hidden="true" />{item}</li>)}</ul>
-        </div>
+        <Sheet icon={FileCheck2} title="Ce qui vous est remis" items={textItems(d.delivery)} />
       </div>
     </Section>
 

@@ -1,5 +1,4 @@
 import { formationCards } from '@/lib/formation-catalogue';
-import {TrainingCityLinks} from '@/components/formation-cities/FormationCityPage';
 import { formationFaq } from '@/lib/formations';
 import { toolTrainings } from '@/lib/formations-outils';
 import type { Metadata } from 'next';
@@ -78,7 +77,7 @@ export default function FormationIAPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <FormationIAPageClient />
-      <TrainingCityLinks/><Footer showCta={false} />
+      <Footer showCta={false} />
     </>
   );
 }

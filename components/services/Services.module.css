@@ -1,13 +1,5 @@
 /* Pages de service : ce qui leur est propre. Le reste vient de components/story/Story.module.css. */
 
-/* « Ce qui vous est remis » : une feuille, pas une carte de plus. */
-.sheet { padding: 34px; border: 1px solid #d5e2f4; border-radius: 13px 42px 13px 13px; background: #fff; box-shadow: 0 24px 60px -38px #14376466; }
-.sheet .sheetHead { display: flex; align-items: center; gap: 13px; color: #101318; font-size: 19px; font-weight: 600; letter-spacing: -.025em; line-height: 1.35; }
-.sheet ul { margin: 21px 0 0; padding: 0; list-style: none; }
-.sheet li { display: flex; align-items: flex-start; gap: 13px; padding-block: 13px; border-top: 1px solid #e1e7ef; color: #283b57; font-size: 16px; line-height: 1.6; }
-.sheet li:last-child { padding-bottom: 0; }
-.sheet li svg { margin-top: 3px; color: #2563eb; }
-
 /* Tous les services, repliés en fin de page. */
 .directory { margin-top: 21px; }
 .directory summary { display: flex; justify-content: space-between; align-items: center; min-height: 55px; color: #2459bd; font-size: 14px; font-weight: 600; list-style: none; cursor: pointer; }
@@ -20,25 +12,9 @@
 .directory small { display: block; color: #555d69; font-size: 13px; line-height: 1.5; }
 .directory nav a:hover strong { color: #2459bd; text-decoration: underline; text-underline-offset: 4px; }
 
-/* Intégration IA : les quatre IA du marché (MarketTools.tsx). */
-.tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 21px; }
-.tool { display: flex; flex-direction: column; padding: 21px; border: 1px solid #d5e2f4; border-radius: 13px; background: #fff; color: #101318; transition: border-color .2s ease, box-shadow .2s ease; }
-.tool:hover, .tool:focus-visible { border-color: #9bb9ed; box-shadow: 0 18px 45px -28px #214d9666; }
-.toolHead { display: flex; align-items: center; gap: 13px; }
-.toolHead img { width: 30px; height: 30px; object-fit: contain; }
-.toolPublisher { color: #596a82; font-size: 13px; line-height: 1.5; }
-.tool h3 { margin-top: 21px; font-size: 21px; }
-.tool p { margin-top: 5px; font-size: 15px; line-height: 1.6; }
-.toolLink { display: flex; align-items: center; justify-content: space-between; gap: 13px; margin-top: auto; padding-top: 21px; color: #2459bd; font-size: 14px; font-weight: 600; line-height: 1.4; }
-.tool:hover .toolLink > span, .tool:focus-visible .toolLink > span { border-color: #2459bd; background: #2459bd; color: #fff; }
-.toolsNote { margin-top: 21px; color: #596a82; font-size: 13px; }
-
 @media (max-width: 1100px) {
-  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .directory nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .sheet { padding: 21px; }
-  .tools { grid-template-columns: minmax(0, 1fr); gap: 13px; }
   .directory nav { grid-template-columns: minmax(0, 1fr); gap: 13px; }
 }

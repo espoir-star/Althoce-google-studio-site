@@ -1,6 +1,9 @@
 import { formationDetailFaq } from './formation-faq';
-import type { FormationInfoItem } from '@/components/formation/FormationInfoGrid';
-import type { TimelineModule } from '@/components/formation/FormationTimeline';
+
+/** Une information clé (durée, public, groupe, format). */
+export interface FormationInfoItem { label: string; value: string }
+/** Un module du programme de la journée. */
+export interface TimelineModule { horaire: string; titre: string; contenu: string[]; atelier?: { label: string; description: string } }
 
 /** Texte avec un lien interne enchâssé, rendu proprement côté page. */
 export interface RichLinkText {

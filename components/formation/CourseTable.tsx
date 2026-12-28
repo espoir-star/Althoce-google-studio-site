@@ -1,0 +1,20 @@
+import { ArrowUpRight, Clock3 } from 'lucide-react';
+import { formationCards } from '@/lib/formation-catalogue';
+import { nb } from '@/lib/typo';
+import st from '../story/Story.module.css';
+import s from './Training.module.css';
+
+const size = ({ min, max }: { min: number; max: number }) => max === 1 ? 'Vous seul' : max === 5 ? '1 à 5 décideurs' : `Jusqu’à ${max} participants`;
+
+/** Les quatre formations, une ligne chacune. Autour de la table : un point par participant possible. */
+export default function CourseTable() {
+  return <ul className={s.courses}>{formationCards.map(card => <li key={card.slug}><a href={`/services/formation-ia/${card.slug}/`}>
+    <div className={s.group}>
+      <span className={s.people} aria-hidden="true">{Array.from({ length: card.people.max }, (_, i) => <i key={i} data-first={i < card.people.min || undefined} />)}</span>
+      <span>{size(card.people)}</span>
+    </div>
+    <div className={s.courseText}><h3>{card.title}</h3><strong>{card.note}</strong><p>{nb(card.text)}</p></div>
+    <p className={s.duration}><Clock3 size={17} strokeWidth={1.75} aria-hidden="true" /><span>{card.duration}</span></p>
+    <span className={st.arrow}><ArrowUpRight size={17} aria-hidden="true" /></span>
+  </a></li>)}</ul>;
+}

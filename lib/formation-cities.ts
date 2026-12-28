@@ -1,5 +1,28 @@
 import {cityStories,cityLocation,type CityStory} from './cities-content';
-export type LocalTraining={city:CityStory;intro:string;exercise:string;deliverable:string;audience:string;sector:string};
+/** L’exercice de la ville, montré en trois blocs (components/formation/TrainingScenes.tsx). */
+export type CityScene={sources:[string,string];prepared:[string,string];check:string};
+export type LocalTraining={city:CityStory;intro:string;exercise:string;deliverable:string;audience:string;sector:string;scene:CityScene};
+const scenes:Record<string,CityScene>={
+ bordeaux:{sources:['Fiche produit','Échange client'],prepared:['Besoin du client résumé','Réponse commerciale rédigée'],check:'Délai de livraison'},
+ paris:{sources:['Notes de réunion','Ordre du jour'],prepared:['Décisions regroupées','Plan d’action avec ses sources'],check:'Une échéance'},
+ lyon:{sources:['Propositions fournisseurs','Critères de l’équipe'],prepared:['Critères relevés dans chaque offre','Écarts mis en regard'],check:'Condition de paiement'},
+ marseille:{sources:['Demande reçue','Pièces transmises'],prepared:['Informations regroupées','Pièces manquantes repérées'],check:'Un justificatif'},
+ toulouse:{sources:['Documentation technique','Question posée'],prepared:['Passages utiles retrouvés','Réponse reliée à ses sources'],check:'Une référence'},
+ nantes:{sources:['Contenu de référence','Ton de l’entreprise'],prepared:['Version courte','Version pour votre site'],check:'Une formulation'},
+ lille:{sources:['Demande client','Base produit autorisée'],prepared:['Produit concerné identifié','Réponse préparée'],check:'Une disponibilité'},
+ strasbourg:{sources:['Message commercial','Informations clés'],prepared:['Version française','Version allemande'],check:'Une condition de vente'},
+ nice:{sources:['Historique de la demande','Derniers échanges'],prepared:['Situation résumée','Points en attente listés'],check:'Un engagement pris'},
+ rennes:{sources:['Procédure interne','Questions des nouveaux'],prepared:['Étapes simplifiées','Vocabulaire expliqué'],check:'Une étape'},
+ montpellier:{sources:['Objectif du contenu','Messages validés'],prepared:['Brief structuré','Angles proposés'],check:'Un argument'},
+ grenoble:{sources:['Documents techniques','Questions de l’équipe'],prepared:['Points clés résumés','Passages utiles cités'],check:'Une valeur technique'},
+ dijon:{sources:['Pièces du dossier','Modèle de tableau'],prepared:['Éléments utiles relevés','Tableau de suivi rempli'],check:'Un montant'},
+ reims:{sources:['Données produit vérifiées','Profil du client'],prepared:['Arguments classés','Objections préparées'],check:'Une caractéristique'},
+ angers:{sources:['Notes d’activité','Trame du bilan'],prepared:['Actions regroupées','Informations manquantes signalées'],check:'Une donnée à réunir'},
+ 'le-havre':{sources:['Échanges du dossier','Documents fournisseur'],prepared:['Synthèse du dossier','Actions attendues listées'],check:'Une pièce à retrouver'},
+ 'saint-etienne':{sources:['Ancienne procédure','Nouvelle version'],prepared:['Changements repérés','Liste à relire préparée'],check:'Une consigne modifiée'},
+ toulon:{sources:['Demandes types','Règles d’orientation'],prepared:['Demandes classées','Destinataire proposé'],check:'Une demande ambiguë'},
+ nimes:{sources:['Notes d’activité','Compte rendu précédent'],prepared:['Faits relevés','Synthèse rédigée'],check:'Un élément à compléter'}
+};
 const local:Record<string,[string,string,string,string,string]>={
  bordeaux:['À Bordeaux, formez votre équipe à utiliser l’IA sur ses vrais dossiers : préparer un échange commercial, structurer une synthèse et vérifier les réponses. Althoce accompagne les premiers essais jusqu’à leur application dans votre quotidien.','Préparer une réponse commerciale à partir d’une fiche produit et d’un échange client.','Un modèle de préparation réutilisable pour vos prochains échanges.','Négoce, services et équipes commerciales','commerce-distribution'],
  paris:['À Paris, vos équipes jonglent entre réunions, documents et décisions à préparer. Nos formations IA leur donnent une méthode commune pour synthétiser, rédiger et vérifier, avec leurs outils de travail.','Transformer des notes de réunion en une synthèse et un plan d’action sourcé.','Une trame de compte rendu et une checklist de relecture.','Conseil, fonctions support et directions','finance'],
@@ -21,7 +44,7 @@ const local:Record<string,[string,string,string,string,string]>={
  toulon:['À Toulon, apprenez à utiliser l’IA pour préparer les réponses et organiser les informations du quotidien. L’atelier met l’accent sur la qualité des consignes et la relecture avant partage.','Classer des demandes types et préparer leur orientation vers la bonne personne.','Une grille de qualification des demandes et de validation des réponses.','Services et administration','immobilier'],
  nimes:['À Nîmes, nos formations IA donnent à votre équipe des habitudes simples pour rédiger et synthétiser avec méthode. Les participants repartent avec des repères adaptés à leurs propres tâches.','Préparer un compte rendu d’activité et distinguer les faits des éléments à compléter.','Une trame de synthèse et une checklist de vérification.','Petites entreprises et réseaux associatifs','associations']
 };
-export const formationCities:LocalTraining[]=cityStories.map(city=>{const [intro,exercise,deliverable,audience,sector]=local[city.slug];return {city,intro,exercise,deliverable,audience,sector}});
+export const formationCities:LocalTraining[]=cityStories.map(city=>{const [intro,exercise,deliverable,audience,sector]=local[city.slug];return {city,intro,exercise,deliverable,audience,sector,scene:scenes[city.slug]}});
 export function trainingDescription(d:LocalTraining){return `Formation IA ${cityLocation(d.city)} pour professions réglementées et entreprises exigeantes. Parcours métier, personnalisés et individuels, avec suivi.`}
 export function trainingFaq(d:LocalTraining){const place=cityLocation(d.city);return [
  {q:`Comment organiser une formation IA ${place} ?`,a:`Nous échangeons d’abord sur les participants, leur niveau et leurs tâches. La formation ${place} peut être organisée sur site ou à distance selon les modalités convenues. Le lieu et le calendrier sont confirmés lors du cadrage.`},

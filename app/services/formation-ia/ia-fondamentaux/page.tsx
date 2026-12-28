@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import FormationDetailClient from '@/components/formation/FormationDetailClient';
+import TrainingPage from '@/components/formation/TrainingPage';
 import Footer from '@/components/Footer';
+import { trainingViews } from '@/lib/training-pages';
 import { fondamentaux, buildFormationJsonLd } from '@/lib/formations';
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export default function IAFondamentauxPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFormationJsonLd(fondamentaux)) }}
       />
-      <FormationDetailClient formation={fondamentaux} />
+      <TrainingPage view={trainingViews['ia-fondamentaux']} />
       <Footer showCta={false} />
     </>
   );

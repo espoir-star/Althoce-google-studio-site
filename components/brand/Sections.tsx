@@ -3,6 +3,7 @@ import Image, { type StaticImageData } from 'next/image';
 import { ArrowUpRight, CalendarDays, Check, Plus } from 'lucide-react';
 import ContactForm from '../ContactForm';
 import { PreAuditLink } from '../PreAuditLink';
+import { nb } from '@/lib/typo';
 import s from './Brand.module.css';
 
 export type Faq = { q: string; a: string };
@@ -24,14 +25,12 @@ export function PhotoHero({ title, description, image, alt, label, children }: {
 export function MethodSection({ id = 'method', title, description, steps, image, alt }: { id?: string; title: string; description: string; steps: MethodStep[]; image: StaticImageData; alt: string }) {
   return <section id={id} className={`${s.section} ${s.soft}`} aria-labelledby={`${id}-title`}><div className={s.container}><div className={s.sectionHeading}><h2 id={`${id}-title`}>{title}</h2><p>{description}</p></div><div className={s.methodGrid}><div className={s.methodPhoto}><Image src={image} alt={alt} fill sizes="(max-width: 900px) calc(100vw - 40px), 48vw" placeholder="blur" /></div><ol className={s.methodSteps}>{steps.map(item => <li key={item.n}><span>{item.n}</span><div><h3>{item.title}</h3><p>{item.desc}</p></div></li>)}</ol></div></div></section>;
 }
-/** Le point d’interrogation ne reste jamais seul sur sa ligne. */
-const glue = (text: string) => text.replace(/ ([?!:;])/g, '\u00a0$1');
 export function FaqItem({ item, id, group }: { item: Faq; id: string; group: string }) {
-  return <details className={s.faqItem} name={group}><summary id={id}><span>{glue(item.q)}</span><Plus size={20} aria-hidden="true" /></summary><div role="region" aria-labelledby={id}><p>{item.a}</p></div></details>;
+  return <details className={s.faqItem} name={group}><summary id={id}><span>{nb(item.q)}</span><Plus size={20} aria-hidden="true" /></summary><div role="region" aria-labelledby={id}><p>{item.a}</p></div></details>;
 }
 /** `heading` remplace le titre simple (question et titre en deux tons, components/story/Story.tsx). */
 export function FaqSection({ id, title, heading, className = '', description, items, showContactLink = true }: { id: string; title?: string; heading?: ReactNode; className?: string; description: string; items: Faq[]; showContactLink?: boolean }) {
-  return <section id={id} className={`${s.section} ${className}`} aria-labelledby={`${id}-title`}><div className={`${s.container} ${s.faqGrid}`}><div>{heading ?? <h2 id={`${id}-title`}>{title}</h2>}<p className={s.lead}>{description}</p>{showContactLink && <PreAuditTextLink placement="faq">Parlons de votre projet</PreAuditTextLink>}</div><div className={s.faqList}>{items.map((item,i) => <FaqItem key={item.q} item={item} id={`${id}-${i}`} group={id} />)}</div></div></section>;
+  return <section id={id} className={`${s.section} ${className}`} aria-labelledby={`${id}-title`}><div className={`${s.container} ${s.faqGrid}`}><div>{heading ?? <h2 id={`${id}-title`}>{title}</h2>}<p className={s.lead}>{nb(description)}</p>{showContactLink && <PreAuditTextLink placement="faq">Parlons de votre projet</PreAuditTextLink>}</div><div className={s.faqList}>{items.map((item,i) => <FaqItem key={item.q} item={item} id={`${id}-${i}`} group={id} />)}</div></div></section>;
 }
 /**
  * Bandeau bleu de bas de page : depuis le 17/12/2026, il contient le formulaire de contact (demande d'Espoir),
@@ -41,7 +40,7 @@ export function PreAuditCTA({ id = 'pre-audit', title = <>Et si l’IA renforça
   return <section id={id} className={s.callSection} aria-labelledby={`${id}-title`}><div className={`${s.container} ${s.callContent} ${s.callForm}`}>
     <div className={s.callIntro}>
       <h2 id={`${id}-title`}>{title}</h2>
-      <p>{description}</p>
+      <p>{nb(description)}</p>
       <ul className={s.callPromises}><li><Check size={16} aria-hidden="true" />Réponse sous 24 heures ouvrées</li><li><Check size={16} aria-hidden="true" />{note}</li></ul>
       <p className={s.callBook}><CalendarDays size={18} aria-hidden="true" /><span>Vous préférez choisir un créneau ? <PreAuditLink placement="bandeau" className={s.callBookLink}>Réserver directement<ArrowUpRight size={15} aria-hidden="true" /></PreAuditLink></span></p>
     </div>

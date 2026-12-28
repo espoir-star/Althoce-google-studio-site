@@ -1,15 +1,18 @@
+import { ArrowDown, ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
 import { PreAuditLink } from '@/components/PreAuditLink';
-import Image from 'next/image';
-import { ArrowUpRight, Check } from 'lucide-react';
-import TrustStrip from '@/components/brand/TrustStrip';
-import { PreAuditCTA, FaqSection } from '@/components/brand/Sections';
-import Funding from './Funding';
-import { NextCards, PracticalTiles, dirigeantCard, hubCard, soloCard } from './SessionInfo';
+import Demo from '@/components/story/Demo';
+import { LinkRows, Question, Section, SectionHeading, Sheet, StoryHero, textItems, TwoTone } from '@/components/story/Story';
+import ToolCards from '@/components/story/ToolCards';
 import type { PracticalItem } from '@/lib/formations';
-import { toolTrainings, toolTrainingUrl, type ToolTraining } from '@/lib/formations-outils';
-import b from '../brand/Brand.module.css';
-import f from './Formation.module.css';
-import s from './ToolTraining.module.css';
+import type { ToolTraining } from '@/lib/formations-outils';
+import { allTrainings, dirigeantLink, integrationLink, soloLink } from '@/lib/training-pages';
+import { nb } from '@/lib/typo';
+import { FaqSection, PreAuditCTA } from '../brand/Sections';
+import Funding from './Funding';
+import { Facts, Practical } from './SessionInfo';
+import { toolScenes } from './TrainingScenes';
+import st from '../story/Story.module.css';
+import s from './Training.module.css';
 
 const facts = [
   { label: 'Parcours', value: 'Trois niveaux, du débutant à la construction' },
@@ -25,75 +28,73 @@ const practical: PracticalItem[] = [
   { icon: 'frais', title: 'Licences et abonnements', text: 'Licences, abonnements et frais éventuels sont précisés séparément.' },
 ];
 
-/** Gabarit commun des pages Formation Claude, ChatGPT, Mistral et Copilot. */
+/** Gabarit commun des pages Formation Claude, ChatGPT, Mistral et Copilot. Contenu : lib/formations-outils.ts. */
 export default function ToolTrainingPage({ training: t }: { training: ToolTraining }) {
-  return <main className={b.page}>
-    <section className={f.hero}><div className={`${b.container} ${f.grid}`}>
-      <div>
-        <nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span><a href="/services/formation-ia/">Formation IA</a><span>/</span><span aria-current="page">{t.title}</span></nav>
-        <h1>{t.title}.<br /><span>{t.heroSpan}</span></h1>
-        <p className={b.lead}>{t.chapo}</p>
-        <div className={s.heroActions}>
-          <PreAuditLink placement="hero" className={b.primary}>{t.cta.label}<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink>
-          <a className={s.secondary} href="#niveaux">Voir les trois niveaux</a>
-        </div>
-      </div>
-      <div className={f.photo}><Image src={t.image.src} alt={t.image.alt} fill priority sizes="(max-width:900px) 90vw, 50vw" /></div>
-    </div></section>
+  const Scene = toolScenes[t.slug];
+  const [shown, ...others] = t.cases;
+  return <main className={st.story}>
+    <StoryHero
+      id="formation-title" crumbs={[{ label: 'Formation IA', href: '/services/formation-ia/' }, { label: t.title }]}
+      title={<>{t.title}. <span className={st.accent}>{t.heroSpan}</span></>} lead={t.chapo} photo={t.image} cta={t.cta.label}
+      secondary={<a className={st.secondary} href="#niveaux">Voir les trois niveaux<ArrowDown size={17} aria-hidden="true" /></a>}
+    ><Facts items={facts} /></StoryHero>
 
-    <TrustStrip className={b.container} />
-    <div className={`${b.container} ${f.facts}`}>{facts.map(item => <div key={item.label}><strong>{item.label}</strong><p>{item.value}</p></div>)}</div>
+    <Section titleId="public-title">
+      <SectionHeading id="public-title" question="Pour qui ?" title="Une formation|pour chaque rôle."><p>Du premier usage à la construction d’agents : chacun avance à son niveau, sur des tâches de son poste.</p></SectionHeading>
+      <ul className={st.columns}>{t.audiences.map(a => <li key={a.title}><h3>{a.title}</h3><p>{nb(a.text)}</p></li>)}</ul>
+    </Section>
 
-    <section className={b.section} aria-labelledby="public-title"><div className={b.container}>
-      <div className={b.sectionHeading}><h2 id="public-title">Une formation<br /><span>pour chaque rôle.</span></h2><p>Du premier usage à la construction d’agents : chacun avance à son niveau, sur des tâches de son poste.</p></div>
-      <div className={s.audiences}>{t.audiences.map(a => <article key={a.title}><h3>{a.title}</h3><p>{a.text}</p></article>)}</div>
-    </div></section>
-
-    <section className={`${b.section} ${f.soft}`} id="niveaux" aria-labelledby="niveaux-title"><div className={b.container}>
-      <div className={b.sectionHeading}><h2 id="niveaux-title">Trois niveaux.<br /><span>Un parcours progressif.</span></h2><p>Commencez là où en est votre équipe. Chaque niveau se suit séparément ; les deux premiers reprennent nos formats de formation métier.</p></div>
+    <Section id="niveaux" titleId="niveaux-title" className={st.soft}>
+      <SectionHeading id="niveaux-title" question="Par où commencer ?" title="Trois niveaux.|Un parcours progressif."><p>Commencez là où en est votre équipe. Chaque niveau se suit séparément ; les deux premiers reprennent nos formats de formation métier.</p></SectionHeading>
       <ol className={s.levels}>{t.levels.map((level, i) => <li key={level.title}>
-        <span className={s.levelTag}>Niveau {i + 1} · {level.name}</span>
-        <h3>{level.title}</h3>
-        <p>{level.text}</p>
-        <ul className={s.skills}>{level.skills.map(x => <li key={x}><Check size={18} aria-hidden="true" /><span>{x}</span></li>)}</ul>
-        <dl className={s.levelFacts}><div><dt>Prérequis</dt><dd>{level.prereq}</dd></div><div><dt>Format</dt><dd>{level.format}</dd></div></dl>
-        {level.link.book ? <PreAuditLink placement="atelier" className={s.levelLink}>{level.link.label}<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink> : <a className={s.levelLink} href={level.link.href}>{level.link.label}<ArrowUpRight size={18} aria-hidden="true" /></a>}
+        <span className={s.levelNumber} aria-hidden="true">{i + 1}</span>
+        <span className={st.kicker}>Niveau {i + 1} · {level.name}</span>
+        <div className={s.levelIntro}><h3>{level.title}</h3><p>{nb(level.text)}</p></div>
+        <ul>{level.skills.map(x => <li key={x}><Check size={17} strokeWidth={2.25} aria-hidden="true" /><span>{nb(x)}</span></li>)}</ul>
+        <dl><div><dt>Prérequis</dt><dd>{nb(level.prereq)}</dd></div><div><dt>Format</dt><dd>{nb(level.format)}</dd></div></dl>
+        {level.link.book ? <PreAuditLink placement="atelier" className={st.textLink}>{level.link.label}<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink> : <a className={st.textLink} href={level.link.href}>{level.link.label}<ArrowUpRight size={18} aria-hidden="true" /></a>}
       </li>)}</ol>
-    </div></section>
+    </Section>
 
-    <section className={b.section} aria-labelledby="cas-title"><div className={b.container}>
-      <div className={b.sectionHeading}><h2 id="cas-title">Des cas pratiques<br /><span>tirés de votre métier.</span></h2><p>{t.casesIntro}</p></div>
-      <div className={s.cases}>{t.cases.map(c => <article key={c.title}><div className={s.caseMeta}><span>{c.field}</span><span className={s.feature}>{c.feature}</span></div><h3>{c.title}</h3><p>{c.text}</p></article>)}</div>
-      <p className={f.note}>Ces exemples sont des exercices de formation, adaptés à votre profession lors de la préparation.</p>
-    </div></section>
+    <Section id="exemple" titleId="cas-title">
+      <SectionHeading id="cas-title" question="À quoi ressemble un exercice ?" title="Des cas pratiques|tirés de votre métier."><p>{t.casesIntro}</p></SectionHeading>
+      <Demo moments={t.demo} caption={{ kicker: `${shown.field} · ${shown.feature}`, title: shown.title }}><Scene /></Demo>
+      <ul className={`${st.columns} ${s.cases}`}>{others.map(c => <li key={c.title}><span className={st.kicker}>{c.field} · {c.feature}</span><h3>{c.title}</h3><p>{nb(c.text)}</p></li>)}</ul>
+      <p className={s.note}>Ces exemples sont des exercices de formation, adaptés à votre profession lors de la préparation.</p>
+    </Section>
 
-    <section className={`${b.section} ${f.soft}`} aria-labelledby="donnees-title"><div className={`${b.container} ${f.grid}`}>
-      <div className={f.photo}><Image src="/images/services/metiers-collaboration.webp" alt="Trois collègues annotent des documents imprimés autour d’une table, à côté d’un ordinateur portable." fill sizes="(max-width:900px) 90vw, 50vw" /></div>
-      <div>
-        <h2 id="donnees-title">Vos données.<br /><span>Vos règles.</span></h2>
-        <p className={b.lead}>{t.dataIntro}</p>
-        <ul className={s.dataList}>{t.dataPoints.map(x => <li key={x}><Check size={18} aria-hidden="true" /><span>{x}</span></li>)}</ul>
-        <p className={f.note}>Pour comparer les offres sous l’angle du RGPD, lisez notre <a href="/blog/chatgpt-claude-mistral-rgpd-guide-2026/">grille ChatGPT, Claude et Mistral</a>. Pour les données les plus sensibles, découvrez <a href="/ia-souveraine/">La Centrale</a>, notre plateforme d’IA souveraine.</p>
+    <Section titleId="donnees-title" className={st.soft}>
+      <div className={st.split}>
+        <div>
+          <Question>Et vos données ?</Question>
+          <h2 id="donnees-title"><TwoTone text="Vos données.|Vos règles." /></h2>
+          <p className={st.lead}>{t.dataIntro.replace(/ Nous passons en revue avec vous :$/, '')}</p>
+          <p className={s.note}>Pour comparer les offres sous l’angle du RGPD, lisez notre <a href="/blog/chatgpt-claude-mistral-rgpd-guide-2026/">grille ChatGPT, Claude et Mistral</a>. Pour les données les plus sensibles, découvrez <a href="/ia-souveraine/">La Centrale</a>, notre plateforme d’IA souveraine.</p>
+        </div>
+        <Sheet icon={ShieldCheck} title="Ce que nous passons en revue avec vous" items={textItems(t.dataPoints.map(x => x.charAt(0).toUpperCase() + x.slice(1).replace(/ ;$/, '.')))} />
       </div>
-    </div></section>
+    </Section>
 
-    <section className={b.section} aria-labelledby="comparer-title"><div className={b.container}>
-      <div className={b.sectionHeading}><h2 id="comparer-title">Claude, ChatGPT,<br /><span>Mistral ou Copilot ?</span></h2><p>Notre conseil : partir de l’outil que vos équipes utilisent déjà, puis choisir selon la tâche. Le niveau 1 peut comparer les outils sur les mêmes exercices.</p></div>
-      <div className={s.compare}>{toolTrainings.map(o => o.slug === t.slug
-        ? <div key={o.slug} className={s.current}><span className={s.here}>Cette page</span><h3>{o.name}</h3><p>{o.choose}</p></div>
-        : <a key={o.slug} href={toolTrainingUrl(o.slug)}><h3>{o.name}</h3><p>{o.choose}</p><span className={s.compareLink}>{o.title}<ArrowUpRight size={18} aria-hidden="true" /></span></a>)}
-      </div>
-      <p className={f.note}>Claude est un produit d’Anthropic, ChatGPT et Codex sont des produits d’OpenAI, Vibe est un produit de Mistral AI, Copilot est un produit de Microsoft. Althoce n’est affilié à aucune de ces sociétés.</p>
-    </div></section>
+    <Section titleId="comparer-title">
+      <SectionHeading id="comparer-title" question="Est-ce le bon outil ?" title="Claude, ChatGPT,|Mistral ou Copilot ?"><p>Notre conseil : partir de l’outil que vos équipes utilisent déjà, puis choisir selon la tâche. Le niveau 1 peut comparer les outils sur les mêmes exercices.</p></SectionHeading>
+      <ToolCards current={t.slug} />
+    </Section>
 
-    <section className={`${b.section} ${f.soft}`} id="modalites" aria-labelledby="session-title"><div className={b.container}>
-      <div className={b.sectionHeading}><h2 id="session-title">Préparons une session<br /><span>adaptée à votre équipe.</span></h2><p>Durée, attestation, accessibilité et financement : l’essentiel avant de réserver.</p></div>
-      <PracticalTiles items={practical} />
+    <Section id="modalites" titleId="session-title" className={st.soft}>
+      <SectionHeading id="session-title" question="À quelles conditions ?" title="Préparons une session|adaptée à votre équipe."><p>Durée, attestation, accessibilité et financement : l’essentiel avant de réserver.</p></SectionHeading>
+      <Practical items={practical} />
       <Funding />
-      <NextCards cards={[dirigeantCard, soloCard, hubCard]} />
-    </div></section>
+    </Section>
 
-    <FaqSection id="faq" title={`Vos questions sur la ${t.title.charAt(0).toLowerCase()}${t.title.slice(1)}.`} description="Abonnement, niveaux, données et financement : les réponses pour préparer votre formation." items={t.faq} />
+    <Section titleId="suite-title">
+      <SectionHeading id="suite-title" question="Et ensuite ?" title="Continuer|à votre rythme." />
+      <LinkRows items={[integrationLink, dirigeantLink, soloLink, allTrainings]} />
+    </Section>
+
+    <FaqSection
+      id="faq" className={st.soft} description="Abonnement, niveaux, données et financement : les réponses pour préparer votre formation." items={t.faq}
+      heading={<><Question>Encore une question ?</Question><h2 id="faq-title"><TwoTone text={`Vos questions|sur la ${t.title.charAt(0).toLowerCase()}${t.title.slice(1)}.`} /></h2></>}
+    />
     <PreAuditCTA title={t.cta.title} description={t.cta.text} />
   </main>;
 }

@@ -1,11 +1,11 @@
 import { formationDirigeant } from './coaching-dirigeant';
 
-/** Résumés communs aux pages formations et aux pages locales. */
+/** Résumés communs aux pages formations et aux pages locales. `people` : taille du groupe, dessinée dans le comparatif. */
 export const formationCards = [
-  { slug: 'ia-fondamentaux', title: 'Formation IA métier', note: 'Le programme de votre profession, prêt à démarrer', duration: 'À partir de 1 journée (7 h) · 12 participants maximum', text: 'Vos équipes pratiquent sur les situations types de leur métier : prompts, assistants, connexions et prototypes, avec vérification des réponses.' },
-  { slug: 'ia-avancee', title: 'Formation IA métier personnalisée', note: 'Construite après un audit de vos usages', duration: 'À partir de 1 journée (7 h) · Audit des usages inclus', text: 'Nous regardons d’abord vos outils, vos procédures et vos règles. La formation se construit ensuite autour de deux à trois cas de votre organisation.' },
-  { slug: formationDirigeant.slug, title: formationDirigeant.title, ...formationDirigeant.card },
-  { slug: 'coaching-independant', title: 'Coaching IA Solo', note: 'Pour indépendants et dirigeants de TPE', duration: '1 journée · 4 h 30 · Individuel en visio', text: 'Créer un assistant métier et prototyper une automatisation simple sur deux cas préparés en amont. Suivi à J+15.' },
+  { slug: 'ia-fondamentaux', title: 'Formation IA métier', note: 'Le programme de votre profession, prêt à démarrer', duration: 'À partir de 1 journée (7 h) · 12 participants maximum', people: { min: 1, max: 12 }, text: 'Vos équipes pratiquent sur les situations types de leur métier : prompts, assistants, connexions et prototypes, avec vérification des réponses.' },
+  { slug: 'ia-avancee', title: 'Formation IA métier personnalisée', note: 'Construite après un audit de vos usages', duration: 'À partir de 1 journée (7 h) · Audit des usages inclus', people: { min: 1, max: 12 }, text: 'Nous regardons d’abord vos outils, vos procédures et vos règles. La formation se construit ensuite autour de deux à trois cas de votre organisation.' },
+  { slug: formationDirigeant.slug, title: formationDirigeant.title, ...formationDirigeant.card, people: { min: 1, max: 5 } },
+  { slug: 'coaching-independant', title: 'Coaching IA Solo', note: 'Pour indépendants et dirigeants de TPE', duration: '1 journée · 4 h 30 · Individuel en visio', people: { min: 1, max: 1 }, text: 'Créer un assistant métier et prototyper une automatisation simple sur deux cas préparés en amont. Suivi à J+15.' },
 ];
 
 /**

@@ -1,29 +1,107 @@
-import { formationCards } from '@/lib/formation-catalogue';
-import { toolTrainings, toolTrainingUrl } from '@/lib/formations-outils';
-import type {Metadata} from 'next';
-import Image from 'next/image';
-import {ArrowUpRight,MapPin,Clock3,Users,Check,Monitor} from 'lucide-react';
+import type { Metadata } from 'next';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import Footer from '@/components/Footer';
-import TrustStrip from '@/components/brand/TrustStrip';
-import { FaqSection, PreAuditCTA, TextLink } from '@/components/brand/Sections';
+import { FaqSection, PreAuditCTA } from '@/components/brand/Sections';
+import CourseTable from '@/components/formation/CourseTable';
 import Funding from '@/components/formation/Funding';
-import {formationCities,trainingFaq,trainingDescription,type LocalTraining} from '@/lib/formation-cities';
-import {cityLocation} from '@/lib/cities-content';
-import b from '@/components/brand/Brand.module.css';
-import s from './FormationCities.module.css';
-export function trainingMetadata(slug:string):Metadata {const d=formationCities.find(x=>x.city.slug===slug)!;const title=`Formation IA ${cityLocation(d.city)} : équipes et dirigeants`;return {title,description:trainingDescription(d),alternates:{canonical:`https://althoce.com/formation-ia-${slug}/`},openGraph:{title,description:trainingDescription(d),url:`https://althoce.com/formation-ia-${slug}/`,images:[{url:`/images/cities/${slug}.webp`,alt:d.city.landmark}]},twitter:{card:'summary_large_image',title,description:trainingDescription(d),images:[`/images/cities/${slug}.webp`]}}}
-const programs=formationCards;
-export function TrainingCityLinks(){return <section className={s.directory} aria-labelledby="formation-villes-title"><div className={b.container}><h2 id="formation-villes-title">Former vos équipes,<br/>partout en France.</h2><p>Des ateliers sur site ou à distance, selon les modalités convenues avec votre entreprise.</p><nav aria-label="Formations IA par ville">{formationCities.map(d=><a key={d.city.slug} href={`/formation-ia-${d.city.slug}/`}>{d.city.name}<ArrowUpRight size={15} aria-hidden="true"/></a>)}</nav></div></section>}
-function Schema({d}:{d:LocalTraining}){const url=`https://althoce.com/formation-ia-${d.city.slug}/`;return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'Service',name:`Formation IA ${cityLocation(d.city)}`,url,description:trainingDescription(d),provider:{'@type':'Organization',name:'Althoce','@id':'https://althoce.com/#organization'},areaServed:{'@type':'City',name:d.city.name}},{'@type':'BreadcrumbList',itemListElement:[['Accueil','https://althoce.com/'],['Formations IA','https://althoce.com/services/formation-ia/'],[d.city.name,url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))},{'@type':'ItemList',name:`Parcours de formation IA ${cityLocation(d.city)}`,itemListElement:formationCards.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,url:`https://althoce.com/services/formation-ia/${p.slug}/`}))},{'@type':'FAQPage',mainEntity:trainingFaq(d).map(x=>({'@type':'Question',name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}))}]}).replace(/</g,'\\u003c')}}/>}
-export default function FormationCityPage({slug}:{slug:string}){const d=formationCities.find(x=>x.city.slug===slug)!;const place=cityLocation(d.city);return <><Schema d={d}/><main className={b.page}>
-<section className={s.hero}><div className={b.container}><nav className={b.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span><a href="/services/formation-ia/">Formations IA</a><span>/</span><span aria-current="page">{d.city.name}</span></nav><div className={s.heroGrid}><div><h1>Formation IA {place}.<br/><span>Sur mesure pour<br/>vos collaborateurs.</span></h1><p className={b.lead}>Professions réglementées et entreprises à fortes exigences : formez vos équipes à l’IA {place}. Des parcours pour les équipes, les dirigeants et les indépendants, adaptés à vos outils et aux données que vous pouvez utiliser.</p><a className={b.primary} href="#parcours">Trouver votre parcours<ArrowUpRight size={18} aria-hidden="true"/></a><p className={s.location}><MapPin size={16} aria-hidden="true"/>{d.city.region}</p></div><div className={s.landmark}><Image src={`/images/cities/${slug}.webp`} alt={`${d.city.landmark}, ${d.city.name}.`} fill priority sizes="(max-width:900px) 90vw, 48vw"/><span>{d.city.landmark}</span></div></div></div></section>
-<TrustStrip className={b.container}/>
-<section className={b.section}><div className={`${b.container} ${s.split}`}><div className={s.photo}><Image src="/images/sectors/finance-formation.webp" alt="Une équipe apprend ensemble autour de ses outils pendant un atelier en bureau." fill sizes="(max-width:900px) 90vw, 48vw"/></div><div><h2>Votre quotidien.<br/><span>Le fil conducteur de la formation.</span></h2><p className={b.lead}>{d.intro}</p><ul className={s.facts}><li><Clock3 size={20} aria-hidden="true"/><span>Formations métier : à partir d’une journée de 7 heures</span></li><li><Users size={20} aria-hidden="true"/><span>Formations métier : 12 maximum · Dirigeants : 5 maximum</span></li><li><Monitor size={20} aria-hidden="true"/><span>Métier et dirigeants : sur site ou en visio · Solo : en visio</span></li><li><Check size={20} aria-hidden="true"/><span>Suivi métier et dirigeants à J+30 · Solo à J+15</span></li></ul></div></div></section>
+import { Facts } from '@/components/formation/SessionInfo';
+import { CityExercise } from '@/components/formation/TrainingScenes';
+import Demo from '@/components/story/Demo';
+import { InlineLinks, Question, Section, SectionHeading, StoryHero, TwoTone } from '@/components/story/Story';
+import { cityLocation } from '@/lib/cities-content';
+import { formationCards } from '@/lib/formation-catalogue';
+import { formationCities, trainingDescription, trainingFaq, type LocalTraining } from '@/lib/formation-cities';
+import { toolTrainings, toolTrainingUrl } from '@/lib/formations-outils';
+import st from '@/components/story/Story.module.css';
+import s from '@/components/formation/Training.module.css';
 
-<section className={`${b.section} ${s.soft}`} id="parcours"><div className={b.container}><div className={s.heading}><h2>Le bon parcours,<br/><span>au bon moment.</span></h2><p>Pour vos équipes, vos décisions de dirigeant ou votre activité indépendante : choisissez le programme adapté à votre rôle et à vos priorités.</p></div><div className={s.programs}>{programs.map((p,i)=><a key={p.slug} href={`/services/formation-ia/${p.slug}/`}><span className={s.programNumber}>0{i+1}</span><small>{p.note}</small><h3>{p.title}</h3><p>{p.text}</p><span className={s.duration}><Clock3 size={16} aria-hidden="true"/>{p.duration}</span><strong>Voir le programme<ArrowUpRight size={18} aria-hidden="true"/></strong></a>)}</div><div className={s.tools}><p>Votre équipe utilise déjà Claude, ChatGPT, Mistral ou Copilot ?</p><nav aria-label="Formations par outil">{toolTrainings.map(t=><a key={t.slug} href={toolTrainingUrl(t.slug)}>{t.title}<ArrowUpRight size={15} aria-hidden="true"/></a>)}</nav></div></div></section>
+const find = (slug: string) => formationCities.find(x => x.city.slug === slug)!;
 
-<section className={s.funding}><div className={b.container}><div className={s.heading}><h2>Préparer aussi<br/><span>les conditions de réussite.</span></h2><p>Disponibilités, équipement, besoins d’accessibilité et financement : nous les abordons avant la formation.</p></div><Funding/></div></section>
-<section className={b.section}><div className={b.container}><div className={s.heading}><h2>Un exercice qui ressemble<br/><span>à votre travail.</span></h2><p>{d.audience} : voici un point de départ à adapter aux participants.</p></div><div className={s.exercise}><div><small>En atelier</small><h3>{d.exercise}</h3></div><div><Check size={25} aria-hidden="true"/><small>Ce que vous construisez</small><p>{d.deliverable}</p></div></div><p className={s.note}>Exemple pédagogique, avec des documents autorisés, anonymisés ou fictifs selon le contexte.</p><TextLink href={d.sector==='finance'?'/agent-ia/operations/':d.sector==='marketing-communication'?'/agent-ia/marketing/':`/secteurs/${d.sector}/`}>Explorer les usages liés à cet exercice</TextLink></div></section>
-<FaqSection id="faq-formation-locale" title={`Votre formation IA ${place}.`} description="Les réponses pour organiser la session avec votre équipe." items={trainingFaq(d)} showContactLink={false}/><PreAuditCTA title="Faisons le point sur votre équipe." description="En 30 minutes, parlons des participants, de leurs usages et du parcours adapté. Ce premier échange est offert, sans engagement."/>
-<section className={s.near}><div className={b.container}><h2>Et autour de {d.city.name} ?</h2><nav aria-label="Autres villes de formation">{d.city.near.map(slug=>{const c=formationCities.find(x=>x.city.slug===slug)!;return <a key={slug} href={`/formation-ia-${slug}/`}>{c.city.name}<ArrowUpRight size={16} aria-hidden="true"/></a>})}</nav><TextLink href={`/agence-ia-${slug}/`}>L’accompagnement Althoce {place}</TextLink></div></section>
-</main><Footer showCta={false}/></>}
+export function trainingMetadata(slug: string): Metadata {
+  const d = find(slug), title = `Formation IA ${cityLocation(d.city)} : équipes et dirigeants`, description = trainingDescription(d), url = `https://althoce.com/formation-ia-${slug}/`;
+  return {
+    title, description, alternates: { canonical: url },
+    openGraph: { title, description, url, images: [{ url: `/images/cities/${slug}.webp`, alt: d.city.landmark }] },
+    twitter: { card: 'summary_large_image', title, description, images: [`/images/cities/${slug}.webp`] },
+  };
+}
+
+/** Page Formation IA : les dix-neuf villes. */
+export function TrainingCityLinks({ className }: { className?: string }) {
+  return <Section titleId="formation-villes-title" className={className}>
+    <SectionHeading id="formation-villes-title" question="Et près de chez vous ?" title="Former vos équipes,|partout en France."><p>Des ateliers sur site ou à distance, selon les modalités convenues avec votre entreprise.</p></SectionHeading>
+    <nav className={s.cities} aria-label="Formations IA par ville">{formationCities.map(d => <a key={d.city.slug} href={`/formation-ia-${d.city.slug}/`}>{d.city.name}<ArrowUpRight size={15} aria-hidden="true" /></a>)}</nav>
+  </Section>;
+}
+
+function Schema({ d }: { d: LocalTraining }) {
+  const url = `https://althoce.com/formation-ia-${d.city.slug}/`;
+  const graph = [
+    { '@type': 'Service', name: `Formation IA ${cityLocation(d.city)}`, url, description: trainingDescription(d), provider: { '@type': 'Organization', name: 'Althoce', '@id': 'https://althoce.com/#organization' }, areaServed: { '@type': 'City', name: d.city.name } },
+    { '@type': 'BreadcrumbList', itemListElement: [['Accueil', 'https://althoce.com/'], ['Formations IA', 'https://althoce.com/services/formation-ia/'], [d.city.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+    { '@type': 'ItemList', name: `Parcours de formation IA ${cityLocation(d.city)}`, itemListElement: formationCards.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `https://althoce.com/services/formation-ia/${p.slug}/` })) },
+    { '@type': 'FAQPage', mainEntity: trainingFaq(d).map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
+  ];
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') }} />;
+}
+
+const uses = (d: LocalTraining) => d.sector === 'finance' ? '/agent-ia/operations/' : d.sector === 'marketing-communication' ? '/agent-ia/marketing/' : `/secteurs/${d.sector}/`;
+
+/** Page de formation d’une ville : ce qui lui est propre (repère, exercice, villes voisines) porte la page. */
+export default function FormationCityPage({ slug }: { slug: string }) {
+  const d = find(slug), place = cityLocation(d.city);
+  const facts = [
+    { label: 'Où', value: `${d.city.region}. Sur site ou en visio.` },
+    { label: 'Durée', value: 'Formations métier : à partir d’une journée de 7 heures' },
+    { label: 'Groupe', value: 'Équipes : 12 maximum · Dirigeants : 5 maximum' },
+    { label: 'Suivi', value: 'Équipes et dirigeants à J+30 · Solo à J+15' },
+  ];
+  return <><Schema d={d} /><main className={st.story}>
+    <StoryHero
+      id="formation-title" crumbs={[{ label: 'Formations IA', href: '/services/formation-ia/' }, { label: d.city.name }]}
+      title={<>Formation IA {place}. <span className={st.accent}>Sur mesure pour vos collaborateurs.</span></>}
+      lead={`Professions réglementées et entreprises à fortes exigences : formez vos équipes à l’IA ${place}. Des parcours pour les équipes, les dirigeants et les indépendants, adaptés à vos outils et aux données que vous pouvez utiliser.`}
+      photo={{ src: `/images/cities/${slug}.webp`, alt: `${d.city.landmark}, ${d.city.name}.`, message: [d.city.landmark, `Vos équipes se forment ${place}.`] }}
+      cta="Parlons de votre formation"
+      secondary={<a className={st.secondary} href="#parcours">Trouver votre parcours<ArrowDown size={17} aria-hidden="true" /></a>}
+    ><Facts items={facts} /></StoryHero>
+
+    <Section titleId="quotidien-title">
+      <SectionHeading id="quotidien-title" question={`Pourquoi se former ${place} ?`} title="Votre quotidien.|Le fil conducteur de la formation."><p>{d.intro}</p></SectionHeading>
+      <ul className={st.columns}>
+        <li><h3>Avant</h3><p>Nous échangeons sur les participants, leur niveau et leurs tâches.</p></li>
+        <li><h3>Pendant</h3><p>Vos équipes pratiquent sur des documents autorisés, anonymisés ou fictifs.</p></li>
+        <li><h3>Après</h3><p>Un point de suivi revient sur les usages et les difficultés rencontrées.</p></li>
+      </ul>
+    </Section>
+
+    <Section id="exemple" titleId="exercice-title" className={st.soft}>
+      <SectionHeading id="exercice-title" question="À quoi ressemble un exercice ?" title="Un exercice qui ressemble|à votre travail."><p>{`${d.audience} : voici un point de départ à adapter aux participants.`}</p></SectionHeading>
+      <Demo caption={{ kicker: 'En atelier', title: d.exercise }} moments={['Vous réunissez des documents autorisés.', 'L’IA prépare, vos équipes vérifient.', `Vous repartez avec ${d.deliverable.charAt(0).toLowerCase()}${d.deliverable.slice(1)}`]}><CityExercise scene={d.scene} /></Demo>
+      <a className={st.textLink} href={uses(d)}>Explorer les usages liés à cet exercice<ArrowUpRight size={18} aria-hidden="true" /></a>
+    </Section>
+
+    <Section id="parcours" titleId="parcours-title">
+      <SectionHeading id="parcours-title" question="Quel parcours pour vous ?" title="Le bon parcours,|au bon moment."><p>Pour vos équipes, vos décisions de dirigeant ou votre activité indépendante : choisissez le programme adapté à votre rôle et à vos priorités.</p></SectionHeading>
+      <CourseTable />
+      <InlineLinks name="Formations par outil" label={<span>Par outil</span>} items={toolTrainings.map(t => ({ title: t.title, href: toolTrainingUrl(t.slug) }))} />
+    </Section>
+
+    <Section titleId="conditions-title" className={st.soft}>
+      <SectionHeading id="conditions-title" question="À quelles conditions ?" title="Préparer aussi|les conditions de réussite."><p>Disponibilités, équipement, besoins d’accessibilité et financement : nous les abordons avant la formation.</p></SectionHeading>
+      <Funding />
+    </Section>
+
+    <FaqSection
+      id="faq-formation-locale" description="Les réponses pour organiser la session avec votre équipe." items={trainingFaq(d)} showContactLink={false}
+      heading={<><Question>Encore une question ?</Question><h2 id="faq-formation-locale-title"><TwoTone text={`Votre formation IA|${place}.`} /></h2></>}
+    />
+    <Section titleId="autour-title" className={st.soft}>
+      <h2 id="autour-title">Et autour de {d.city.name} ?</h2>
+      <nav className={s.cities} aria-label="Autres villes de formation">{d.city.near.map(near => <a key={near} href={`/formation-ia-${near}/`}>{find(near).city.name}<ArrowUpRight size={15} aria-hidden="true" /></a>)}</nav>
+      <a className={st.textLink} href={`/agence-ia-${slug}/`}>L’accompagnement Althoce {place}<ArrowUpRight size={18} aria-hidden="true" /></a>
+    </Section>
+
+    <PreAuditCTA title="Faisons le point sur votre équipe." description="En 30 minutes, parlons des participants, de leurs usages et du parcours adapté. Ce premier échange est offert, sans engagement." />
+  </main><Footer showCta={false} /></>;
+}
