@@ -55,9 +55,6 @@ des sources qui ont servi à choisir les activités de chaque ville. Relu le
 
 ## Pages secteurs
 
-La page experts-comptables n’a pas de section « Pourquoi maintenant ? » : ses
-textes, validés, n’ont pas changé.
-
 | Source | Pages et faits affichés |
 |---|---|
 | [Conseil national des barreaux](https://cnb.avocat.fr/actualite/le-cnb-adopte-un-guide-sur-la-deontologie-et-l-intelligence-artificielle) | Droit : Les avocats ont leur guide (mars 2026) |
@@ -71,7 +68,8 @@ textes, validés, n’ont pas changé.
 | [AI Act, annexe III](https://ai-act-service-desk.ec.europa.eu/fr/ai-act/annex-3) | Assurance et patrimoine : Certains usages seront à haut risque (2 décembre 2027)<br>Finance : Noter un emprunteur sera à haut risque (2 décembre 2027) |
 | [Service Public](https://www.service-public.gouv.fr/particuliers/vosdroits/F37504) | Immobilier : Le DPE collectif s’étend aux petites copropriétés (depuis le 1er janvier 2026) |
 | [CNIL](https://cnil.fr/fr/location-dun-bien-immobilier-quels-justificatifs) | Immobilier : Le dossier du locataire a ses limites (octobre 2025) |
-| [Service Public Entreprendre](https://entreprendre.service-public.gouv.fr/actualites/A15683) | Immobilier : Les factures arrivent en électronique (depuis le 1er septembre 2026)<br>Commerce : La facture électronique est là (depuis le 1er septembre 2026)<br>Finance : La facture électronique est là (depuis le 1er septembre 2026)<br>Hôtellerie : Les factures arrivent en électronique (depuis le 1er septembre 2026) |
+| [Service Public Entreprendre](https://entreprendre.service-public.gouv.fr/actualites/A15683) | Immobilier : Les factures arrivent en électronique (depuis le 1er septembre 2026)<br>Commerce : La facture électronique est là (depuis le 1er septembre 2026)<br>Finance : La facture électronique est là (depuis le 1er septembre 2026)<br>Hôtellerie : Les factures arrivent en électronique (depuis le 1er septembre 2026)<br>Experts-comptables : TPE et PME émettront à leur tour (1er septembre 2027) |
+| [Service Public Entreprendre, fiche F39785](https://entreprendre.service-public.gouv.fr/vosdroits/F39785) | Experts-comptables : Vos clients reçoivent en électronique (depuis le 1er septembre 2026)<br>Experts-comptables : Une facture reçue se contrôle (à chaque réception) |
 | [Commission européenne](https://trade.ec.europa.eu/access-to-markets/fr/news/retard-jusquen-decembre-2026-et-autres-evolutions-dans-la-mise-en-oeuvre-du-reglement-eudr) | Commerce : Bois, café, cacao : l’origine se trace (dès le 30 décembre 2026) |
 | [Commission européenne](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en) | Commerce : Acier, aluminium : le carbone se déclare (depuis le 1er janvier 2026)<br>Industrie : Acier, aluminium : le carbone se déclare (depuis le 1er janvier 2026) |
 | [INRS](https://www.inrs.fr/publications/juridique/focus-juridiques/nouveau-reglement-machines.html) | Industrie : La notice peut devenir numérique (dès le 20 janvier 2027) |

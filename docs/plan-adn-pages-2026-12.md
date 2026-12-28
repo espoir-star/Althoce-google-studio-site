@@ -122,12 +122,34 @@ des exemples posés au hasard. La page experts-comptables sert de modèle.
   transaction, gestion et syndic) les présente l’une après l’autre.
 - **Villes** : le récit de l’accueil, avec son parcours en quatre étapes. Les
   exemples des étapes 1 et 3 et les quatre activités sont propres à la ville.
-- **Experts-comptables** : textes inchangés, seulement rangés par étape.
+- **Experts-comptables** : textes inchangés, seulement rangés par étape. La
+  section « Pourquoi maintenant ? » est venue à l’étape 6.
+
+### Étape 6 : cas clients (10 pages), À propos, menu
+
+Accord d’Espoir du 28 décembre 2026, avec l’ajout de la facture électronique sur
+la page experts-comptables.
+
+- **Un cas se lit comme une histoire** : le point de départ et son chiffre, ce
+  qui a été mis en place (démonstration de principe), le déroulé, l’avant et
+  l’après, puis la suite pour le lecteur et trois projets proches. Mise en scène
+  dans `lib/case-pages.ts`, faits et chiffres dans `lib/cases-content.ts`.
+- **L’avant et l’après en barres** (`components/cases/BeforeAfter.tsx`) : chaque
+  ligne a sa propre échelle, la valeur reste écrite. Une fourchette se voit, un
+  minimum (« 50 et plus ») s’estompe. « 3 jours » est compté en journées de
+  8 heures. Les chiffres sont ceux confirmés le 13 septembre 2026.
+- **Le récit est à la voix directe** : « Le dossier décrit… » a disparu, sans
+  fait ajouté. La réserve juridique du cas recrutement reste écrite.
+- **La page Cas clients** réunit d’abord les cabinets, puis les entreprises.
+- **À propos** : le fondateur arrive en deuxième, puis ce qui anime le cabinet,
+  ses quatre exigences, sa façon de travailler et son territoire. Les partenaires
+  restent, sans les logos des IA.
+- **Menu et pied de page** : Intégration IA rejoint les services.
 
 ### Ensuite, à décider avec Espoir
 
-Cas clients (10), À propos, La Centrale et connecteurs (déjà proches de
-l’accueil), texte commun `brand`, menu.
+La Centrale et connecteurs (déjà proches de l’accueil), texte commun `brand`,
+une description Google propre à chaque cas client (les neuf partagent la même).
 
 ## Contrôles à chaque étape
 
@@ -143,4 +165,5 @@ ordinateur, tablette et téléphone.
 - [x] Étape 3 : métiers (28 décembre 2026)
 - [x] Étape 4 : secteurs (28 décembre 2026)
 - [x] Étape 5 : villes « conseil IA » (28 décembre 2026)
-- [x] Reprise du contenu des étapes 3, 4 et 5 (28 décembre 2026, branche `feat/adn-pages-villes`, PR 69 qui réunit les trois étapes, à valider avant la mise en production)
+- [x] Reprise du contenu des étapes 3, 4 et 5 (étapes 3, 4 et 5 en production le 28 décembre 2026, PR 69)
+- [x] Étape 6 : cas clients, À propos, menu (28 décembre 2026, branche `feat/adn-cas-clients`, à valider avant la mise en production)
