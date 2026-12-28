@@ -89,6 +89,13 @@
   .keep { padding-inline: 34px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 21px; }
 }
+/* Tablette : trois projets restent sur une ligne, sans carte orpheline. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .cards:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards:has(> li:nth-child(3):last-child) :is(h3, h4) { font-size: 18px; }
+  .cards:has(> li:nth-child(3):last-child) .cardResult { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .cards:has(> li:nth-child(3):last-child) .cardResult > span:last-child { display: none; }
+}
 @media (max-width: 900px) {
   .start { grid-template-columns: minmax(0, 1fr); }
   .heroEnd { height: 34px; }

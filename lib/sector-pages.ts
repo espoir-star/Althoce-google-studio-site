@@ -45,7 +45,7 @@ export const sectorPages: Record<string, SectorPageSetup> = {
     photo: { message: ['Des dossiers prêts', 'pour votre expertise.'] },
     accent: 'la production de votre cabinet.',
     now: {
-      title: 'La facture électronique est là.|Vos dossiers changent de rythme.',
+      title: 'La facture électronique est là.|Vos dossiers évoluent.',
       text: 'Les factures arrivent dans un format structuré. Restent les contrôles, les écarts et le conseil à vos clients.',
       facts: [
         { when: 'Depuis le 1er septembre 2026', title: 'Vos clients reçoivent en électronique', text: 'Chaque entreprise assujettie à la TVA doit pouvoir recevoir ses factures par une plateforme agréée.', source: invoiceGuide },
