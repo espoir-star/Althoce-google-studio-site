@@ -163,6 +163,10 @@ remplacée par une illustration du studio.
 
 ## Étapes suivantes (non réalisées)
 
+Depuis le 28 décembre 2026, l’ordre et le contenu des étapes sont tenus dans
+`docs/plan-adn-pages-2026-12.md` : services, formations, métiers, puis secteurs.
+La liste ci-dessous garde la trace de ce qui était prévu avant.
+
 2. Pages Intégration IA (à réécrire autour des outils du marché, l’accueil y
    renvoie déjà), Diagnostic, Déploiement, Pilotage, Formation et La Centrale
    (section « 2, 3, 5 agents » à aligner sur le message des centaines d’agents).

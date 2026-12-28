@@ -44,6 +44,9 @@
 
 /* Illustrations : une scène par étape, sur un fond bleu très pâle. */
 .scene { display: grid; place-items: center; padding: 34px; background: linear-gradient(135deg, #f1f6fe, #e3edfc); }
+/* Illustration posée seule (JourneyScenes.tsx) : le fond occupe toute la place donnée. */
+.solo, .solo > .scene { height: 100%; }
+.solo p, .solo ul, .solo ol { margin: 0; }
 .sceneFinal { background: linear-gradient(140deg, #0d1f3a, #173e88); }
 .scene p, .scene ul, .scene ol { margin: 0; padding: 0; list-style: none; }
 .scene > div { width: min(100%, 440px); }

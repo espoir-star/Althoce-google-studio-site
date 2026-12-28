@@ -1,0 +1,104 @@
+# Plan : l’ADN de l’accueil sur tout le site
+
+Demande d’Espoir du 28 décembre 2026, après la mise en production du nouvel
+accueil : appliquer la même identité aux pages principales, « page par page »,
+dans cet ordre : services, formations, métiers, secteurs. Chaque étape a sa
+branche et sa PR, une prévisualisation, puis son accord avant la production.
+
+Références : `docs/positionnement-2026-12.md` (textes et fil rouge) et
+`CLAUDE.md` (espacements).
+
+## Ce qu’est l’ADN de l’accueil
+
+1. **Une histoire.** Chaque section répond à une question du visiteur, écrite
+   au-dessus du titre. L’ordre des sections suit l’ordre de ses questions.
+2. **Montrer avant d’expliquer.** Une illustration concrète du travail (une
+   demande, ce que l’IA prépare, la validation) à la place d’un bandeau de
+   numéros ou d’une photo de plus. Aucun chiffre, aucun client inventé.
+3. **Peu de cartes.** Des listes à filets fins plutôt que des grilles de cartes
+   de texte. Une carte sert à montrer un objet, pas à ranger un paragraphe.
+4. **Un parcours visible.** Comprendre, Équiper, Automatiser, Centraliser : le
+   visiteur sait toujours à quelle étape correspond la page ouverte. Formation
+   et pilotage accompagnent chaque étape.
+5. **Une animation utile, jouée une fois**, à l’arrivée à l’écran. Rien ne bouge
+   avec « réduire les animations » ; tout est lisible sans JavaScript.
+6. **La même forme** : titres de section 42 px en deux tons, titres de bloc
+   19 px, textes 14 à 17 px, boutons 14 px, rayons 8 / 13 / 21 px avec un coin
+   arrondi à 42 px sur les grands blocs, espacements de Fibonacci.
+7. **Les deux publics partout** : professions réglementées et entreprises
+   exigeantes sur leurs données.
+
+## Ce qui ne bouge jamais
+
+Titre Google, description, adresse, adresse canonique, H1, questions fréquentes,
+ancres et liens internes déjà présents. Les données structurées restent fidèles
+à ce que la page affiche. Chaque page est comparée avant et après.
+
+## Constat, par famille
+
+| Famille | Pages | Gabarit | Ce qui manque |
+|---|---|---|---|
+| Services | 9 | `ServicePage`, `ServicesHubPageClient` | Trois photos pour huit pages, la même photo d’atelier sur sept, un bandeau « 01 02 03 » abstrait, trois lignes identiques sur six pages. L’intégration IA est absente des offres de la page Services. Le parcours affiché n’est pas celui de l’accueil. |
+| Formations | 9 + 19 villes | `FormationDetailClient`, `ToolTrainingPage`, `FormationCityPage` | Refaites le 26 décembre, solides. Il manque la question en tête de section, une illustration de ce que l’on produit pendant la journée, et moins de grilles. |
+| Métiers | 10 | `MetierPage`, `AgentIAHubPageClient` | Trois cartes de texte, une photo d’atelier commune à neuf pages. Aucune démonstration de l’agent au travail. |
+| Secteurs | 14 | `SectorPage` | Page longue en cartes, exemples en texte seul, pas de lien vers le parcours. « Expert-comptable » mérite la page la plus soignée. |
+
+## Les quatre étapes
+
+### Étape 1 : services (9 pages)
+
+Services, Audit, Intégration, Automatisation (déploiement), Agents, Chatbot,
+Développement, Employé IA, Pilotage. C’est l’étape qui fixe le vocabulaire
+commun (`components/story/`), réutilisé ensuite partout.
+
+- Haut de page court, une photo différente par page, une phrase sur la photo.
+- Le parcours juste en dessous, avec l’étape de la page ouverte.
+- « À quoi cela ressemble ? » : une démonstration en trois temps propre à chaque
+  page, à la place du bandeau 01 02 03.
+- « Pour quoi faire ? » : les usages en liste.
+- « Que recevez-vous ? », La Centrale, un cas client quand il illustre vraiment
+  le service, la suite, les questions fréquentes.
+- Page Services : les quatre étapes du parcours déroulées en grand, avec leurs
+  illustrations, puis formation et pilotage.
+
+### Étape 2 : formations (9 pages, puis 19 villes)
+
+- Hub, formation métier, formation personnalisée, Dirigeant & Associés, Solo.
+- Claude, ChatGPT, Mistral, Copilot.
+- Villes : un seul gabarit, avec ce qui est propre à chaque ville mis en avant.
+- Garder ce qui a été validé le 26 décembre (« programme commun ou sur mesure »,
+  « 7 heures, c’est le minimum », programme de la journée).
+
+### Étape 3 : métiers (10 pages)
+
+- Hub, puis Commercial, Marketing, Finance, Opérations, Juridique, RH, Service
+  client, Achats, Accueil téléphonique.
+- Une démonstration de l’agent au travail par métier, à partir des exemples déjà
+  écrits (`lib/metier-dossiers.ts`), et le cas client correspondant.
+
+### Étape 4 : secteurs (14 pages)
+
+- Hub, puis les treize secteurs, en commençant par les professions
+  réglementées : expert-comptable, droit, santé, assurance et patrimoine.
+- Les logiciels du secteur reliés par les connecteurs quand ils existent au
+  catalogue, le cadre des données propre au secteur, les exemples d’agents
+  montrés plutôt que listés.
+
+### Ensuite, à décider avec Espoir
+
+Pages « Agence IA » par ville (19), cas clients (10), À propos, La Centrale et
+connecteurs (déjà proches de l’accueil), texte commun `brand`, menu.
+
+## Contrôles à chaque étape
+
+Typage, build, suites de tests, `npm run test:spacing` ; mesure des
+débordements de 340 à 1440 px ; clavier, animations réduites, page sans
+JavaScript ; comparaison du référencement page par page ; revue visuelle sur
+ordinateur, tablette et téléphone.
+
+## Avancement
+
+- [x] Étape 1 : services (28 décembre 2026, branche `feat/adn-pages-services`, à valider avant la mise en production)
+- [ ] Étape 2 : formations
+- [ ] Étape 3 : métiers
+- [ ] Étape 4 : secteurs

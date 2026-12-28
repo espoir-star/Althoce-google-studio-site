@@ -5,6 +5,7 @@ import TrustStrip from './brand/TrustStrip';
 import { PreAuditCTA, FaqItem as SharedFaqItem } from './brand/Sections';
 import { homeAudiences, homeConnectors, homeFaqs, homeHero, homeDepartments, homeDifference, homePrinciples, homeStory } from '@/lib/home-content';
 import { caseStories } from '@/lib/cases-content';
+import { caseCards } from '@/lib/case-cards';
 import CaseStudyCarousel from './home/CaseStudyCarousel';
 import ConnectorStream from './home/ConnectorStream';
 import DepartmentPlatform from './home/DepartmentPlatform';
@@ -13,9 +14,6 @@ import cs from './home/CaseStudyCarousel.module.css';
 import { centrale } from '@/lib/centrale-content';
 import meetingImage from '@/public/images/home/reunion-bureau.webp';
 import workingImage from '@/public/images/home/collaboration-bureau.webp';
-import accountingArt from '@/public/images/cases/comptabilite-editorial.webp';
-import contractArt from '@/public/images/cases/juridique-editorial.webp';
-import phoneArt from '@/public/images/cases/accueil-telephonique-editorial.webp';
 import s from './HomePage.module.css';
 
 // Accueil de décembre 2026. La page suit les questions d’un visiteur, dans l’ordre où il se les pose : par où
@@ -133,12 +131,7 @@ function Connectors() {
   </section>;
 }
 
-// Les étapes affichées résument les « steps » de chaque fiche (lib/cases-content.ts) : rien n’est ajouté.
-const caseOverview = [
-  { slug: 'cabinet-comptable-lyon', label: 'Cabinet comptable', image: accountingArt, alt: 'Des factures reliées aux lignes d’un registre comptable, illustrées en bleu.', title: 'Plus de dossiers. La même attention aux clients.', summary: 'La préparation des factures et des rapprochements laisse davantage de place à la vérification et au conseil.', steps: ['Cartographie des traitements', 'Tests sur les pièces', 'Formation des collaborateurs'], result: 'de capacité, à effectif constant sur quatre mois' },
-  { slug: 'cabinet-avocats-agent-ia-telephonique', label: 'Cabinet d’avocats', image: phoneArt, alt: 'Un téléphone, un agenda et un dossier illustrent l’accueil d’un cabinet.', summary: 'Les appels sont accueillis, les besoins recueillis et les rendez-vous préparés, même lorsque l’équipe est déjà occupée.', steps: ['Cadrage des motifs d’appel', 'Tests des scénarios', 'Ajustements avec l’équipe'], result: 'libérées par semaine pour l’équipe' },
-  { slug: 'eti-agroalimentaire-agent-ia-juridique', label: 'Service juridique', image: contractArt, alt: 'Deux contrats dont les clauses repérées sont reliées à une grille de lecture, illustrés en bleu.', summary: 'La pré-analyse des contrats prépare la revue : synthèse, repérage des clauses et comparaison avec les références. Le juriste décide et signe.', steps: ['Grille de lecture', 'Tests des synthèses', 'Revue juridique organisée'], result: 'libérés par mois pour la stratégie' },
-];
+const caseOverview = [caseCards.comptable, caseCards.avocats, caseCards.juridique];
 
 function CaseStudies() {
   return <section id="cases" className={`${s.section} ${s.soft}`} aria-labelledby="cases-title">
@@ -151,7 +144,7 @@ function CaseStudies() {
             <div className={cs.art}><Image src={item.image} alt={item.alt} sizes="(max-width: 800px) calc(100vw - 64px), (max-width: 1280px) 48vw, 554px" placeholder="blur" /></div>
             <div className={cs.body}>
               <p className={cs.client}>{story.name}</p>
-              <h3>{'title' in item ? item.title : story.title}</h3>
+              <h3>{item.title ?? story.title}</h3>
               <p className={cs.summary}>{item.summary}</p>
               <ol className={cs.steps} aria-label="Étapes du projet">{item.steps.map(step => <li key={step}>{step}</li>)}</ol>
               <div className={cs.result}><strong>{story.metric}</strong><span>{item.result}<small>Résultat observé dans ce projet.</small></span></div>
