@@ -1,0 +1,37 @@
+/* Pages secteurs : ce qui leur est propre. Le reste vient de components/story/. */
+
+/* Deux publics dans un même secteur (santé) : un sous-titre, puis ses exemples. */
+.path + .path { margin-top: 55px; }
+.pathHead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 5px 55px; align-items: end; margin-bottom: 34px; }
+.pathHead h3 { font-size: 24px; letter-spacing: -.035em; }
+
+/* Le cadre : l’explication à gauche, ce qui change et ce qui ne change pas à droite. */
+.frame { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 34px 89px; align-items: center; }
+.steady { margin: 34px -34px -34px; padding: 21px 34px 34px; border-radius: 0 0 13px 13px; background: #f1f9f6; }
+.steady p { font-size: 15px; line-height: 1.65; }
+.steady p:last-child { margin-top: 8px; color: #1f4a3d; }
+.steady p:first-child { display: flex; align-items: center; gap: 13px; color: #0b6b52; font-weight: 600; }
+
+.brandNote { margin-top: 13px; color: #6b7280; font-size: 13px; line-height: 1.6; }
+
+/* La formation : l’atelier à gauche, ce que l’on y travaille à droite. */
+.training { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 34px 89px; align-items: center; }
+.team { position: relative; align-self: stretch; min-height: 377px; overflow: hidden; border-radius: 13px; background: #e9edf1; }
+.team img { object-fit: cover; }
+.practice { margin: 21px 0 0; padding: 0; list-style: none; border-bottom: 1px solid #d5e2f4; }
+.practice li { display: flex; align-items: flex-start; gap: 13px; padding-block: 13px; border-top: 1px solid #d5e2f4; color: #283b57; font-size: 16px; line-height: 1.6; }
+.practice svg { margin-top: 5px; color: #2563eb; }
+
+@media (max-width: 1100px) {
+  .frame, .training { gap: 34px 55px; }
+}
+@media (max-width: 900px) {
+  .frame, .training { grid-template-columns: minmax(0, 1fr); }
+  .team { min-height: 0; aspect-ratio: 1.65; }
+}
+@media (max-width: 600px) {
+  .pathHead { grid-template-columns: minmax(0, 1fr); }
+  .path + .path { margin-top: 34px; }
+  .steady { margin: 21px -21px -21px; padding: 21px; }
+  .team { aspect-ratio: 1.2; }
+}

@@ -2,16 +2,16 @@ import { ArrowDown, ArrowUpRight, Calculator } from 'lucide-react';
 import { metierFamilies, metierHubDemo, metierPages } from '@/lib/metier-pages';
 import { metierHubFaq, metierStories } from '@/lib/metiers-content';
 import { professionalMetierNavigation, sectorNavigation } from '@/lib/solutions-navigation';
-import { dots, nb } from '@/lib/typo';
+import { nb } from '@/lib/typo';
 import { FaqSection, PreAuditCTA } from './brand/Sections';
 import CaseResults from './story/CaseResults';
 import CentraleStory from './story/CentraleStory';
 import Demo from './story/Demo';
+import Directory from './story/Directory';
 import JourneyStrip from './story/JourneyStrip';
 import Scene from './story/Scene';
 import { InlineLinks, Question, Section, SectionHeading, StoryHero, TwoTone } from './story/Story';
 import st from './story/Story.module.css';
-import s from './metiers/Metiers.module.css';
 
 const accountant = professionalMetierNavigation[0];
 /** Les dix métiers. L’expert-comptable a sa page parmi les secteurs, il est rangé ici avec les fonctions de gestion. */
@@ -35,14 +35,7 @@ export default function AgentIAHubPageClient() {
 
     <Section id="metiers" titleId="metiers-title">
       <SectionHeading id="metiers-title" question="Que fait votre équipe ?" title="Quels usages|pour votre métier ?"><p>Dix métiers, des tâches précises. Chaque page montre un agent au travail et ce que votre équipe valide.</p></SectionHeading>
-      {metierFamilies.map(family => <div key={family.label} className={s.family}>
-        <p className={s.familyLabel}>{family.label}</p>
-        <ul>{family.slugs.map(metierLink).map(({ icon: Icon, title, text, href }) => <li key={href}><a href={href}>
-          <span className={st.rowIcon}><Icon size={20} strokeWidth={1.75} aria-hidden="true" /></span>
-          <div><h3>{title}</h3><p>{dots(text)}</p></div>
-          <span className={st.arrow}><ArrowUpRight size={17} aria-hidden="true" /></span>
-        </a></li>)}</ul>
-      </div>)}
+      <Directory groups={metierFamilies.map(family => ({ label: family.label, items: family.slugs.map(metierLink) }))} />
       <InlineLinks name="Usages IA par secteur" label={<a href="/secteurs/">Et par secteur</a>} items={sectorNavigation.map(item => ({ title: item.label, href: item.href }))} />
     </Section>
 

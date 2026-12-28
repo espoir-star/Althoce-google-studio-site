@@ -91,6 +91,13 @@ commun (`components/story/`), réutilisé ensuite partout.
 - Les logiciels du secteur reliés par les connecteurs quand ils existent au
   catalogue, le cadre des données propre au secteur, les exemples d’agents
   montrés plutôt que listés.
+- Mise en scène dans `lib/sector-pages.ts` ; les textes et les questions
+  fréquentes n’ont pas changé (`lib/sectors-content.ts`).
+- La Centrale est mise en scène sur les pages droit, finance, expert-comptable,
+  assurance et patrimoine, industrie. Pas sur la page santé : l’hébergement des
+  données de santé se cadre avant toute promesse.
+- Annuaire commun aux pages d’ensemble métiers et secteurs :
+  `components/story/Directory.tsx`.
 
 ### Étape 5 : villes « conseil IA » (20 pages)
 
@@ -115,5 +122,5 @@ ordinateur, tablette et téléphone.
 - [x] Étape 1 : services (en production le 28 décembre 2026, PR 65)
 - [x] Étape 2 : formations (en production le 28 décembre 2026, PR 66)
 - [x] Étape 3 : métiers (28 décembre 2026, branche `feat/adn-pages-metiers`, à valider avant la mise en production)
-- [ ] Étape 4 : secteurs
+- [x] Étape 4 : secteurs (28 décembre 2026, branche `feat/adn-pages-secteurs`, à valider avant la mise en production)
 - [ ] Étape 5 : villes « conseil IA »

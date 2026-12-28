@@ -73,7 +73,7 @@ export default function MetierPage({ story: d }: { story: MetierStory }) {
 
     {page.caseMetier && <Section titleId="case-title" className={tone()}>
       <SectionHeading id="case-title" question="Et chez un client ?" title="Un projet réel,|avant et après."><a className={st.textLink} href="/cas-clients/">Voir tous nos cas clients<ArrowUpRight size={18} aria-hidden="true" /></a></SectionHeading>
-      <CaseResults metier={page.caseMetier} summary={page.caseSummary} />
+      <CaseResults metier={page.caseMetier} />
     </Section>}
 
     {centraleContext && <CentraleStory context={centraleContext} question="Et pour réunir vos agents ?" className={tone()} />}

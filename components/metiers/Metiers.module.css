@@ -1,4 +1,4 @@
-/* Pages métiers et secteurs : ce qui leur est propre. Le reste vient de components/story/. */
+/* Pages métiers : ce qui leur est propre. Le reste vient de components/story/. */
 
 /* Le titre porte le métier ; la promesse, plus longue, passe en dessous et en plus petit. */
 .headline { margin-top: 13px; font-size: .64em; font-weight: 600; letter-spacing: -.035em; line-height: 1.25; }
@@ -15,32 +15,12 @@
 .team img { object-fit: cover; }
 .steps { margin-top: 21px; }
 
-/* Page « Usages IA par métier » : une famille par ligne. */
-.family { display: grid; grid-template-columns: 233px minmax(0, 1fr); gap: 21px 34px; border-top: 1px solid #d5e2f4; }
-.family:last-of-type { border-bottom: 1px solid #d5e2f4; }
-.familyLabel { padding-top: 34px; color: #2459bd; font-size: 15px; font-weight: 600; letter-spacing: -.01em; line-height: 1.5; }
-.family .familyLabel { color: #2459bd; }
-.family ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 55px; margin: 0; padding: 13px 0; list-style: none; }
-.family a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 34px; gap: 13px 21px; align-items: center; height: 100%; padding-block: 13px; color: #101318; }
-.family h3 { transition: color .2s ease; }
-.family li p { margin-top: 2px; font-size: 14px; line-height: 1.55; }
-.family a:is(:hover, :focus-visible) h3 { color: #2459bd; }
-.family a:is(:hover, :focus-visible) > span:last-child { border-color: #2459bd; background: #2459bd; color: #fff; }
-
 @media (max-width: 1100px) {
   .setup { gap: 34px 55px; }
-  .family { grid-template-columns: 178px minmax(0, 1fr); }
-  .family ul { column-gap: 34px; }
 }
 @media (max-width: 900px) {
   .setup { grid-template-columns: minmax(0, 1fr); }
   .team { min-height: 0; aspect-ratio: 1.65; }
-  .family { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .familyLabel { padding-top: 21px; }
-}
-@media (max-width: 700px) {
-  .family ul { grid-template-columns: minmax(0, 1fr); }
-  .family a { grid-template-columns: 44px minmax(0, 1fr) 34px; gap: 13px; }
 }
 @media (max-width: 600px) {
   .headline { font-size: .67em; }

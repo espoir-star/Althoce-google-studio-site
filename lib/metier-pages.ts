@@ -18,7 +18,6 @@ export type MetierPageSetup = {
   toolsHref: string;
   /** Cas client du même métier (lib/cases-content.ts). Sans cas pour les RH : le dossier attend une revue juridique. */
   caseMetier?: string;
-  caseSummary?: string;
 };
 
 const connectors = '/connecteur-mcp/';
@@ -168,7 +167,6 @@ export const metierPages: Record<string, MetierPageSetup> = {
     uses: [ListChecks, GitCompareArrows, FolderCheck],
     team: { src: '/images/home/collaboration-bureau.webp', alt: 'Deux collègues préparent un dossier ensemble devant un ordinateur portable.' },
     toolsHref: connectors, caseMetier: 'achats',
-    caseSummary: 'Les offres sont structurées et leurs écarts mis en évidence. Les critères, la négociation et la décision restent aux acheteurs.',
   },
 };
 
