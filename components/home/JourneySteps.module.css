@@ -44,6 +44,10 @@
 
 /* Illustrations : une scène par étape, sur un fond bleu très pâle. */
 .scene { display: grid; place-items: center; padding: 34px; background: linear-gradient(135deg, #f1f6fe, #e3edfc); }
+/* Illustration posée seule (JourneyScenes.tsx) : le fond occupe toute la place donnée. */
+.solo, .solo > .scene { height: 100%; }
+.solo { container-type: inline-size; }
+.solo p, .solo ul, .solo ol { margin: 0; }
 .sceneFinal { background: linear-gradient(140deg, #0d1f3a, #173e88); }
 .scene p, .scene ul, .scene ol { margin: 0; padding: 0; list-style: none; }
 .scene > div { width: min(100%, 440px); }
@@ -171,6 +175,21 @@
   .log time { font-size: 12px; }
   .always { grid-template-columns: minmax(0, 1fr); gap: 21px; }
   .always .alwaysCopy h3 { font-size: 18px; }
+}
+/* Illustration seule dans une demi-colonne de tablette : même version resserrée que sur téléphone. */
+@container (max-width: 400px) {
+  .scene { padding: 21px; }
+  .environment { padding: 8px; }
+  .window { padding: 13px; }
+  .agents { grid-template-columns: auto auto; justify-content: space-between; gap: 13px; }
+  .agents li { gap: 5px; padding: 0; border: 0; box-shadow: none; font-size: 14px; }
+  .agentIcon { width: 26px; height: 26px; }
+  .log li { gap: 8px; font-size: 13px; letter-spacing: -.015em; }
+}
+/* Très petits téléphones : la fenêtre de La Centrale reste centrée dans son cadre. */
+@media (max-width: 360px) {
+  .scene { padding: 13px; }
+  .agents { gap: 13px 8px; }
 }
 /* Sans JavaScript : les quatre étapes, l’une sous l’autre. */
 @media (scripting: none) {

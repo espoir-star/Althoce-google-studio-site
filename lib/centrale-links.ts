@@ -1,4 +1,5 @@
-/** Liens éditoriaux vers la plateforme, sans modifier les quatre accompagnements. */
+/** Liens éditoriaux vers la plateforme, sans modifier les quatre accompagnements. « Noir|bleu » sépare les deux tons d’un
+ *  titre dans components/story/CentraleStory.tsx. */
 export const centraleLinks = {
   home: {
     title: 'La Centrale : vos agents IA, chez vous.',
@@ -9,7 +10,7 @@ export const centraleLinks = {
     description: 'Vous souhaitez réunir vos agents et vos outils dans une plateforme souveraine ? Althoce installe La Centrale sur mesure, forme vos équipes et accompagne son évolution.',
   },
   agents: {
-    title: 'Vos agents, réunis dans La Centrale.',
+    title: 'Vos agents,|réunis dans La Centrale.',
     description: 'Lorsque plusieurs usages doivent travailler ensemble, La Centrale leur donne un cadre commun. Vos agents sont conçus sur mesure, reliés aux outils prévus et utilisés avec les validations de votre équipe.',
   },
   automatisation: {
@@ -21,7 +22,7 @@ export const centraleLinks = {
     description: 'La Centrale peut réunir vos agents dans une plateforme hébergée en France ou sur vos serveurs. Les connexions se définissent selon vos outils et les autorisations de votre organisation.',
   },
   developpement: {
-    title: 'Une plateforme construite pour vos usages.',
+    title: 'Une plateforme construite|pour vos usages.',
     description: 'La Centrale est une possibilité pour réunir vos agents IA sur mesure. Althoce installe la plateforme, raccorde les outils retenus et ajuste les usages avec vos équipes.',
   },
   pilotage: {

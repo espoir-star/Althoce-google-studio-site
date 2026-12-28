@@ -18,7 +18,7 @@ export default function CentraleDiscovery({ context, featured = false, inset = f
       <div className={`${s.card} ${featured ? s.featured : s.compact}`}>
         <div className={s.copy}>
           <p className={s.signature}><Layers3 size={20} aria-hidden="true" />La Centrale <span>by Althoce</span></p>
-          <h2 id="decouvrir-la-centrale-title">{copy.title}</h2>
+          <h2 id="decouvrir-la-centrale-title">{copy.title.replace('|', ' ')}</h2>
           <p className={s.description}>{copy.description}</p>
           {featured && <a href={centrale.path} className={`${b.primary} ${s.button}`}>Découvrir La Centrale<ArrowUpRight size={18} aria-hidden="true" /></a>}
         </div>
