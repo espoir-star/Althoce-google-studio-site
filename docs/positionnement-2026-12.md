@@ -149,7 +149,7 @@ Ce qui ne change pas, pour le référencement :
 - tous les liens internes déjà présents. Les deux cas sortis du carrousel
   (négoce de vins, éditeur SaaS) gardent un lien texte sous le carrousel ;
 - les textes partagés avec d’autres pages : `brand` (`lib/brand-content.ts`),
-  `homeOffers` et `homeMethod` (`lib/home-content.ts`). L’accueil utilise ses
+  `homeOffers` (`lib/home-content.ts`). L’accueil utilise ses
   propres exports (`homeHero`, `homeProfessions`, `homeJourney`,
   `homeDepartments`, `homeDifference`, `homeConnectors`, `homePrinciples`).
 

@@ -55,9 +55,6 @@ des sources qui ont servi à choisir les activités de chaque ville. Relu le
 
 ## Pages secteurs
 
-La page experts-comptables n’a pas de section « Pourquoi maintenant ? » : ses
-textes, validés, n’ont pas changé.
-
 | Source | Pages et faits affichés |
 |---|---|
 | [Conseil national des barreaux](https://cnb.avocat.fr/actualite/le-cnb-adopte-un-guide-sur-la-deontologie-et-l-intelligence-artificielle) | Droit : Les avocats ont leur guide (mars 2026) |
@@ -89,6 +86,8 @@ textes, validés, n’ont pas changé.
 | [Weka](https://www.weka.fr/actualite/fonction-publique/article/ia-un-guide-pour-accompagner-les-agents-de-l-etat-217862/) | Secteur public : Un guide d’usage pour les agents de l’État (août 2026) |
 | [marche-public.fr](https://www.marche-public.fr/contrats-publics/Guide-pratique-achats-ia-volet1.htm) | Secteur public : Un guide pour acheter de l’IA (novembre 2026) |
 | [Arcom](https://www.arcom.fr/se-documenter/espace-juridique/decisions/decision-du-24-juin-2026-mettant-en-demeure-le-ministere-de-laction-et-des-comptes-publics) | Secteur public : L’accessibilité se contrôle (juin 2026) |
+| [Service Public Entreprendre](https://entreprendre.service-public.gouv.fr/actualites/A15683) | Experts-comptables : TPE et PME émettront à leur tour (1er septembre 2027) |
+| [Service Public Entreprendre, fiche F39785](https://entreprendre.service-public.gouv.fr/vosdroits/F39785) | Experts-comptables : Vos clients reçoivent en électronique (depuis le 1er septembre 2026)<br>Experts-comptables : Une facture reçue se contrôle (à chaque réception) |
 
 ## Écartés faute de confirmation à la source
 

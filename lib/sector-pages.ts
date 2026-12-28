@@ -29,6 +29,8 @@ export type SectorPageSetup = {
 };
 
 const invoices = { label: 'Service Public Entreprendre', href: 'https://entreprendre.service-public.gouv.fr/actualites/A15683' };
+/** Fiche F39785, mise à jour le 7 août 2026. */
+const invoiceGuide = { label: 'Service Public Entreprendre', href: 'https://entreprendre.service-public.gouv.fr/vosdroits/F39785' };
 const carbon = {
   when: 'Depuis le 1er janvier 2026', title: 'Acier, aluminium : le carbone se déclare',
   text: 'Le mécanisme carbone aux frontières s’applique pleinement aux importateurs, au-delà de 50 tonnes par an.',
@@ -42,6 +44,15 @@ export const sectorPages: Record<string, SectorPageSetup> = {
     icon: Calculator,
     photo: { message: ['Des dossiers prêts', 'pour votre expertise.'] },
     accent: 'la production de votre cabinet.',
+    now: {
+      title: 'La facture électronique est là.|Vos dossiers évoluent.',
+      text: 'Les factures arrivent dans un format structuré. Restent les contrôles, les écarts et le conseil à vos clients.',
+      facts: [
+        { when: 'Depuis le 1er septembre 2026', title: 'Vos clients reçoivent en électronique', text: 'Chaque entreprise assujettie à la TVA doit pouvoir recevoir ses factures par une plateforme agréée.', source: invoiceGuide },
+        { when: '1er septembre 2027', title: 'TPE et PME émettront à leur tour', text: 'Les données de leurs ventes aux particuliers et à l’étranger seront aussi transmises à l’administration.', source: invoices },
+        { when: 'À chaque réception', title: 'Une facture reçue se contrôle', text: 'Elle se vérifie, puis se valide. Une anomalie se signale directement sur la plateforme.', source: invoiceGuide },
+      ],
+    },
     demo: {
       title: 'Un dossier à réviser.|Pièces et écarts, déjà réunis.',
       moments: ['L’agent pointe les pièces reçues et attendues.', 'Il rapproche la banque des écritures.', 'Le collaborateur traite les exceptions.'],

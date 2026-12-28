@@ -20,6 +20,10 @@ const footerCols = [
         "href": "/services/audit-ia/"
       },
       {
+        "l": "Intégration IA",
+        "href": "/services/integration-ia/"
+      },
+      {
         "l": "Déploiement & agents IA",
         "href": "/services/automatisation-ia/"
       },

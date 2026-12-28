@@ -36,13 +36,6 @@ export const homeOffers = [
   },
 ];
 
-export const homeMethod = [
-  { n: '01', title: 'Comprendre', purpose: 'Savoir quoi faire, et dans quel ordre.', desc: 'Nous écoutons vos équipes et identifions les usages utiles, les données sensibles et vos obligations professionnelles.' },
-  { n: '02', title: 'Équiper', purpose: 'Avoir les bons outils, bien cadrés.', desc: 'Nous choisissons les outils et définissons les données autorisées, les accès et les règles d’usage avec vos responsables.' },
-  { n: '03', title: 'Automatiser', purpose: 'Construire ce qui fait gagner du temps.', desc: 'Nous concevons et testons sur des cas représentatifs, puis accompagnons la prise en main. Les décisions sensibles restent encadrées.' },
-  { n: '04', title: 'Faire durer', purpose: 'Entretenir ce qui tourne.', desc: 'Un bilan à 30 jours accompagne l’intégration. La maintenance et les évolutions dans la durée sont définies séparément avec vous.' },
-];
-
 export const diagnosticSteps = [
   { title: 'Cadrage', desc: 'Périmètre, objectifs, critères de succès et interlocuteurs. La note de cadrage, y compris ce qui est hors périmètre, est validée par écrit.' },
   { title: 'Immersion et mesure', desc: 'Entretiens avec les personnes qui exécutent les tâches. On chronomètre, on observe les détours et les ressaisies d’un outil à l’autre.' },
@@ -79,8 +72,7 @@ export const homeFaqs: FAQv2Item[] = [...faqsV2.map((item, index) => faqOverride
 
 /**
  * Accueil de décembre 2026 : voir docs/positionnement-2026-12.md.
- * Textes propres à l’accueil. Les exports partagés ci-dessus (homeOffers, homeMethod) alimentent aussi les pages
- * villes, le hub services, À propos et les données structurées : ils ne changent pas ici.
+ * Textes propres à l’accueil. homeOffers, ci-dessus, alimente aussi les données structurées : il ne change pas ici.
  * Règles : les marques de logiciels ne figurent que dans la section des connecteurs (homeConnectors), aucun client inventé,
  * aucune garantie générale de conformité.
  */
@@ -139,8 +131,8 @@ export const homeAudiences = [
 
 /**
  * Parcours en quatre étapes (components/home/JourneySteps.tsx). « verb » et « benefit » suffisent à comprendre le
- * chemin d’un coup d’œil ; le reste s’affiche étape par étape. Les trois premiers verbes sont ceux de homeMethod, repris
- * sur les pages services. Les titres et adresses viennent de homeOffers quand le service y figure.
+ * chemin d’un coup d’œil ; le reste s’affiche étape par étape. Les titres et adresses viennent de homeOffers quand le
+ * service y figure.
  */
 export const homeJourney = {
   steps: [

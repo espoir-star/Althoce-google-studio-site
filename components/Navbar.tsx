@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Compass, Workflow, GraduationCap, Plug, ChartNoAxesCombined, BookOpen, Users, Calculator, Gauge, Building2, MessageCircle, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Compass, Workflow, GraduationCap, Plug, ChartNoAxesCombined, BookOpen, Users, Calculator, Gauge, Building2, MessageCircle, Menu, SlidersHorizontal, X } from 'lucide-react';
 import { Logo } from '@/components/ui/brand/Logo';
 import { PreAuditLink } from '@/components/PreAuditLink';
 import { MobileSolutionsMenu, SolutionsMenu } from './navigation/SolutionsMenu';
@@ -10,6 +10,7 @@ import s from './Navigation.module.css';
 const groups = [
   { label:'Services', id:'services', items:[
     {label:'Diagnostic IA',text:'Comprendre vos usages et choisir les priorités.',href:'/services/audit-ia/',icon:Compass},
+    {label:'Intégration IA',text:'Claude, ChatGPT, Mistral ou Copilot, bien réglés.',href:'/services/integration-ia/',icon:SlidersHorizontal},
     {label:'Déploiement & agents IA',text:'Des agents et automatisations sur mesure.',href:'/services/automatisation-ia/',icon:Workflow},
     {label:'Pilotage & maintenance',text:'Suivre, entretenir et faire évoluer vos solutions.',href:'/services/pilotage-ia/',icon:ChartNoAxesCombined},
     {label:'Formation IA',text:'Faire grandir les compétences de vos équipes.',href:'/services/formation-ia/',icon:GraduationCap},
