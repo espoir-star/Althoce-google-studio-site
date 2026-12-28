@@ -81,7 +81,7 @@ export const homeFaqs: FAQv2Item[] = [...faqsV2.map((item, index) => faqOverride
  * Accueil de décembre 2026 : voir docs/positionnement-2026-12.md.
  * Textes propres à l’accueil. Les exports partagés ci-dessus (homeOffers, homeMethod) alimentent aussi les pages
  * villes, le hub services, À propos et les données structurées : ils ne changent pas ici.
- * Règles : aucune marque de logiciel métier sur l’accueil (elles vivent sur les pages métier), aucun client inventé,
+ * Règles : les marques de logiciels ne figurent que dans la section des connecteurs (homeConnectors), aucun client inventé,
  * aucune garantie générale de conformité.
  */
 export const homeHero = {
@@ -93,97 +93,150 @@ export const homeHero = {
   toolsLabel: 'Les IA que nous déployons dans votre entreprise',
 };
 
-/** Les deux publics d’Althoce, présentés à égalité dans la section « Votre activité a ses règles ». */
-export const homeAudiences = {
-  intro: 'Secret professionnel, données clients, informations stratégiques : chaque projet part de ce que vous devez protéger.',
-  professions: 'Professions réglementées',
-  companies: 'Entreprises exigeantes sur leurs données',
-  companiesText: 'Dès que vos données sont sensibles, les mêmes principes s’appliquent.',
+/**
+ * Fil conducteur de l’accueil (28 décembre 2026). La page suit les questions d’un visiteur, dans l’ordre où il se
+ * les pose : chaque section s’ouvre sur sa question, et son titre y répond. Lues de haut en bas, ces lignes
+ * doivent suffire à raconter la page. Les métiers arrivent après les preuves, quand le visiteur sait ce que fait
+ * Althoce : le titre du haut de page a déjà nommé les deux publics.
+ */
+export const homeStory = {
+  journey: { question: 'Par où commencer ?', intro: 'Quatre étapes, à votre rythme. Cabinet ou entreprise, vous commencez là où vous en êtes.' },
+  departments: { question: 'Où mène ce parcours ?', intro: 'Chaque service a ses agents IA. La Centrale est conçue pour en réunir des centaines, sur toute l’organisation.' },
+  connectors: { question: 'Et avec vos logiciels actuels ?', intro: 'Althoce crée les connecteurs entre l’IA et vos outils : comptabilité, paie, CRM, ERP ou logiciel métier.' },
+  principles: { question: 'Et vos données, dans tout cela ?', intro: 'À chaque étape, notre façon de travailler tient en quatre principes, pour un cabinet comme pour une entreprise.' },
+  cases: { question: 'Qu’est-ce que cela change ?', intro: 'Un cabinet comptable, un cabinet d’avocats, le service juridique d’une ETI : des projets concrets, avec leurs étapes.' },
+  audiences: { question: 'Et dans votre métier ?', intro: 'Secret professionnel, données clients, informations stratégiques : chaque projet part de ce que vous devez protéger.' },
+  faq: { question: 'Encore une question ?', intro: 'L’accompagnement, les données et le budget : quelques réponses pour vous situer.' },
 };
 
-/** Professions qui ont déjà leur page sur le site. Les exemples d’usages reprennent ceux de chaque page. */
-export const homeProfessions = [
-  { title: 'Experts-comptables', text: 'Collecte et relance des pièces, rapprochement bancaire, lettrage, dossier de révision : des agents intégrés à votre production comptable.', href: '/secteurs/comptabilite/', label: 'IA pour les cabinets d’expertise comptable' },
-  { title: 'Avocats et notaires', text: 'Chronologie d’un dossier, collecte des pièces, comparaison de contrats : moins de recherche avant l’analyse.', href: '/secteurs/droit/', label: 'IA pour les avocats et les notaires' },
-  { title: 'Santé', text: 'Demandes au secrétariat, questions pratiques, dossiers qualité : du temps administratif mieux employé.', href: '/secteurs/medical/', label: 'IA pour les cabinets et établissements de santé' },
-  { title: 'Assurance, courtage et patrimoine', text: 'Collecte documentaire, préparation des rendez-vous, suivi des échéances : plus de temps pour le conseil.', href: '/secteurs/assurance-patrimoine/', label: 'IA pour l’assurance et le patrimoine' },
-];
-
-/** Entreprises exigeantes sur leurs données. Les exemples reprennent la description de chaque page secteur. */
-export const homeSectorLinks = [
-  { label: 'Finance', text: 'Dossiers clients, reporting, trésorerie.', href: '/secteurs/finance/' },
-  { label: 'Immobilier', text: 'Transactions, demandes locatives, assemblées.', href: '/secteurs/immobilier/' },
-  { label: 'Industrie', text: 'Offres fournisseurs, documentation qualité.', href: '/secteurs/industrie/' },
-  { label: 'Secteur public', text: 'Courriers, dossiers et procédures.', href: '/secteurs/secteur-public/' },
-];
+/**
+ * Les deux publics d’Althoce, présentés à égalité dans la section « Votre activité a ses règles » : deux listes de
+ * même poids. Chaque ligne tient en un nom et trois exemples d’usages, repris de la page du métier. « label » est
+ * l’intitulé complet du lien, lu par les lecteurs d’écran.
+ */
+export const homeAudiences = [
+  {
+    id: 'audience-professions',
+    name: 'Professions réglementées',
+    items: [
+      { title: 'Experts-comptables', tag: 'Au cœur de notre activité', text: 'Pièces, rapprochement bancaire, dossier de révision.', href: '/secteurs/comptabilite/', label: 'IA pour les cabinets d’expertise comptable' },
+      { title: 'Avocats et notaires', text: 'Chronologie d’un dossier, pièces, comparaison de contrats.', href: '/secteurs/droit/', label: 'IA pour les avocats et les notaires' },
+      { title: 'Santé', text: 'Secrétariat, questions pratiques, dossiers qualité.', href: '/secteurs/medical/', label: 'IA pour les cabinets et établissements de santé' },
+      { title: 'Assurance, courtage et patrimoine', text: 'Collecte documentaire, rendez-vous, échéances.', href: '/secteurs/assurance-patrimoine/', label: 'IA pour l’assurance et le patrimoine' },
+    ],
+  },
+  {
+    id: 'audience-companies',
+    name: 'Entreprises exigeantes sur leurs données',
+    items: [
+      { title: 'Finance', text: 'Dossiers clients, reporting, trésorerie.', href: '/secteurs/finance/' },
+      { title: 'Immobilier', text: 'Transactions, demandes locatives, assemblées.', href: '/secteurs/immobilier/' },
+      { title: 'Industrie', text: 'Offres fournisseurs, documentation qualité.', href: '/secteurs/industrie/' },
+      { title: 'Secteur public', text: 'Courriers, dossiers et procédures.', href: '/secteurs/secteur-public/' },
+    ],
+  },
+] satisfies { id: string; name: string; items: { title: string; tag?: string; text: string; href: string; label?: string }[] }[];
 
 /**
- * Parcours en trois étapes. Les titres et adresses des quatre accompagnements viennent de homeOffers (index) ;
- * l’intégration IA et La Centrale ont leur propre page.
+ * Parcours en quatre étapes (components/home/JourneySteps.tsx). « verb » et « benefit » suffisent à comprendre le
+ * chemin d’un coup d’œil ; le reste s’affiche étape par étape. Les trois premiers verbes sont ceux de homeMethod, repris
+ * sur les pages services. Les titres et adresses viennent de homeOffers quand le service y figure.
  */
 export const homeJourney = {
-  start: { offer: 0, tag: 'Pour commencer', text: 'Vos usages utiles et vos données sensibles, repérés avant de choisir les outils.', label: 'Découvrir l’audit IA' },
   steps: [
-    { verb: 'Équiper', title: 'Intégration IA', text: 'Claude, ChatGPT, Mistral ou Copilot, déployés avec vos réglages et vos règles d’usage.', href: '/services/integration-ia/', label: 'Découvrir l’intégration IA' },
-    { verb: 'Automatiser', title: homeOffers[1].title, text: 'Des agents IA sur mesure dans chaque département, reliés à vos logiciels.', href: homeOffers[1].href, label: 'Découvrir l’automatisation IA' },
-    { verb: 'Centraliser', title: 'La Centrale', text: 'Tous vos agents sur une plateforme hébergée en France ou sur vos serveurs.', href: '/ia-souveraine/', label: 'Découvrir La Centrale' },
+    { id: 'comprendre', verb: 'Comprendre', benefit: 'Savoir quoi faire', title: homeOffers[0].title, text: 'Nous repérons vos usages utiles et vos données sensibles, avant de choisir les outils.', href: homeOffers[0].href, label: 'Découvrir l’audit IA' },
+    { id: 'equiper', verb: 'Équiper', benefit: 'Avoir les bons outils', title: 'Intégration IA', text: 'Claude, ChatGPT, Mistral ou Copilot, déployés avec vos réglages et vos règles d’usage.', href: '/services/integration-ia/', label: 'Découvrir l’intégration IA' },
+    { id: 'automatiser', verb: 'Automatiser', benefit: 'Gagner du temps', title: homeOffers[1].title, text: 'Des agents IA sur mesure préparent le travail dans vos logiciels. Vos équipes valident.', href: homeOffers[1].href, label: 'Découvrir l’automatisation IA' },
+    { id: 'centraliser', verb: 'Centraliser', benefit: 'Tout réunir', title: 'La Centrale', text: 'Tous vos agents sur une seule plateforme, hébergée en France ou sur vos serveurs.', href: '/ia-souveraine/', label: 'Découvrir La Centrale' },
   ],
-  /** La formation accompagne tout le parcours : elle a son bloc, de la largeur de l’escalier. */
-  training: {
-    offer: 3,
-    tag: 'Tout au long du parcours',
-    text: 'Vos équipes pratiquent sur leurs situations métier, à chaque étape.',
-    label: 'Explorer les formations IA',
-    /** Les quatre formats du catalogue (lib/formation-catalogue.ts), en version courte. */
-    formats: ['Formation IA métier', 'Formation personnalisée', 'Dirigeant & Associés', 'Coaching IA Solo'],
+  /** Ce qui accompagne les quatre étapes. */
+  always: {
+    label: 'À chaque étape',
+    training: { title: homeOffers[3].title, text: 'Vos équipes pratiquent sur leurs situations métier.', href: homeOffers[3].href, label: 'Explorer les formations IA' },
+    upkeep: { title: homeOffers[2].title, text: 'Nous suivons vos solutions et les faisons évoluer.', href: homeOffers[2].href, label: 'Découvrir le pilotage IA' },
   },
-  upkeep: { offer: 2, text: 'Nous suivons vos solutions et les faisons évoluer.', label: 'Découvrir le pilotage IA' },
   note: 'Vous pouvez commencer à n’importe quelle étape. Une formation peut démarrer sans diagnostic.',
-  /** Assistants déployés à l’étape 1 : mêmes logos que le bandeau du haut de page (components/brand/TrustStrip.tsx). */
-  tools: [
-    { name: 'Claude', src: '/logos/claude.svg' },
-    { name: 'ChatGPT', src: '/logos/chatgpt.svg' },
-    { name: 'Mistral', src: '/logos/mistral.svg' },
-    { name: 'Copilot', src: '/logos/copilot.svg' },
-  ],
+  /** Illustrations des étapes : des exemples de principe, sans chiffre ni client. */
+  visuals: {
+    priorities: { title: 'Votre feuille de route', tag: 'Exemple', rows: [
+      { name: 'Relances clients', gain: 88, status: 'À lancer', tone: 'go' },
+      { name: 'Comptes rendus', gain: 64, status: 'Ensuite', tone: 'next' },
+      { name: 'Analyse de contrats', gain: 46, status: 'Données sensibles', tone: 'care' },
+    ] },
+    tools: [
+      { name: 'Claude', src: '/logos/claude.svg' },
+      { name: 'ChatGPT', src: '/logos/chatgpt.svg' },
+      { name: 'Mistral', src: '/logos/mistral.svg' },
+      { name: 'Copilot', src: '/logos/copilot.svg' },
+    ],
+    rules: { title: 'Vos règles d’usage', items: ['Comptes et droits réglés', 'Données autorisées définies', 'Équipes formées'] },
+    agent: { request: 'Une demande client arrive', name: 'Votre agent IA', done: ['Demande comprise', 'Dossier retrouvé', 'Réponse préparée'], approval: 'Votre accord', action: 'Valider' },
+    /** Les codes du film de La Centrale (/ia-souveraine/) : quatre agents, une fenêtre, le suivi de ce qu’ils font. */
+    centrale: {
+      environment: 'Votre environnement', title: 'La Centrale', subtitle: 'vos agents',
+      agents: [
+        { id: 'collecte', name: 'Collecte' },
+        { id: 'relation', name: 'Relation client' },
+        { id: 'analyse', name: 'Analyse' },
+        { id: 'prospection', name: 'Prospection' },
+      ],
+      log: [
+        { time: '10:42', by: 'collecte', who: 'Collecte', what: 'a réuni les pièces' },
+        { time: '10:44', by: 'relation', who: 'Relation client', what: 'a préparé la réponse' },
+        { time: '10:47', by: 'equipe', who: 'Votre équipe', what: 'a validé l’envoi' },
+      ],
+    },
+  },
 };
 
-/** Familles de logiciels par département, sans marque. Chaque nœud du schéma mène à la page du département. */
+/** Un exemple de tâche par département, repris de sa page (lib/metier-dossiers.ts). Aucune marque de logiciel. */
 export const homeDepartments = [
-  { id: 'commercial', short: 'Commercial', title: 'Commercial & prospection', tools: 'CRM, prospection, devis', href: '/agent-ia/commercial/' },
-  { id: 'marketing', short: 'Marketing', title: 'Marketing & création', tools: 'Outils de création, réseaux sociaux, site web', href: '/agent-ia/marketing/' },
-  { id: 'finance', short: 'Finance', title: 'Finance & comptabilité', tools: 'Comptabilité, banque, facturation', href: '/agent-ia/finance/' },
-  { id: 'juridique', short: 'Juridique', title: 'Juridique & contrats', tools: 'Contrats, gestion documentaire', href: '/agent-ia/juridique/' },
-  { id: 'rh', short: 'Ressources humaines', title: 'Ressources humaines', tools: 'SIRH, paie, recrutement', href: '/agent-ia/rh/' },
-  { id: 'service-client', short: 'Service client', title: 'Service client & support', tools: 'Messagerie, tickets, base de connaissances', href: '/agent-ia/service-client/' },
-  { id: 'telephonique', short: 'Accueil téléphonique', title: 'Accueil téléphonique', tools: 'Téléphonie, agenda, prise de rendez-vous', href: '/agent-ia/telephonique/' },
-  { id: 'operations', short: 'Opérations', title: 'Opérations & ADV', tools: 'ERP, commandes, gestion documentaire', href: '/agent-ia/operations/' },
-  { id: 'achats', short: 'Achats', title: 'Achats & fournisseurs', tools: 'Devis, sourcing, suivi des contrats', href: '/agent-ia/achats/' },
+  { id: 'commercial', short: 'Commercial', task: 'Prépare les relances', href: '/agent-ia/commercial/' },
+  { id: 'marketing', short: 'Marketing', task: 'Prépare les contenus', href: '/agent-ia/marketing/' },
+  { id: 'finance', short: 'Finance', task: 'Compare les factures', href: '/agent-ia/finance/' },
+  { id: 'juridique', short: 'Juridique', task: 'Compare les contrats', href: '/agent-ia/juridique/' },
+  { id: 'rh', short: 'Ressources humaines', task: 'Prépare les arrivées', href: '/agent-ia/rh/' },
+  { id: 'service-client', short: 'Service client', task: 'Prépare les réponses', href: '/agent-ia/service-client/' },
+  { id: 'telephonique', short: 'Accueil téléphonique', task: 'Accueille les appels', href: '/agent-ia/telephonique/' },
+  { id: 'operations', short: 'Opérations', task: 'Prépare les commandes', href: '/agent-ia/operations/' },
+  { id: 'achats', short: 'Achats', task: 'Compare les devis', href: '/agent-ia/achats/' },
 ];
 
 /**
- * Notre différence, montrée par le schéma (components/home/DepartmentHub.tsx) : les départements en orbite autour
- * de La Centrale, et un interrupteur « dispersés / réunis ». L’état « dispersés » reprend centraleBefore
- * (lib/centrale-content.ts) ; les quatre garanties reprennent les règles de la page /ia-souveraine/. L’ordre de
- * grandeur (« des centaines d’agents ») est une capacité de conception annoncée par Espoir le 18/12/2026, pas un
- * chiffre client.
+ * Notre différence, montrée par la fenêtre de La Centrale (components/home/DepartmentPlatform.tsx) : les neuf
+ * départements rangés au même endroit. Les quatre garanties reprennent les règles de la page /ia-souveraine/.
+ * L’ordre de grandeur (« des centaines d’agents », homeStory.departments) est une capacité de conception annoncée par
+ * Althoce le 18/12/2026, pas un chiffre client.
  */
 export const homeDifference = {
-  kicker: 'Notre différence',
   title: 'Vos agents ne restent pas dispersés.',
-  text: 'Chaque département a ses agents.',
-  scale: 'La Centrale est conçue pour en réunir des centaines, sur toute l’organisation.',
-  scatteredLabel: 'Outils dispersés',
-  unitedLabel: 'Réunis dans La Centrale',
-  uniteAction: 'Réunir dans La Centrale',
-  scatteredNote: 'Chacun de son côté.',
-  toolsLabel: 'Logiciels reliés',
+  platformNote: 'Vos règles. Vos données, chez vous.',
   proofs: [
     { id: 'acces', label: 'Vous décidez des accès' },
     { id: 'accord', label: 'Rien ne part sans votre accord' },
     { id: 'trace', label: 'Chaque action est tracée' },
     { id: 'hebergement', label: 'Hébergée en France ou sur vos serveurs' },
   ],
+};
+
+/**
+ * « Et avec vos logiciels actuels ? » (components/home/ConnectorStream.tsx). Les logos viennent du catalogue
+ * (lib/connectors-catalog.ts) : une ligne par famille, puis les outils que l’on branche au cas par cas. C’est la seule
+ * section de l’accueil qui nomme des logiciels (demande du 28/12/2026). « Votre IA » se lit en toutes lettres : les
+ * logos des assistants sont déjà dans le bandeau du haut de page.
+ */
+export const homeConnectors = {
+  rows: [
+    { id: 'comptabilite', label: 'Comptabilité', families: ['production-comptable'] },
+    { id: 'collecte-paie', label: 'Collecte et paie', families: ['collecte', 'paie'] },
+    { id: 'demarches', label: 'Démarches officielles', families: ['demarches'], href: '/connecteur-mcp/demarches-officielles/' },
+  ],
+  custom: { label: 'Et les vôtres', items: ['CRM', 'ERP', 'Logiciel métier', 'Outil interne', 'Base de données'] },
+  node: 'Connecteur Althoce',
+  ai: { title: 'Votre IA', text: 'Claude, ChatGPT, Copilot ou La\u00a0Centrale' },
+  points: ['Avec ou sans API', 'En ligne ou installé sur vos postes', 'Avec vos règles d’accès'],
+  more: { text: 'Le vôtre n’y est pas ?', link: 'Nous créons le connecteur sur mesure' },
+  brandNote: 'Les noms et logos cités appartiennent à leurs éditeurs. Althoce n’est affilié à aucun d’eux.',
 };
 
 /** Notre façon de travailler : valable pour un cabinet comme pour une entreprise. */

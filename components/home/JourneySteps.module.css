@@ -1,0 +1,183 @@
+/* « Votre parcours IA » (accueil) : un chemin de quatre étapes, puis l’étape choisie en grand. Mêmes codes que
+   /ia-souveraine/ : carte blanche à filet fin, coin arrondi en haut à droite, bleu nuit pour La Centrale.
+   Voir JourneySteps.tsx et JourneyPanels.tsx. */
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Le bloc porte le repère du bouton Pause, posé au bout du chemin. */
+.journey { position: relative; }
+
+/* Le chemin. La ligne part de chaque numéro vers le suivant, et se remplit jusqu’à l’étape affichée. */
+.path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 21px; scroll-margin-top: calc(var(--nav-bottom) + 21px); }
+.stop { --dot: 44px; position: relative; display: grid; justify-items: start; padding: 0 21px 13px 0; border: 0; background: none; color: #101318; font: inherit; text-align: left; cursor: pointer; }
+.stop::before, .stop::after { content: ''; position: absolute; top: 21px; left: var(--dot); right: 0; height: 2px; background: #cbdaf0; }
+.stop::after { background: #2563eb; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.stop[data-state="done"]::after { transform: none; }
+.stop:last-child::before, .stop:last-child::after { display: none; }
+/* Défilement automatique : la ligne se remplit jusqu’à l’étape suivante. */
+.journey[data-playing="true"] .stop[data-state="on"]::after { animation: step-fill var(--step-time) linear both; }
+@keyframes step-fill { from { transform: scaleX(0); } to { transform: none; } }
+.rotation { position: absolute; top: 0; right: 0; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 0 8px 13px; border: 0; background: none; color: #435c7c; font: inherit; font-size: 13px; line-height: 1.5; cursor: pointer; transition: color .15s ease; }
+.rotation:hover { color: #2459bd; }
+.number { position: relative; z-index: 1; display: grid; place-items: center; width: var(--dot); height: var(--dot); border: 2px solid #cbdaf0; border-radius: 50%; background: #fff; color: #44546a; font-size: 16px; font-weight: 650; line-height: 1; transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.verb { margin-top: 13px; font-size: 21px; font-weight: 650; letter-spacing: -.025em; line-height: 1.3; transition: color .2s ease; }
+.benefit { margin-top: 2px; color: #555d69; font-size: 15px; line-height: 1.6; }
+.stop:hover .number { border-color: #2563eb; color: #2459bd; }
+.stop:hover .verb { color: #2459bd; }
+.stop[data-state="done"] .number { border-color: #2563eb; color: #2459bd; }
+.stop[data-state="on"] .number { border-color: #2563eb; background: #2563eb; color: #fff; box-shadow: 0 0 0 5px #2563eb21; }
+.stop[data-state="on"] .verb { color: #2459bd; }
+
+/* L’étape choisie. Les quatre panneaux occupent la même case : la hauteur ne change pas. */
+.panels { display: grid; border: 1px solid #d5e2f4; border-radius: 12px 42px 12px 12px; background: #fff; box-shadow: 0 24px 60px -38px #14376466; overflow: hidden; }
+.panel { position: relative; grid-area: 1 / 1; display: grid; min-width: 0; transition: opacity .28s ease, visibility 0s linear 0s; }
+.panel[data-active="false"] { opacity: 0; visibility: hidden; transition: opacity .12s ease, visibility 0s linear .12s; }
+.panelGrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 377px; }
+.copy { display: flex; flex-direction: column; align-items: flex-start; padding: 55px 34px 89px 55px; }
+.journey .copy h3 { color: #101318; font-size: clamp(26px, 2.6vw, 34px); font-weight: 650; letter-spacing: -.035em; line-height: 1.2; }
+.journey .copy p { margin-top: 13px; font-size: 17px; line-height: 1.6; }
+.discover { display: inline-flex; align-items: center; gap: 13px; min-height: 48px; margin-top: 21px; padding: 8px 21px; border: 1px solid #b9cff2; border-radius: 999px; color: #2459bd; font-size: 14px; font-weight: 600; line-height: 1.5; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.discover:hover, .discover:focus-visible { border-color: #2459bd; background: #2459bd; color: #fff; }
+.advance { position: absolute; left: 55px; bottom: 34px; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0; border: 0; background: none; color: #44546a; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; cursor: pointer; transition: color .15s ease; }
+.advance svg { color: #2563eb; transition: transform .18s ease; }
+.advance:hover { color: #2459bd; }
+.advance:hover svg { transform: translateX(3px); }
+
+/* Illustrations : une scène par étape, sur un fond bleu très pâle. */
+.scene { display: grid; place-items: center; padding: 34px; background: linear-gradient(135deg, #f1f6fe, #e3edfc); }
+.sceneFinal { background: linear-gradient(140deg, #0d1f3a, #173e88); }
+.scene p, .scene ul, .scene ol { margin: 0; padding: 0; list-style: none; }
+.scene > div { width: min(100%, 440px); }
+.sheet { padding: 21px; border: 1px solid #dbe6f6; border-radius: 13px; background: #fff; box-shadow: 0 18px 40px -30px #14376480; }
+.icon { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; background: #e5edfa; color: #2459bd; }
+.iconFull { background: #2563eb; color: #fff; }
+.journey .sheetHead, .journey .request, .journey .approval { display: flex; align-items: center; gap: 13px; color: #101318; font-size: 16px; font-weight: 650; letter-spacing: -.015em; line-height: 1.4; }
+.sheetHead small { margin-left: auto; color: #6b7280; font-size: 13px; font-weight: 500; letter-spacing: 0; }
+
+.priorities { display: grid; gap: 21px; }
+.scene .priorities { margin-top: 21px; }
+.priorities li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 13px; }
+.priorityName { color: #283b57; font-size: 15px; font-weight: 550; line-height: 1.4; }
+.status { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: #eef2f8; color: #44546a; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.status[data-tone="go"] { background: #2563eb; color: #fff; }
+.status[data-tone="care"] { background: #fdf1e0; color: #85520c; }
+.gain { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: #eaf0f9; overflow: hidden; }
+.gain span { display: block; height: 100%; border-radius: inherit; background: #9dbcf2; }
+.priorities li:first-child .gain span { background: #2563eb; }
+
+.toolGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.toolGrid li { position: relative; display: grid; justify-items: center; gap: 8px; padding: 21px 5px 13px; border: 1px solid #dbe6f6; border-radius: 13px; background: #fff; color: #283b57; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.toolGrid li::after { content: ''; position: absolute; top: 100%; left: 50%; width: 2px; height: 21px; margin-left: -1px; background: #a9c1ea; }
+.toolGrid img { width: 30px; height: 30px; object-fit: contain; }
+.tools .sheet { margin-top: 21px; }
+.checks { display: grid; gap: 8px; }
+.scene .checks { margin-top: 13px; padding-left: calc(34px + 13px); }
+.checks li { display: flex; align-items: center; gap: 8px; color: #44546a; font-size: 15px; line-height: 1.5; }
+.checks svg { flex-shrink: 0; color: #2563eb; }
+
+.run { display: grid; }
+.scene .request, .scene .approval { padding: 13px 21px; border: 1px solid #dbe6f6; border-radius: 13px; background: #fff; }
+.run .sheet { position: relative; margin-block: 21px; }
+.run .sheet::before, .run .sheet::after { content: ''; position: absolute; left: 37px; width: 2px; height: 21px; background: #a9c1ea; }
+.run .sheet::before { bottom: 100%; }
+.run .sheet::after { top: 100%; }
+.approve { margin-left: auto; padding: 5px 13px; border-radius: 999px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+
+/* Étape 4 : l’environnement du client en pointillés, la fenêtre de La Centrale à l’intérieur. Couleurs des agents : celles
+   du film de /ia-souveraine/. */
+.environment { padding: 13px 13px 13px; border: 1px dashed #a0bde38c; border-radius: 21px; background: #ffffff0d; }
+.journey .environmentHead { display: flex; align-items: center; gap: 8px; padding: 0 8px; color: #cfe0fb; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.environmentHead svg { flex-shrink: 0; color: #a7c4fb; }
+.window { margin-top: 13px; padding: 13px 21px 21px; border-radius: 13px; background: #fff; box-shadow: 0 21px 44px -21px #040c1c99; }
+.journey .windowHead { display: flex; align-items: center; gap: 8px; color: #101318; font-size: 16px; font-weight: 650; letter-spacing: -.02em; line-height: 1.4; }
+.windowHead small { color: #6b7280; font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.logo { display: grid; place-items: center; width: 30px; height: 30px; margin-right: 3px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #173e88); }
+.agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.scene .agents { margin-top: 13px; }
+.agents li { display: flex; align-items: center; gap: 8px; padding: 5px; border: 1px solid #e1e9f5; border-radius: 8px; background: #fff; box-shadow: 0 5px 13px -8px #14376459; color: #101318; font-size: 15px; font-weight: 600; letter-spacing: -.015em; line-height: 1.4; white-space: nowrap; }
+.agentIcon { display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; background: var(--agent); color: #fff; }
+.window [data-agent="collecte"] { --agent: #2563eb; }
+.window [data-agent="relation"] { --agent: #7c3aed; }
+.window [data-agent="analyse"] { --agent: #0e8f6e; }
+.window [data-agent="prospection"] { --agent: #c96a06; }
+.window [data-agent="equipe"] { --agent: #101318; }
+.log { display: grid; gap: 5px; }
+.scene .log { margin-top: 13px; padding-top: 13px; border-top: 1px solid #e1e9f5; }
+.log li { display: flex; align-items: baseline; gap: 13px; color: #44546a; font-size: 14px; line-height: 1.6; }
+.log time { flex-shrink: 0; color: #6b7280; font-size: 13px; font-variant-numeric: tabular-nums; }
+.log strong { color: var(--agent); font-weight: 600; }
+
+/* Mise en scène : quand une étape s’ouvre, son illustration se compose une fois, dans l’ordre où les choses se passent.
+   La première étape s’affiche d’emblée ; rien ne tourne en boucle. */
+.journey[data-moved="true"] .panel[data-active="true"] :is(.toolGrid li, .checks li, .request, .approval, .log li) { animation: step-rise .34s cubic-bezier(.22, 1, .36, 1) calc(var(--at) * 90ms + 120ms) backwards; }
+.journey[data-moved="true"] .panel[data-active="true"] .agents li { animation: step-join .55s cubic-bezier(.22, 1, .36, 1) calc(var(--at) * 90ms + 120ms) backwards; }
+.journey[data-moved="true"] .panel[data-active="true"] .gain span { transform-origin: left; animation: step-fill .7s cubic-bezier(.22, 1, .36, 1) calc(var(--at) * 90ms + 120ms) backwards; }
+@keyframes step-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes step-join { from { opacity: 0; transform: translate(var(--from, -34px), -8px); } }
+.agents li:nth-child(even) { --from: 34px; }
+
+/* Ce qui accompagne les quatre étapes : une bande sous le chemin, sans cartes. */
+.always { display: grid; grid-template-columns: auto repeat(2, minmax(0, 1fr)); align-items: center; gap: 34px; margin-top: 21px; padding: 21px 34px; border: 1px solid #d5e2f4; border-radius: 12px; background: #ffffffb3; }
+.always .alwaysLabel { padding-right: 34px; border-right: 1px solid #d5e2f4; color: #2459bd; font-size: 15px; font-weight: 600; line-height: 2.8; white-space: nowrap; }
+.always a { display: flex; align-items: center; gap: 13px; min-width: 0; color: #101318; }
+.alwaysIcon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px; background: #e0eafb; color: #2459bd; }
+.alwaysCopy { display: block; min-width: 0; }
+.always .alwaysCopy h3 { font-size: 19px; line-height: 1.35; transition: color .15s ease; }
+.always .alwaysCopy p { margin-top: 2px; font-size: 14px; line-height: 1.6; }
+.alwaysArrow { flex-shrink: 0; margin-left: auto; color: #2459bd; transition: transform .18s ease; }
+.always a:hover h3, .always a:focus-visible h3 { color: #2459bd; }
+.always a:hover .alwaysArrow { transform: translate(2px, -2px); }
+.always + .note { margin-top: 21px; font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 1100px) {
+  .copy { padding: 34px 21px 89px 34px; }
+  .advance { left: 34px; }
+  .scene { padding: 21px; }
+  .always { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 34px; padding: 21px; }
+  .always .alwaysLabel { grid-column: 1 / -1; padding: 0; border: 0; line-height: 1.5; }
+}
+@media (max-width: 800px) {
+  .rotation span { display: none; }
+  .rotation { width: 34px; padding: 0; }
+  .panelGrid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0; }
+  .copy { padding: 34px 34px 21px; }
+  .scene { padding: 34px 34px 34px; }
+  .panel { grid-template-rows: 1fr auto; }
+  .advance { position: static; justify-content: center; min-height: 55px; border-top: 1px solid #e1e9f5; }
+}
+@media (max-width: 640px) {
+  .stop { --dot: 34px; padding: 0 0 5px; }
+  .stop::before, .stop::after { top: 16px; }
+  .rotation { min-height: 34px; }
+  .number { font-size: 14px; }
+  .verb { margin-top: 8px; font-size: clamp(12px, 3.5vw, 16px); letter-spacing: -.03em; }
+  .benefit { display: none; }
+  .copy { padding: 21px 21px 21px; }
+  .journey .copy p { font-size: 16px; }
+  .scene { padding: 21px; }
+  .sheet { padding: 13px; }
+  .sheetHead small { display: none; }
+  .scene .checks { padding-left: 0; }
+  .toolGrid { gap: 8px; }
+  .toolGrid li { padding: 13px 3px 8px; font-size: 12px; }
+  .scene .request, .scene .approval { padding: 13px; }
+  .run .sheet::before, .run .sheet::after { left: 29px; }
+  .environment { padding: 8px; }
+  .journey .environmentHead { padding: 5px 5px 0; }
+  .window { margin-top: 8px; padding: 13px; }
+  .agents { grid-template-columns: auto auto; justify-content: space-between; gap: 13px; }
+  .agents li { gap: 5px; padding: 0; border: 0; box-shadow: none; font-size: 14px; }
+  .agentIcon { width: 26px; height: 26px; }
+  .log li { gap: 8px; font-size: 13px; letter-spacing: -.015em; }
+  .log time { font-size: 12px; }
+  .always { grid-template-columns: minmax(0, 1fr); gap: 21px; }
+  .always .alwaysCopy h3 { font-size: 18px; }
+}
+/* Sans JavaScript : les quatre étapes, l’une sous l’autre. */
+@media (scripting: none) {
+  .panel, .panel[data-active="false"] { grid-area: auto; opacity: 1; visibility: visible; }
+  .advance, .rotation { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey :is(.panel, .stop) *, .journey .stop::after { animation: none !important; }
+  .stop::after, .number, .verb, .panel, .panel[data-active="false"], .discover, .advance svg, .alwaysArrow { transition: none; }
+}

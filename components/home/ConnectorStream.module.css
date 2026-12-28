@@ -1,0 +1,91 @@
+/* Les logiciels qui avancent vers le connecteur Althoce (accueil). Mêmes lignes, impulsions et nœud que le schéma de
+   /connecteur-mcp/. Voir ConnectorStream.tsx. */
+.stream { --row: 72px; border: 1px solid #d5e2f4; border-radius: 12px 42px 12px 12px; background: #fff; box-shadow: 0 24px 60px -38px #14376466; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 89px auto 55px 233px; align-items: center; padding: 34px 34px 34px 34px; }
+
+.rows { min-width: 0; }
+.row { display: grid; grid-template-columns: 144px minmax(0, 1fr); align-items: center; gap: 21px; height: var(--row); }
+.row + .row { border-top: 1px solid #edf1f7; }
+.stream .label { color: #44546a; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.label a { display: inline-flex; align-items: center; gap: 5px; color: inherit; }
+.label a:hover { color: #2459bd; text-decoration: underline; text-underline-offset: 4px; }
+.belt { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); }
+.track { display: flex; flex-shrink: 0; align-items: center; justify-content: space-around; gap: 34px; min-width: 100%; margin: 0; padding: 5px 34px 5px 0; list-style: none; animation: stream var(--duration) linear infinite reverse; }
+@keyframes stream { to { transform: translateX(-100%); } }
+.belt:hover .track, .belt:focus-within .track { animation-play-state: paused; }
+.track li { flex-shrink: 0; }
+.track a { display: block; border-radius: 5px; }
+.track img { display: block; width: auto; height: 28px; max-width: 128px; object-fit: contain; filter: brightness(0); opacity: .66; transition: opacity .2s ease; }
+.word { display: block; color: #2f3747; font-size: 17px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; opacity: .78; white-space: nowrap; transition: opacity .2s ease; }
+.track a:hover img, .track a:hover .word { opacity: 1; }
+.beltCustom .word { padding: 5px 13px; border: 1px dashed #a9c1ea; border-radius: 999px; color: #2459bd; font-size: 14px; font-weight: 600; letter-spacing: -.01em; opacity: 1; }
+
+.lines { width: 100%; height: calc(var(--row) * 4); }
+.rail { display: none; }
+.lines path, .rail path, .link path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.wire { stroke: #cbdaf0; stroke-width: 1.5; }
+.pulse { stroke: #2563eb; stroke-width: 2; stroke-dasharray: 14 150; animation: streamPulse 3.2s linear infinite; }
+@keyframes streamPulse { from { stroke-dashoffset: 164; } to { stroke-dashoffset: 0; } }
+.node { position: relative; display: grid; justify-items: center; }
+.plug { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 22px; background: linear-gradient(135deg, #2563eb, #173e88); color: #fff; box-shadow: 0 16px 34px -12px #2563eb99; }
+/* Sur deux lignes : une ligne du schéma passe juste à gauche du nœud. */
+.node strong { position: absolute; top: calc(100% + 8px); width: min-content; color: #1540b3; font-size: 14px; font-weight: 650; line-height: 1.4; text-align: center; }
+/* Du connecteur à l’IA : mêmes impulsions, plus rapprochées. */
+.link { width: 100%; height: 4px; }
+.link .wire { stroke: #a9c1ea; }
+.link .pulse { stroke-dasharray: 14 41; animation: link-pulse .8s linear infinite; }
+@keyframes link-pulse { from { stroke-dashoffset: 55; } to { stroke-dashoffset: 0; } }
+.ai { padding: 21px; border: 1px solid #c4d6f3; border-radius: 13px; background: #f3f7ff; }
+.aiIcon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #dce7fb; color: #2459bd; }
+.ai strong { display: block; margin-top: 13px; color: #101318; font-size: 19px; font-weight: 650; letter-spacing: -.025em; line-height: 1.3; }
+.stream .ai p { margin-top: 5px; font-size: 15px; line-height: 1.6; }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 13px 34px; padding: 21px 34px; border-top: 1px solid #e1e9f5; }
+.foot ul { display: flex; flex-wrap: wrap; gap: 8px 21px; margin: 0; padding: 0; list-style: none; }
+.foot li { display: flex; align-items: center; gap: 8px; color: #283b57; font-size: 15px; line-height: 1.6; }
+.foot svg { flex-shrink: 0; color: #2563eb; }
+.stream .foot p { font-size: 15px; }
+.foot a { color: #2459bd; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.foot a:hover { color: #163d8c; }
+
+@media (max-width: 1240px) {
+  .flow { grid-template-columns: minmax(0, 1fr) 55px auto 34px 200px; padding: 21px; }
+  .row { grid-template-columns: 100px minmax(0, 1fr); gap: 13px; }
+  .foot { padding: 21px; }
+}
+/* Tablette : le même schéma, le nom de chaque famille au-dessus de sa bande. */
+@media (max-width: 960px) {
+  .stream { --row: 89px; }
+  .flow { grid-template-columns: minmax(0, 1fr) 55px auto 34px 176px; }
+  .row { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 8px; }
+  .stream .label { line-height: 20px; }
+}
+/* Téléphone : un rail descend le long des logiciels jusqu’au connecteur, relié à l’IA sur la même ligne. Tout le trajet
+   tient sur un écran. La hauteur des rangées et du rail est celle de ConnectorStream.tsx (rail). */
+@media (max-width: 760px) {
+  .stream { border-radius: 10px 32px 10px 10px; }
+  .flow { grid-template-columns: minmax(0, 1fr) 34px 55px; grid-template-rows: calc(var(--row) * 4) 21px auto; align-items: start; }
+  .rows { grid-area: 1 / 1 / 2 / 4; padding-right: 34px; }
+  .lines { display: none; }
+  .rail { display: block; grid-area: 1 / 3 / 3 / 4; justify-self: end; }
+  .belt { height: 34px; }
+  .track { gap: 21px; padding-right: 21px; }
+  .track img { height: 24px; max-width: 110px; }
+  .word { font-size: 15px; }
+  .node { grid-area: 3 / 3 / 4 / 4; justify-items: end; }
+  .plug { width: 55px; height: 55px; border-radius: 13px; }
+  .plug svg { width: 22px; height: 22px; }
+  .node strong { position: static; margin-top: 8px; margin-left: -34px; text-align: right; }
+  /* Le courant repart vers la gauche. */
+  .link { grid-area: 3 / 2 / 4 / 3; position: relative; top: 26px; transform: scaleX(-1); }
+  .ai { grid-area: 3 / 1 / 4 / 2; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 13px; padding: 8px 13px 13px 8px; }
+  .aiIcon { width: 38px; height: 38px; border-radius: 8px; }
+  .ai strong { margin-top: 0; font-size: 17px; }
+  .stream .ai p { grid-column: 1 / -1; margin: 0; padding-left: 5px; font-size: 14px; }
+}
+/* Animations réduites : les bandes s’arrêtent et se parcourent au doigt ou au clavier. */
+@media (prefers-reduced-motion: reduce) {
+  .belt { overflow-x: auto; scrollbar-width: none; }
+  .track { animation: none; }
+  .track[aria-hidden="true"], .pulse { display: none; }
+}
