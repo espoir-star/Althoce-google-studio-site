@@ -123,4 +123,4 @@ ordinateur, tablette et téléphone.
 - [x] Étape 2 : formations (en production le 28 décembre 2026, PR 66)
 - [x] Étape 3 : métiers (28 décembre 2026, branche `feat/adn-pages-metiers`, à valider avant la mise en production)
 - [x] Étape 4 : secteurs (28 décembre 2026, branche `feat/adn-pages-secteurs`, à valider avant la mise en production)
-- [ ] Étape 5 : villes « conseil IA »
+- [x] Étape 5 : villes « conseil IA » (28 décembre 2026, branche `feat/adn-pages-villes`, à valider avant la mise en production)
