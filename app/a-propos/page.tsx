@@ -60,7 +60,7 @@ export default function AProposPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <AProposPageClient />
-      <Footer showCta={true} positioning="cabinet" />
+      <Footer showCta={false} positioning="cabinet" />
     </>
   );
 }
