@@ -1,236 +1,95 @@
-import { PreAuditLink } from '@/components/PreAuditLink';
-import Image from "next/image";
-import {
-  ArrowUpRight,
-  ShieldCheck,
-  Megaphone,
-  Handshake,
-  Headphones,
-  Phone,
-  Users,
-  ReceiptText,
-  Settings2,
-  Scale,
-  ShoppingBag,
-} from "lucide-react";
-import { FaqSection, PreAuditCTA } from "../brand/Sections";
-import ResourceSection from "../resources/ResourceSection";
-import WorkflowExamples from "../expertise/WorkflowExamples";
-import RelatedExpertise from "../expertise/RelatedExpertise";
-import { metierGuideSlugs } from "@/lib/resources";
-import { sectorStories } from "@/lib/sectors-content";
-import { metierStories, type MetierStory } from "@/lib/metiers-content";
-import { professionalMetierNavigation } from '@/lib/solutions-navigation';
-import b from "../brand/Brand.module.css";
-import s from "../expertise/Expertise.module.css";
-const cases: Record<string, { slug: string; label: string }> = {
-  marketing: {
-    slug: "saas-b2b-agent-ia-marketing",
-    label: "Cas client : marketing B2B",
-  },
-  commercial: {
-    slug: "negoce-vins-bordelais-agent-ia-sdr",
-    label: "Cas client : prospection dans le négoce",
-  },
-  operations: {
-    slug: "distributeur-b2b-agent-ia-ops",
-    label: "Cas client : administration des ventes",
-  },
-  juridique: {
-    slug: "eti-agroalimentaire-agent-ia-juridique",
-    label: "Cas client : revue juridique en entreprise",
-  },
-  achats: {
-    slug: "eti-industrielle-agent-ia-achats",
-    label: "Cas client : achats industriels",
-  },
-  "service-client": {
-    slug: "saas-b2b-agent-ia-service-client",
-    label: "Cas client : support client B2B",
-  },
-  telephonique: {
-    slug: "cabinet-avocats-agent-ia-telephonique",
-    label: "Cas client : accueil d’un cabinet d’avocats",
-  },
-};
-const icons: Record<string, typeof Megaphone> = {
-  marketing: Megaphone,
-  commercial: Handshake,
-  "service-client": Headphones,
-  telephonique: Phone,
-  rh: Users,
-  finance: ReceiptText,
-  operations: Settings2,
-  juridique: Scale,
-  achats: ShoppingBag,
-};
-export function MetierDirectory({ current }: { current?: string }) {
-  return (
-    <nav className={s.directory} aria-label="Usages IA par métier">
-      {professionalMetierNavigation.map(x => <a key={x.href} href={x.href} className={s.sectorCard}>
-        <ReceiptText size={24} strokeWidth={1.5} aria-hidden="true" />
-        <h3>{x.label}</h3><p>{x.description}</p>
-        <span className={s.cardBottom}>Voir les usages<ArrowUpRight size={18} aria-hidden="true" /></span>
-      </a>)}
-      {metierStories
-        .filter((x) => x.slug !== current)
-        .map((x) => {
-          const Icon = icons[x.slug];
-          return (
-            <a
-              key={x.slug}
-              href={`/agent-ia/${x.slug}/`}
-              className={s.sectorCard}
-            >
-              <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
-              <h3>{x.dossier.label}</h3>
-              <p>{x.dossier.focus}</p>
-              <span className={s.cardBottom}>
-                Voir les usages
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </span>
-            </a>
-          );
-        })}
-    </nav>
-  );
-}
+import { Fragment } from 'react';
+import Image from 'next/image';
+import { ArrowDown, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import CaseResults from '@/components/story/CaseResults';
+import CentraleStory from '@/components/story/CentraleStory';
+import Demo from '@/components/story/Demo';
+import JourneyStrip from '@/components/story/JourneyStrip';
+import Relay from '@/components/story/Relay';
+import Scene from '@/components/story/Scene';
+import { InlineLinks, LinkRows, Question, Section, SectionHeading, StoryHero, TwoTone } from '@/components/story/Story';
+import { centraleMetierContexts } from '@/lib/centrale-links';
+import { metierPages } from '@/lib/metier-pages';
+import { type MetierStory } from '@/lib/metiers-content';
+import { metierGuideSlugs } from '@/lib/resources';
+import { sectorSummaries } from '@/lib/sector-summaries';
+import { sectorStories } from '@/lib/sectors-content';
+import { metierNavigation } from '@/lib/solutions-navigation';
+import { nb } from '@/lib/typo';
+import { FaqSection, PreAuditCTA } from '../brand/Sections';
+import GuideShelf from '../resources/GuideShelf';
+import st from '../story/Story.module.css';
+import s from './Metiers.module.css';
+
+/** Une phrase par ligne, tant que la largeur le permet. */
+const sentences = (text: string) => text.split(/(?<=\.) /).map((part, i) => <Fragment key={part}>{i > 0 && ' '}<span className={s.sentence}>{nb(part)}</span></Fragment>);
+
+// Page d’un métier : l’agent au travail d’abord, puis les tâches qu’il prépare et ce que l’équipe valide, l’installation,
+// un cas client et la suite. Mise en scène : lib/metier-pages.ts ; textes : lib/metier-dossiers.ts ; règles :
+// docs/plan-adn-pages-2026-12.md.
 export default function MetierPage({ story: d }: { story: MetierStory }) {
   const f = d.dossier;
-  const related = f.sectors.flatMap((slug) => {
-    const sector = sectorStories.find((x) => x.slug === slug);
-    return sector
-      ? [{ label: sector.name, href: `/secteurs/${slug}/`, text: "" }]
-      : [];
-  });
-  const reading = [
-    ...(cases[d.slug]
-      ? [
-          {
-            label: cases[d.slug].label,
-            href: `/cas-clients/${cases[d.slug].slug}/`,
-            text: "",
-          },
-        ]
-      : []),
-    ...(d.slug === "finance"
-      ? [
-          {
-            label: "IA pour votre direction financière",
-            href: "/secteurs/finance/",
-            text: "",
-          },
-        ]
-      : []),
-    ...(d.slug === "finance" ? [] : related),
-  ];
-  return (
-    <main className={b.page}>
-      <section className={s.hero}>
-        <div className={`${b.container} ${s.heroGrid}`}>
-          <div>
-            <nav className={b.breadcrumb} aria-label="Fil d’Ariane">
-              <a href="/">Accueil</a>
-              <span>/</span>
-              <a href="/agent-ia/">Usages IA par métier</a>
-              <span>/</span>
-              <span aria-current="page">{f.label}</span>
-            </nav>
-            <h1>
-              {d.name} sur mesure.<span>{f.headline}</span>
-            </h1>
-            <p className={b.lead}>{d.intro}</p>
-            <div className={s.actions}>
-              <PreAuditLink placement="hero" className={b.primary}>
-                Parlons de votre projet
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </PreAuditLink>
-            </div>
-          </div>
-          <div className={s.photo}>
-            <Image
-              src={`/images/services/${d.image}.webp`}
-              alt={`Équipe au travail, pour illustrer les usages IA en ${f.label.toLowerCase()}.`}
-              fill
-              priority
-              sizes="(max-width:800px) 90vw, 46vw"
-            />
-          </div>
+  const page = metierPages[d.slug];
+  const guides = metierGuideSlugs[d.slug];
+  const centraleContext = centraleMetierContexts[d.slug];
+  const sectors = f.sectors.map(slug => sectorStories.find(item => item.slug === slug)!).map(item => ({ title: item.name, text: sectorSummaries[item.slug], href: `/secteurs/${item.slug}/` }));
+  // Une section sur deux est posée sur le bleu pâle, quelles que soient les sections présentes.
+  let count = 0;
+  const tone = () => (count++ % 2 ? st.soft : '');
+
+  return <main className={st.story}>
+    <StoryHero
+      id="metier-title" crumbs={[{ label: 'Usages IA par métier', href: '/agent-ia/' }, { label: f.label }]}
+      title={<>{d.name} sur mesure. <span className={`${st.accent} ${s.headline}`}>{sentences(f.headline)}</span></>} lead={d.intro}
+      photo={{ src: `/images/services/${d.image}.webp`, ...page.photo }} cta="Parlons de votre projet"
+      secondary={<a className={st.secondary} href="#exemple">Voir l’agent au travail<ArrowDown size={17} aria-hidden="true" /></a>}
+    ><JourneyStrip step="automatiser" path={`/agent-ia/${d.slug}/`} /></StoryHero>
+
+    <Section id="exemple" titleId="exemple-title" className={tone()}>
+      <SectionHeading id="exemple-title" question="À quoi cela ressemble ?" title={page.demo.title}><p>Un exemple pour vous projeter. Nous construisons votre agent à partir de vos outils et de vos règles.</p></SectionHeading>
+      <Demo moments={page.demo.moments}><Scene blocks={page.demo.blocks} /></Demo>
+    </Section>
+
+    <Section id="agents" titleId="agents-title" className={tone()}>
+      <SectionHeading id="agents-title" question="Et pour vos autres tâches ?" title="Ce que votre agent|peut prendre en charge."><p>Nous adaptons ces exemples à vos outils et aux tâches de votre équipe.</p></SectionHeading>
+      <Relay id={`scenarios-${d.slug}`} items={f.scenarios} icons={page.uses} />
+      <p className={s.guard}><ShieldCheck size={20} strokeWidth={1.75} aria-hidden="true" /><span>{nb(f.guard)}</span></p>
+    </Section>
+
+    <Section titleId="installation-title" className={tone()}>
+      <div className={s.setup}>
+        <div className={s.team}><Image src={page.team.src} alt={page.team.alt} fill sizes="(max-width: 900px) calc(100vw - 42px), 44vw" /></div>
+        <div>
+          <Question>Comment l’installons-nous ?</Question>
+          <h2 id="installation-title"><TwoTone text="Installé avec vous.|Adopté par votre équipe." /></h2>
+          <div className={s.steps}><LinkRows single items={[
+            { title: 'Dans vos outils', text: f.setup, href: page.toolsHref },
+            { title: 'Avec la formation nécessaire', text: f.training, href: '/services/formation-ia/' },
+            { title: 'Avec un suivi après l’installation', text: 'Nous testons l’agent avec votre équipe, documentons son utilisation et organisons les ajustements au fil des retours.', href: '/services/pilotage-ia/' },
+          ]} /></div>
         </div>
-      </section>
-      <section className={`${b.section} ${s.soft}`} id="agents">
-        <div className={b.container}>
-          <div className={s.heading}>
-            <h2>Ce que votre agent peut prendre en charge.</h2>
-            <p>
-              Nous adaptons ces exemples à vos outils et aux tâches de votre
-              équipe.
-            </p>
-          </div>
-          <WorkflowExamples items={f.scenarios} id={`scenarios-${d.slug}`} />
-        </div>
-      </section>
-      {metierGuideSlugs[d.slug] && (
-        <ResourceSection
-          slugs={metierGuideSlugs[d.slug]}
-          id={`guides-${d.slug}`}
-          title="Un guide pour commencer."
-          description="Des exemples à explorer avec votre équipe."
-        />
-      )}
-      <section className={b.section}>
-        <div className={`${b.container} ${s.split}`}>
-          <div className={`${s.photo} ${s.photoWide}`}>
-            <Image
-              src="/images/home/atelier-equipes.webp"
-              alt="Des collaborateurs pratiquent ensemble pendant une formation IA."
-              fill
-              sizes="(max-width:800px) 90vw, 46vw"
-            />
-          </div>
-          <div>
-            <h2>Installé avec vous. Adopté par votre équipe.</h2>
-            <div className={s.projectSteps}>
-              <div>
-                <h3>Dans vos outils</h3>
-                <p>{f.setup}</p>
-              </div>
-              <div>
-                <h3>Avec la formation nécessaire</h3>
-                <p>{f.training}</p>
-              </div>
-              <div>
-                <h3>Avec un suivi après l’installation</h3>
-                <p>
-                  Nous testons l’agent avec votre équipe, documentons son
-                  utilisation et organisons les ajustements au fil des retours.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className={b.container}>
-          <p className={s.assurance}>
-            <ShieldCheck size={20} aria-hidden="true" />
-            <span>{f.guard}</span>
-          </p>
-        </div>
-      </section>
-      <FaqSection
-        id="faq"
-        title="Avant de démarrer."
-        description="Vos questions sur l’installation et l’utilisation."
-        items={d.faq}
-        showContactLink={false}
-      />
-      <PreAuditCTA
-        id="footer-pre-audit"
-        title={f.cta}
-        description="Décrivez-nous une tâche, les outils que vous utilisez et ce que vous aimeriez simplifier. Nous vous aidons à choisir un premier usage utile."
-      />
-      <div className={b.container}>
-        <RelatedExpertise links={reading} />
       </div>
-    </main>
-  );
+    </Section>
+
+    {page.caseMetier && <Section titleId="case-title" className={tone()}>
+      <SectionHeading id="case-title" question="Et chez un client ?" title="Un projet réel,|avant et après."><a className={st.textLink} href="/cas-clients/">Voir tous nos cas clients<ArrowUpRight size={18} aria-hidden="true" /></a></SectionHeading>
+      <CaseResults metier={page.caseMetier} summary={page.caseSummary} />
+    </Section>}
+
+    {centraleContext && <CentraleStory context={centraleContext} question="Et pour réunir vos agents ?" className={tone()} />}
+
+    {guides && <GuideShelf id={`guides-${d.slug}`} slugs={guides} title={guides.length > 1 ? 'Des guides|pour commencer.' : 'Un guide|pour commencer.'} text="Des exemples à explorer avec votre équipe." className={tone()} />}
+
+    <Section titleId="secteurs-title" className={tone()}>
+      <SectionHeading id="secteurs-title" question="Et dans votre secteur ?" title="Le même métier,|avec vos règles."><p>Les données, les accès et les validations changent d’une activité à l’autre. Voici comment nous les prenons en compte.</p></SectionHeading>
+      <LinkRows items={[...sectors, { title: 'Tous les secteurs', text: 'Formations et agents IA, activité par activité.', href: '/secteurs/' }]} />
+      <InlineLinks name="Autres usages IA par métier" label={<a href="/agent-ia/">Autres métiers</a>} items={metierNavigation.filter(item => item.href !== `/agent-ia/${d.slug}/`).map(item => ({ title: item.label, href: item.href }))} />
+    </Section>
+
+    <FaqSection
+      id="faq" className={tone()} description="Sur l’installation et l’utilisation de votre agent." items={d.faq} showContactLink={false}
+      heading={<><Question>Encore une question ?</Question><h2 id="faq-title"><TwoTone text="Vos questions,|avant de démarrer." /></h2></>}
+    />
+    <PreAuditCTA id="footer-pre-audit" title={nb(f.cta)} description="Décrivez-nous une tâche, les outils que vous utilisez et ce que vous aimeriez simplifier. Nous vous aidons à choisir un premier usage utile." />
+  </main>;
 }

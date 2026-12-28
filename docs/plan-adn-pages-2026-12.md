@@ -2,8 +2,10 @@
 
 Demande d’Espoir du 28 décembre 2026, après la mise en production du nouvel
 accueil : appliquer la même identité aux pages principales, « page par page »,
-dans cet ordre : services, formations, métiers, secteurs. Chaque étape a sa
-branche et sa PR, une prévisualisation, puis son accord avant la production.
+dans cet ordre : services, formations, métiers, secteurs. Le même jour, en
+validant les formations, il a ajouté les pages villes « conseil IA ». Chaque
+étape a sa branche et sa PR, une prévisualisation, puis son accord avant la
+production.
 
 Références : `docs/positionnement-2026-12.md` (textes et fil rouge) et
 `CLAUDE.md` (espacements).
@@ -43,7 +45,7 @@ ancres et liens internes déjà présents. Les données structurées restent fid
 | Métiers | 10 | `MetierPage`, `AgentIAHubPageClient` | Trois cartes de texte, une photo d’atelier commune à neuf pages. Aucune démonstration de l’agent au travail. |
 | Secteurs | 14 | `SectorPage` | Page longue en cartes, exemples en texte seul, pas de lien vers le parcours. « Expert-comptable » mérite la page la plus soignée. |
 
-## Les quatre étapes
+## Les cinq étapes
 
 ### Étape 1 : services (9 pages)
 
@@ -75,6 +77,12 @@ commun (`components/story/`), réutilisé ensuite partout.
   client, Achats, Accueil téléphonique.
 - Une démonstration de l’agent au travail par métier, à partir des exemples déjà
   écrits (`lib/metier-dossiers.ts`), et le cas client correspondant.
+- Les trois tâches de chaque métier en deux colonnes : ce que l’agent prépare,
+  ce que l’équipe valide.
+- Pas de cas client sur la page RH : le dossier recrutement attend une revue
+  juridique, et la page promet qu’aucun agent ne classe les personnes.
+- Mise en scène dans `lib/metier-pages.ts`, démonstrations rendues par
+  `components/story/Scene.tsx`.
 
 ### Étape 4 : secteurs (14 pages)
 
@@ -84,10 +92,16 @@ commun (`components/story/`), réutilisé ensuite partout.
   catalogue, le cadre des données propre au secteur, les exemples d’agents
   montrés plutôt que listés.
 
+### Étape 5 : villes « conseil IA » (20 pages)
+
+- `/agences/` et les 19 pages « Agence IA » par ville : un seul gabarit, avec ce
+  qui est propre à chaque ville mis en avant, sur le modèle des villes de
+  formation.
+
 ### Ensuite, à décider avec Espoir
 
-Pages « Agence IA » par ville (19), cas clients (10), À propos, La Centrale et
-connecteurs (déjà proches de l’accueil), texte commun `brand`, menu.
+Cas clients (10), À propos, La Centrale et connecteurs (déjà proches de
+l’accueil), texte commun `brand`, menu.
 
 ## Contrôles à chaque étape
 
@@ -99,6 +113,7 @@ ordinateur, tablette et téléphone.
 ## Avancement
 
 - [x] Étape 1 : services (en production le 28 décembre 2026, PR 65)
-- [x] Étape 2 : formations (28 décembre 2026, branche `feat/adn-pages-formations`, à valider avant la mise en production)
-- [ ] Étape 3 : métiers
+- [x] Étape 2 : formations (en production le 28 décembre 2026, PR 66)
+- [x] Étape 3 : métiers (28 décembre 2026, branche `feat/adn-pages-metiers`, à valider avant la mise en production)
 - [ ] Étape 4 : secteurs
+- [ ] Étape 5 : villes « conseil IA »

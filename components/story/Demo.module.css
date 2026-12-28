@@ -43,6 +43,7 @@
 .never { margin-top: 8px !important; padding-top: 13px !important; border-top: 1px solid #eef2f8; }
 .chips > li:first-child:is([data-label]) { border: 0; padding-inline: 0 3px; color: #283b57; font-weight: 600; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.buttons[data-after] { margin-top: 13px; }
 .button { padding: 5px 13px; border: 1px solid #2563eb; border-radius: 999px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
 .buttonLight { border-color: #cddbef; background: #fff; color: #44546a; }
 .head > .button { margin-left: auto; }

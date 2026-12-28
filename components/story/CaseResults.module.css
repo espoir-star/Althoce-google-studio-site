@@ -1,0 +1,43 @@
+/* Un cas client en avant / après. Même cadre et mêmes bleus que la carte de l’accueil (CaseStudyCarousel.module.css). */
+.card { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); overflow: hidden; border: 1px solid #d5e2f4; border-radius: 13px 42px 13px 13px; background: #fff; box-shadow: 0 24px 60px -38px #14376466; }
+.results { display: flex; flex-direction: column; justify-content: center; padding: 34px 55px; }
+.card .period { color: #2459bd; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.results table { width: 100%; margin-top: 13px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.results thead th { padding: 0 0 8px; color: #596a82; font-size: 13px; font-weight: 500; line-height: 1.5; text-align: left; }
+.results tbody tr { border-top: 1px solid #e1e7ef; }
+.results tbody th { padding: 21px 21px 21px 0; color: #283b57; font-size: 15px; font-weight: 500; line-height: 1.5; text-align: left; }
+.results td { padding: 21px 0; color: #596a82; font-size: 17px; line-height: 1.4; white-space: nowrap; }
+.results td + td { padding-left: 34px; }
+.results td:last-child svg { display: inline-block; margin-right: 8px; color: #7fa3e0; vertical-align: 1px; }
+.results strong { color: #2459bd; font-size: 26px; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
+.results thead th:last-child { padding-left: 55px; }
+.story { display: flex; flex-direction: column; padding: 34px 34px 21px; background: #173d72; }
+.card .client { color: #c8d9f2; font-size: 14px; line-height: 1.5; }
+.card .story h3 { margin-top: 13px; color: #fff; font-size: clamp(24px, 2.2vw, 29px); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
+.card .summary { margin-top: 13px; color: #e4edfb; font-size: 15px; line-height: 1.65; }
+.card .origin { margin: 13px 0 21px; color: #c8d9f2; font-size: 13px; line-height: 1.5; }
+.link { display: flex; align-items: center; justify-content: space-between; gap: 13px; margin-top: auto; padding-top: 13px; border-top: 1px solid #ffffff38; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; }
+/* Toute la carte ouvre le projet ; le lien garde un intitulé court. */
+.link::after { content: ''; position: absolute; inset: 0; }
+.link span { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #ffffff55; border-radius: 50%; transition: background-color .2s ease, color .2s ease; }
+.card:hover .link span { background: #fff; color: #173d72; }
+.card .link:focus-visible { outline: 0; }
+.card:focus-within { outline: 3px solid #2563eb; outline-offset: 5px; }
+
+@media (max-width: 1100px) {
+  .results { padding: 34px; }
+  .results tbody th { padding-right: 13px; }
+}
+@media (max-width: 900px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .results { padding: 21px; }
+  .results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .results table, .results tbody { display: block; }
+  .results tbody tr { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 3px 13px; padding-block: 13px; }
+  .results tbody th { grid-column: 1 / -1; padding: 0; }
+  .results td { padding: 0; }
+  .results td + td { padding-left: 0; }
+  .story { padding: 21px; }
+}
