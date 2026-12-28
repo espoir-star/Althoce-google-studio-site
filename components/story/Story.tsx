@@ -18,9 +18,11 @@ export function Question({ children }: { children: ReactNode }) {
  * Titre en deux tons. « Noir|bleu » fixe la coupure ; sinon la dernière phrase passe en bleu. Une phrase unique reste
  * noire.
  */
+/** « faut-il » ne se coupe pas au trait d’union. */
+const keep = (text: string) => text.split(/(\S+-\S+)/).map((part, i) => i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{part}</span> : part);
 export function TwoTone({ text }: { text: string }) {
   const [, first, last] = text.match(/^([^|]+)\|(.+)$/) ?? text.match(/^(.+[.?!])\s+([^.?!]+[.?!])$/) ?? [];
-  return last ? <>{first}{' '}<span className={s.accent}>{last}</span></> : <>{text}</>;
+  return last ? <>{keep(first)}{' '}<span className={s.accent}>{keep(last)}</span></> : <>{keep(text)}</>;
 }
 
 export function Section({ id, titleId, className = '', children }: { id?: string; titleId: string; className?: string; children: ReactNode }) {

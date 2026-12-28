@@ -56,7 +56,7 @@
 .windowBar { display: flex; align-items: center; gap: 5px; padding: 13px 21px; border-bottom: 1px solid #e6edf7; }
 .windowBar i { width: 8px; height: 8px; border-radius: 50%; background: #cbdaf0; }
 .windowBar p { margin-left: 8px; color: #101318; font-size: 15px; font-weight: 650; letter-spacing: -.015em; line-height: 1.4; }
-.windowBody { padding: 8px 21px 13px !important; }
+.window .windowBody { padding: 8px 21px 13px !important; }
 
 /* Mise en scène : les blocs arrivent une fois, dans l’ordre des trois temps. */
 .demo[data-reveal="pending"] :is(.block, .number) { opacity: 0; }
@@ -84,7 +84,7 @@
   .block { padding: 13px; }
   .window { padding: 0; }
   .windowBar { padding: 13px; }
-  .windowBody { padding: 8px 13px 13px !important; }
+  .window .windowBody { padding: 8px 13px 13px !important; }
   .block:not(:last-child)::after { left: 29px; height: 13px; }
   .bubble:not(:last-child)::after { left: auto; right: 34px; }
   .body { padding-left: 0 !important; }

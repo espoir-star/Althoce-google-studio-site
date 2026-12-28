@@ -22,6 +22,8 @@ a.stop:hover .verb, a.stop:focus-visible .verb { color: #2459bd; }
   .badge { display: none; }
 }
 @media (max-width: 640px) {
+  /* Même écart entre les quatre verbes, le dernier calé à droite. */
+  .path { grid-template-columns: repeat(3, auto) max-content; }
   .stop { padding-right: 0; }
   .verb { font-size: clamp(12px, 3.5vw, 16px); letter-spacing: -.03em; }
   .benefit { display: none; }

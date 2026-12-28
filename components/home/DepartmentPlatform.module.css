@@ -22,11 +22,16 @@
   .platform { border-radius: 10px 32px 10px 10px; }
   .platform .bar, .platform .foot { padding: 13px; }
   .grid { gap: 8px; padding: 13px; }
-  .grid li { min-height: 0; padding: 13px 8px; justify-items: center; text-align: center; }
+  .grid li { min-height: 0; padding: 13px 3px; justify-items: center; text-align: center; }
   .grid strong { margin-top: 8px; font-size: 13px; letter-spacing: -.025em; line-height: 1.25; }
   .live, .task { display: none; }
   /* Écran étroit : une dispersion plus courte, pour ne rien rogner. */
   .platform[data-reveal="pending"] .grid li { transform: translate(calc(var(--x) * .25), calc(var(--y) * .25)) rotate(var(--r)); }
+}
+/* Très petits téléphones : « Accueil téléphonique » tient dans sa case. */
+@media (max-width: 360px) {
+  .grid { gap: 5px; padding: 8px; }
+  .grid strong { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .grid li, .live { transition: none; }
