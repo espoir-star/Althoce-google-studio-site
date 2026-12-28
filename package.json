@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test:spacing": "node scripts/spacing-scale.mjs",
     "test:security": "node scripts/test-security.mjs",
     "test:indexnow": "node scripts/test-indexnow.mjs",
     "indexnow": "node scripts/indexnow.mjs",

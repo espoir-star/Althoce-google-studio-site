@@ -22,7 +22,7 @@ interface FormationTimelineProps {
  */
 export default function FormationTimeline({ modules, accent = '#2563eb' }: FormationTimelineProps) {
   return (
-    <div style={{ position: 'relative', paddingLeft: 32 }}>
+    <div style={{ position: 'relative', paddingLeft: 34 }}>
       {/* Ligne verticale */}
       <div
         aria-hidden="true"
@@ -37,7 +37,7 @@ export default function FormationTimeline({ modules, accent = '#2563eb' }: Forma
         }}
       />
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 34 }}>
         {modules.map((mod, i) => (
           <div key={i} style={{ position: 'relative' }}>
             {/* Point de jalon */}
@@ -45,7 +45,7 @@ export default function FormationTimeline({ modules, accent = '#2563eb' }: Forma
               aria-hidden="true"
               style={{
                 position: 'absolute',
-                left: -32,
+                left: -34,
                 top: 4,
                 width: 16,
                 height: 16,
@@ -57,7 +57,7 @@ export default function FormationTimeline({ modules, accent = '#2563eb' }: Forma
             />
 
             {/* Horaire */}
-            <div style={{ fontSize: 14, fontWeight: 800, color: accent, marginBottom: 4, letterSpacing: '-.01em' }}>
+            <div style={{ fontSize: 14, fontWeight: 800, color: accent, marginBottom: 5, letterSpacing: '-.01em' }}>
               {mod.horaire}
             </div>
 
@@ -70,7 +70,7 @@ export default function FormationTimeline({ modules, accent = '#2563eb' }: Forma
             {mod.contenu.length > 0 && (
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {mod.contenu.map((point, j) => (
-                  <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 15, color: '#52525b', lineHeight: 1.65 }}>
+                  <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 15, color: '#52525b', lineHeight: 1.65 }}>
                     <span
                       aria-hidden="true"
                       style={{ flexShrink: 0, width: 5, height: 5, borderRadius: '50%', background: accent, marginTop: 8 }}
@@ -85,15 +85,15 @@ export default function FormationTimeline({ modules, accent = '#2563eb' }: Forma
             {mod.atelier && (
               <div
                 style={{
-                  marginTop: 14,
-                  padding: '14px 18px',
+                  marginTop: 13,
+                  padding: '13px 21px',
                   borderRadius: 12,
                   background: `${accent}08`,
                   border: `1px solid ${accent}22`,
                   borderLeft: `3px solid ${accent}`,
                 }}
               >
-                <p style={{ fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.08em', color: accent, marginBottom: 6 }}>
+                <p style={{ fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.08em', color: accent, marginBottom: 5 }}>
                   {mod.atelier.label}
                 </p>
                 <p style={{ fontSize: 14.5, color: '#3f3f46', lineHeight: 1.65, margin: 0 }}>

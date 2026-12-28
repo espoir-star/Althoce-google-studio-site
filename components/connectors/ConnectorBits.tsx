@@ -56,7 +56,7 @@ export type FlowItem = { key: string; className?: string; content: ReactNode };
  * une ligne repart vers chaque élément de droite, avec des impulsions animées. Géométrie partagée avec le CSS
  * par des variables (--flow-h, --in-h, --in-gap, --out-h, --out-gap). Utilisé par les connecteurs et La Centrale.
  */
-export function FlowDiagram({ inLabel, outLabel, inItems, outItems, node, nodeLabel, outRow = { h: 58, gap: 14 } }: { inLabel: ReactNode; outLabel: ReactNode; inItems: FlowItem[]; outItems: FlowItem[]; node: ReactNode; nodeLabel: ReactNode; outRow?: { h: number; gap: number } }) {
+export function FlowDiagram({ inLabel, outLabel, inItems, outItems, node, nodeLabel, outRow = { h: 58, gap: 13 } }: { inLabel: ReactNode; outLabel: ReactNode; inItems: FlowItem[]; outItems: FlowItem[]; node: ReactNode; nodeLabel: ReactNode; outRow?: { h: number; gap: number } }) {
   const IN = { h: 46, gap: 8, count: inItems.length };
   const OUT = { ...outRow, count: outItems.length };
   const span = (g: typeof IN) => g.count * g.h + (g.count - 1) * g.gap;

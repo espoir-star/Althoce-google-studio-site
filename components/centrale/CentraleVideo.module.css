@@ -9,7 +9,7 @@
 .controls button:focus-visible { outline: 3px solid #93b4ff; outline-offset: 2px; }
 .round { width: 38px; padding: 0; }
 .round svg { margin-left: 1px; }
-.sound { padding: 0 14px 0 12px; }
+.sound { padding: 0 13px 0 13px; }
 @media (max-width: 900px) { .heroVideo { max-width: 680px; width: 100%; margin-inline: auto; } }
-@media (max-width: 600px) { .frame { border-radius: 14px; } .controls { right: 10px; bottom: 10px; gap: 6px; } .controls button { height: 34px; font-size: 12px; } .round { width: 34px; } }
+@media (max-width: 600px) { .frame { border-radius: 14px; } .controls { right: 10px; bottom: 10px; gap: 5px; } .controls button { height: 34px; font-size: 12px; } .round { width: 34px; } }
 @media (prefers-reduced-motion: reduce) { .controls button { transition: none; } }

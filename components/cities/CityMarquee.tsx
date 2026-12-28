@@ -7,7 +7,7 @@ import b from '../brand/Brand.module.css';
 
 export default function CityMarquee({ cities }: { cities: { slug: string; name: string }[] }) {
   const [paused, setPaused] = useState(false);
-  return <section style={{ padding: '32px 0', background: '#f6f8fb' }} aria-label="Althoce dans votre ville">
+  return <section style={{ padding: '34px 0', background: '#f6f8fb' }} aria-label="Althoce dans votre ville">
     <div className={b.container}>
       <div className={s.marqueeToolbar}>
         <p>Retrouvez Althoce dans votre ville.</p>
