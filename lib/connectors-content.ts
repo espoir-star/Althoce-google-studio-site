@@ -7,6 +7,7 @@
  * 26/10/2026 : pennylane.com/fr/mcp (« pour le moment […] lecture seule »).
  */
 import type { Faq } from '@/components/brand/Sections';
+import type { ConnectorDemo } from '@/components/connectors/ConnectorSections';
 
 /** Calendrier de rendez-vous dédié aux connecteurs (« Connecteurs IA MCP - By Althoce »). */
 export const CONNECTOR_BOOKING_URL = 'https://calendar.app.google/m6thfjDsXzEqKdkKA';
@@ -31,6 +32,11 @@ export const pennylane = {
     { action: 'Lettrer et rapprocher', setting: 'Validation requise' },
     { action: 'Passer des écritures', setting: 'Validation requise' },
   ],
+  /** L’exemple illustré de la page, tiré de `uses`. Une situation de principe, sans donnée réelle. */
+  demo: {
+    ask: 'Quelles transactions restent à catégoriser ? Propose une catégorie pour chacune.', reads: ['Dossiers', 'Transactions', 'Factures'],
+    result: { title: 'Catégories proposées', pairs: [['Transactions à catégoriser', 'Traitées', 'ok'], ['Justificatifs manquants', 'Listés', 'care']], buttons: ['Valider', 'Corriger'] },
+  } satisfies ConnectorDemo as ConnectorDemo,
   uses: [
     { title: 'Faire le point d’un dossier', text: 'Les transactions à catégoriser, les justificatifs manquants et les points d’attention.' },
     { title: 'Catégoriser les transactions', text: 'Votre IA propose une catégorie pour chaque transaction. Vous validez.' },

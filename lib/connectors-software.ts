@@ -5,6 +5,8 @@
  * Ton : accessible, sans jargon (« à l'écran, comme un collaborateur » plutôt que « computer use »).
  * La page Pennylane, plus ancienne, garde son propre composant (components/connectors/PennylanePage.tsx).
  */
+import type { ConnectorDemo } from '@/components/connectors/ConnectorSections';
+
 export interface SoftwareConnector {
   slug: string;
   name: string;
@@ -39,6 +41,8 @@ export interface SoftwareConnector {
   limit: string;
   cover: string;
   access: string;
+  /** L’exemple illustré de la page : une demande, ce que l’IA lit, ce qu’elle prépare. Tiré de `uses`, sans donnée réelle. */
+  demo: ConnectorDemo;
   uses: { title: string; text: string }[];
   steps: { title: string; desc: string }[];
   faq: { q: string; a: string }[];
@@ -72,6 +76,10 @@ export const softwareConnectors: SoftwareConnector[] = [
     limit: 'Les écritures en attente d’intégration venant de MEG ne sont pas accessibles par l’API d’ACD. Et ACD attribue chaque écriture au compte qui la passe.',
     cover: 'Les écritures et pièces de MEG se lisent dans ACD grâce à la liaison entre les deux logiciels. Et un collaborateur dédié, nommé « IA », permet de savoir exactement ce que votre IA a fait.',
     access: 'Le cabinet crée dans ACD un collaborateur dédié au connecteur, nommé « IA ».',
+    demo: {
+      ask: 'Prépare les écritures de ce dossier et montre-les-moi avant l’envoi.', reads: ['Balance', 'Grand livre', 'Journaux', 'GED'],
+      result: { title: 'Écritures préparées', pairs: [['Contrôle avant envoi', 'Fait', 'ok'], ['Envoi dans ACD', 'Votre accord', 'care']], buttons: ['Valider', 'Corriger'] },
+    },
     uses: [
       { title: 'Faire le point d’un dossier', text: 'Balance, grand livre et journaux : votre IA résume l’état du dossier et signale les points d’attention.' },
       { title: 'Préparer des écritures', text: 'Votre IA prépare les écritures et les contrôle avant envoi. Elles partent dans ACD avec votre accord, puis sont relues.' },
@@ -109,6 +117,10 @@ export const softwareConnectors: SoftwareConnector[] = [
     limit: 'La GED de MyUnisoft est fermée aux éditeurs tiers. Et MyUnisoft ne donne pas accès aux temps ni aux honoraires.',
     cover: 'Les pièces arrivent par la collecte Althoce (WhatsApp, mail ou dépôt), ou s’ouvrent directement dans MyUnisoft : votre IA y travaille à l’écran, comme un collaborateur. Les temps et les honoraires se suivent dans La Centrale.',
     access: 'Le cabinet ouvre son accès MyUnisoft au connecteur.',
+    demo: {
+      ask: 'Quelles pièces manquent dans mon portefeuille ? Prépare la relance.', reads: ['Portefeuilles', 'Dossiers', 'Pièces en attente'],
+      result: { title: 'Relance préparée', pairs: [['Pièces en attente', 'Listées', 'ok'], ['Message au client', 'À relire', 'care']], buttons: ['Valider', 'Modifier'] },
+    },
     uses: [
       { title: 'Les pièces qui manquent', text: 'Votre IA liste les pièces en attente, dossier par dossier, et prépare le message de relance.' },
       { title: 'Le point TVA', text: 'Votre IA rassemble les éléments de TVA du dossier pour préparer votre contrôle.' },
@@ -134,6 +146,10 @@ export const softwareConnectors: SoftwareConnector[] = [
     limit: 'Dans Cegid Loop, la GED accepte le dépôt de pièces mais pas leur lecture. Et le grand livre ne se récupère pas en un seul bloc.',
     cover: 'Pour les gros volumes, votre IA lit le FEC ; pour une recherche précise, le connecteur. Une pièce se consulte directement dans Loop, votre IA travaillant à l’écran comme un collaborateur.',
     access: 'Le cabinet ouvre l’accès à l’API officielle de Cegid Loop.',
+    demo: {
+      ask: 'Prépare le lettrage des comptes de tiers de ce dossier.', reads: ['Tiers', 'Journaux', 'Balance de révision'],
+      result: { title: 'Lettrage préparé', pairs: [['Lettrage proposé', 'À valider', 'care'], ['Ce qui reste ouvert', 'Listé', 'ok']], buttons: ['Valider', 'Corriger'] },
+    },
     uses: [
       { title: 'Préparer la révision', text: 'À partir de la balance de révision, votre IA signale les comptes à examiner.' },
       { title: 'Lettrer les comptes de tiers', text: 'Votre IA prépare le lettrage et liste ce qui reste ouvert. Vous validez.' },
@@ -158,6 +174,10 @@ export const softwareConnectors: SoftwareConnector[] = [
     limit: 'L’API de Cegid Quadra est réservée aux éditeurs agréés par Cegid, avec une option payante côté cabinet. Et les pièces n’y sont pas lisibles.',
     cover: `Le FEC exporté dans un dossier partagé (OneDrive, par exemple) donne à votre IA toute la comptabilité. Pour les pièces et la saisie, ${screen}.`,
     access: 'Le cabinet exporte le FEC dans un dossier partagé.',
+    demo: {
+      ask: 'Quels comptes dois-je vérifier avant la révision ?', reads: ['Fichier FEC', 'Balance', 'Grand livre'],
+      result: { title: 'Les points à vérifier', list: ['Comptes d’attente', 'Fournisseurs débiteurs', 'Clients créditeurs'], source: 'Livrés dans un fichier Excel' },
+    },
     uses: [
       { title: 'Une balance commentée', text: 'Votre IA lit la balance du dossier et signale les soldes à examiner.' },
       { title: 'Les contrôles de révision', text: 'Comptes d’attente, fournisseurs débiteurs, clients créditeurs : les points à vérifier, livrés dans un fichier Excel.' },
@@ -182,6 +202,10 @@ export const softwareConnectors: SoftwareConnector[] = [
     limit: 'Pour Génération Experts, Sage délivre les identifiants avec son option « connecteur tiers ». Sage 100 et Sage 50 n’ont pas d’API web.',
     cover: `En attendant l’option, et pour Sage 100 et Sage 50, votre IA lit la comptabilité par le FEC. Pour la saisie, ${screen}.`,
     access: 'Le cabinet active auprès de Sage l’option « connecteur tiers », qui délivre les identifiants.',
+    demo: {
+      ask: 'Prépare la saisie des temps de l’équipe pour cette semaine.', reads: ['Dossiers', 'CRM', 'Temps'],
+      result: { title: 'Temps préparés', pairs: [['Temps par dossier', 'Préparés', 'ok'], ['Saisie dans Sage', 'Votre accord', 'care']], buttons: ['Valider', 'Corriger'] },
+    },
     uses: [
       { title: 'Saisir les temps', text: 'Votre IA prépare la saisie des temps des collaborateurs. Vous validez.' },
       { title: 'Créer un tiers', text: 'Un nouveau client ou fournisseur, créé dans Sage à partir des informations reçues.' },
@@ -206,6 +230,10 @@ export const softwareConnectors: SoftwareConnector[] = [
     limit: 'Les paramètres d’intégration sont délivrés par Inqom au cabinet.',
     cover: 'En attendant ces paramètres, votre IA lit la comptabilité par le FEC.',
     access: 'Le cabinet demande à Inqom ses paramètres d’intégration.',
+    demo: {
+      ask: 'Prépare le lettrage et le rapprochement de ce dossier.', reads: ['Écritures', 'GED', 'Facturation électronique'],
+      result: { title: 'Rapprochement préparé', pairs: [['Lettrage proposé', 'À valider', 'care'], ['Ce qui reste ouvert', 'Listé', 'ok']], buttons: ['Valider', 'Corriger'] },
+    },
     uses: [
       { title: 'Lettrer et rapprocher', text: 'Votre IA prépare le lettrage et le rapprochement. Vous validez.' },
       { title: 'Le point TVA', text: 'Votre IA rassemble les éléments de TVA du dossier pour préparer votre contrôle.' },
@@ -225,9 +253,14 @@ export const softwareConnectors: SoftwareConnector[] = [
     metaDescription: 'Branchez Claude, ChatGPT, Copilot ou La Centrale sur Tiime Expert : dossiers, balances, transactions bancaires, rapprochement des factures et TVA.',
     keywords: ['Tiime IA', 'connecteur Tiime', 'Tiime Expert IA', 'Tiime Claude', 'Tiime ChatGPT'],
     read: ['Dossiers et exercices', 'Balances', 'Transactions bancaires', 'Rapprochement des factures et documents', 'TVA'],
+    onScreen: 'Selon votre situation, votre IA peut aussi travailler directement dans Tiime, à l’écran, comme un collaborateur. Chaque saisie passe par votre accord.',
     limit: 'Tiime n’a pas d’API publique, et la double authentification est obligatoire sur le compte.',
     cover: 'Selon votre situation : le FEC, un partenariat avec Tiime, ou votre IA qui travaille directement dans Tiime, à l’écran, comme un collaborateur.',
     access: 'Nous choisissons avec vous la bonne voie pour votre cabinet.',
+    demo: {
+      ask: 'Quelles transactions n’ont ni facture ni document ?', reads: ['Transactions bancaires', 'Factures', 'Documents'],
+      result: { title: 'À compléter', pairs: [['Transactions sans facture', 'Repérées', 'ok'], ['Documents à demander', 'Listés', 'ok']] },
+    },
     uses: [
       { title: 'Le point d’un dossier', text: 'Balance et transactions bancaires : votre IA résume l’état du dossier.' },
       { title: 'Les factures à rapprocher', text: 'Votre IA repère les transactions sans facture ni document associé.' },
@@ -261,6 +294,10 @@ export const softwareConnectors: SoftwareConnector[] = [
     limit: 'L’accès à l’API est ouvert cabinet par cabinet, à la demande du cabinet.',
     cover: `Le FEC dès aujourd’hui. Pour consulter et saisir, ${screen}. L’API prend le relais dès que le cabinet obtient son accès.`,
     access: 'Le cabinet exporte le FEC, et peut demander son accès API à Agiris.',
+    demo: {
+      ask: 'Fais-moi le point sur la balance de ce dossier.', reads: ['Fichier FEC', 'Balance', 'Grand livre', 'Journaux'],
+      result: { title: 'Balance commentée', pairs: [['Synthèse du dossier', 'Rédigée', 'ok'], ['Soldes à examiner', 'Signalés', 'care']] },
+    },
     uses: [
       { title: 'Une balance commentée', text: 'Votre IA lit la balance du dossier et signale les soldes à examiner.' },
       { title: 'Les contrôles de révision', text: 'Comptes d’attente, fournisseurs débiteurs, clients créditeurs : les points à vérifier, livrés dans un fichier Excel.' },
@@ -284,6 +321,10 @@ export const softwareConnectors: SoftwareConnector[] = [
     limit: 'Quadratus, Coala et Indy n’ouvrent pas d’API aux éditeurs tiers.',
     cover: `Le FEC déposé dans un dossier partagé donne la comptabilité à votre IA. Pour consulter et saisir, ${screen}.`,
     access: 'Le cabinet exporte le FEC dans un dossier partagé.',
+    demo: {
+      ask: 'Fais les contrôles de révision de ce dossier.', reads: ['Fichier FEC', 'Balance', 'Grand livre'],
+      result: { title: 'Contrôles préparés', list: ['Comptes d’attente', 'Fournisseurs débiteurs', 'Clients créditeurs'], source: 'Livrés dans un fichier Excel' },
+    },
     uses: [
       { title: 'Une balance commentée', text: 'Votre IA lit la balance du dossier et signale les soldes à examiner.' },
       { title: 'Les contrôles de révision', text: 'Comptes d’attente, fournisseurs débiteurs, clients créditeurs : les points à vérifier, livrés dans un fichier Excel.' },
