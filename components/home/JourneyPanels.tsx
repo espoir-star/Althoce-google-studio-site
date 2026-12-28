@@ -1,15 +1,16 @@
 import { ArrowUpRight, GraduationCap, RefreshCw } from 'lucide-react';
 import { homeJourney } from '@/lib/home-content';
 import JourneySteps from './JourneySteps';
-import { journeyIllustrations } from './JourneyScenes';
+import { journeyIllustrations, type JourneyExample } from './JourneyScenes';
 import s from './JourneySteps.module.css';
 
 const { steps, always, note } = homeJourney;
 const { comprendre, equiper, automatiser, centraliser } = journeyIllustrations;
 const illustrations = [comprendre, equiper, automatiser, centraliser];
 
-/** Panneaux du parcours, rendus par le serveur, puis ce qui accompagne les quatre étapes. */
-export default function JourneyPanels() {
+/** Panneaux du parcours, rendus par le serveur, puis ce qui accompagne les quatre étapes. `example` remplace les exemples de
+ *  l’accueil par ceux de la page (villes). */
+export default function JourneyPanels({ example }: { example?: JourneyExample }) {
   const panels = steps.map((step, i) => {
     const Illustration = illustrations[i];
     return <div key={step.id} className={s.panelGrid}>
@@ -18,7 +19,7 @@ export default function JourneyPanels() {
         <p>{step.text}</p>
         <a className={s.discover} href={step.href}>{step.label}<ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
-      <div className={`${s.scene} ${i === steps.length - 1 ? s.sceneFinal : ''}`} aria-hidden="true"><Illustration /></div>
+      <div className={`${s.scene} ${i === steps.length - 1 ? s.sceneFinal : ''}`} aria-hidden="true"><Illustration example={example} /></div>
     </div>;
   });
   return <>

@@ -7,8 +7,9 @@ import CaseResults from '@/components/story/CaseResults';
 import CentraleStory from '@/components/story/CentraleStory';
 import Demo from '@/components/story/Demo';
 import JourneyStrip from '@/components/story/JourneyStrip';
-import Relay from '@/components/story/Relay';
 import Scene from '@/components/story/Scene';
+import WhyNow from '@/components/story/WhyNow';
+import WorkCycle from '@/components/story/WorkCycle';
 import { InlineLinks, LinkRows, Question, Section, SectionHeading, Sheet, StoryHero, TwoTone, textItems } from '@/components/story/Story';
 import { centraleSectorContexts } from '@/lib/centrale-links';
 import { homeConnectors } from '@/lib/home-content';
@@ -20,9 +21,9 @@ import { nb } from '@/lib/typo';
 import st from '../story/Story.module.css';
 import s from './SectorPage.module.css';
 
-// Page d’un secteur : une situation du quotidien, les usages, le cadre (ce qui change, ce qui ne change pas), les logiciels
-// du cabinet, la formation, un cas client et la suite. Mise en scène : lib/sector-pages.ts ; textes :
-// lib/sectors-content.ts ; règles : docs/plan-adn-pages-2026-12.md.
+// Page d’un secteur : ce qui change dans l’activité, une situation du quotidien, le travail étape par étape (par activité quand
+// le secteur en réunit plusieurs), le cadre, les logiciels du cabinet, la formation, un cas client et la suite. Mise en
+// scène : lib/sector-pages.ts ; textes : lib/sectors-content.ts ; règles : docs/plan-adn-pages-2026-12.md.
 export default function SectorPage({ story: d }: { story: SectorStory }) {
   const page = sectorPages[d.slug];
   const isMetier = d.category === 'metier';
@@ -51,10 +52,12 @@ export default function SectorPage({ story: d }: { story: SectorStory }) {
   return <main className={st.story}>
     <StoryHero
       id="secteur-title" crumbs={[parent, { label: d.name }]} audience={d.audience}
-      title={<TwoTone text={withAccent(d.heading, page.accents?.heading)} />} lead={d.intro}
+      title={<TwoTone text={withAccent(d.heading, page.accent)} />} lead={d.intro}
       photo={{ src: d.image, alt: d.imageAlt, ...page.photo }} cta="Parlons de votre projet"
       secondary={<a className={st.secondary} href="#exemple">Voir un exemple<ArrowDown size={17} aria-hidden="true" /></a>}
     ><JourneyStrip path={path} /></StoryHero>
+
+    {page.now && <WhyNow now={page.now} className={tone()} />}
 
     <Section id="exemple" titleId="exemple-title" className={tone()}>
       <SectionHeading id="exemple-title" question="À quoi cela ressemble ?" title={page.demo.title}><p>Un exemple pour vous projeter. Nous construisons vos agents à partir de vos outils et de vos règles.</p></SectionHeading>
@@ -62,20 +65,23 @@ export default function SectorPage({ story: d }: { story: SectorStory }) {
     </Section>
 
     <Section id="usages" titleId="usages-title" className={tone()}>
-      <SectionHeading id="usages-title" question="Que peut-on vous préparer ?" title={withAccent(d.usesTitle, page.accents?.uses)}><p>Des exemples que nous adaptons à vos outils et à votre façon de travailler.</p></SectionHeading>
+      <SectionHeading id="usages-title" question="Que peut-on vous préparer ?" title={d.usesTitle}><p>{nb(d.usesText)}</p></SectionHeading>
       {d.paths
-        ? d.paths.map((item, i) => <div key={item.id} id={`usages-${item.id}`} className={s.path}>
-          <div className={s.pathHead}><h3>{item.title}</h3><p>{nb(item.text)}</p></div>
-          <Relay id={`scenarios-${item.id}`} level={4} items={d.scenarios.slice(i * 2, i * 2 + 2)} icons={page.uses.slice(i * 2, i * 2 + 2)} />
-        </div>)
-        : <Relay id={`scenarios-${d.slug}`} items={d.scenarios} icons={page.uses} />}
+        ? <>
+          <nav className={s.jump} aria-label="Choisir votre activité"><span>Votre activité</span>{d.paths.map(item => <a key={item.id} href={`#usages-${item.id}`}>{item.label}<ArrowDown size={15} aria-hidden="true" /></a>)}</nav>
+          {d.paths.map(item => <div key={item.id} id={`usages-${item.id}`} className={s.path}>
+            <div className={s.pathHead}><h3>{item.title}</h3><p>{nb(item.text)}</p></div>
+            <WorkCycle id={`scenarios-${item.id}`} level={4} items={d.scenarios.filter(use => use.path === item.id)} />
+          </div>)}
+        </>
+        : <WorkCycle id={`scenarios-${d.slug}`} items={d.scenarios} />}
     </Section>
 
     <Section titleId="cadre-title" className={tone()}>
       <div className={s.frame}>
         <div>
           <Question>Comment cela s’installe chez vous ?</Question>
-          <h2 id="cadre-title"><TwoTone text={withAccent(d.approach.title, page.accents?.approach)} /></h2>
+          <h2 id="cadre-title"><TwoTone text={d.approach.title} /></h2>
           <p className={st.lead}>{nb(d.approach.text)}</p>
           <a className={st.textLink} href="/services/automatisation-ia/">Comment nous déployons un agent<ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
@@ -107,6 +113,7 @@ export default function SectorPage({ story: d }: { story: SectorStory }) {
     {page.caseMetier && <Section titleId="case-title" className={tone()}>
       <SectionHeading id="case-title" question="Et chez un client ?" title="Un projet réel,|avant et après."><a className={st.textLink} href="/cas-clients/">Voir tous nos cas clients<ArrowUpRight size={18} aria-hidden="true" /></a></SectionHeading>
       <CaseResults metier={page.caseMetier} />
+      {page.otherCase && <p className={st.caseNote}>{page.otherCase.text} <a href={page.otherCase.href}>{page.otherCase.label}</a>.</p>}
     </Section>}
 
     {centraleContext && <CentraleStory context={centraleContext} question="Et vos données ?" className={tone()} />}

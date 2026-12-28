@@ -1,0 +1,41 @@
+/* Le travail d’un métier, moment par moment. Numéros et ligne : ceux du parcours de l’accueil, à la verticale. */
+.cycle { --moment: 199px; --human: 335px; }
+.legend { display: grid; grid-template-columns: var(--moment) minmax(0, 1fr) var(--human); margin: 0 0 13px; font-size: 12px; font-weight: 650; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+.cycle .legend { color: #2459bd; }
+.legend span:first-child { grid-column: 2; }
+.legend span:last-child { padding-left: 34px; color: #0b6b52; }
+
+.stages { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #cbdaf0; }
+.stage { position: relative; display: grid; grid-template-columns: var(--moment) minmax(0, 1fr); border-top: 1px solid #cbdaf0; }
+/* La ligne descend d’un numéro au suivant. */
+.stage:not(:last-child)::before { content: ''; position: absolute; top: 21px; left: 16px; width: 2px; height: 100%; background: #cbdaf0; }
+.moment { position: relative; display: flex; align-items: flex-start; gap: 13px; padding: 21px 13px 21px 0; }
+.number { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border: 2px solid #2563eb; border-radius: 50%; background: #fff; color: #2459bd; font-size: 14px; font-weight: 650; line-height: 1; }
+.cycle .verb { color: #101318; font-size: 19px; font-weight: 650; letter-spacing: -.025em; line-height: 34px; }
+
+.uses { margin: 0; padding: 0; list-style: none; }
+.uses > li { display: grid; grid-template-columns: minmax(0, 1fr) var(--human); }
+.uses > li + li { border-top: 1px solid #dfe8f5; }
+.agent { padding: 21px 34px 21px 0; }
+.agent p { margin-top: 5px; max-width: 610px; font-size: 15px; line-height: 1.65; }
+/* La colonne de l’équipe : un fond vert très clair, continu d’une ligne à l’autre. */
+.human { display: flex; align-items: center; gap: 13px; padding: 21px 34px; background: #f1f9f6; }
+.uses .human { color: #1f4a3d; font-size: 15px; line-height: 1.6; }
+.human svg { flex-shrink: 0; color: #0b6b52; }
+
+@media (max-width: 1100px) {
+  .cycle { --moment: 163px; --human: 270px; }
+  .legend span:last-child { padding-left: 21px; }
+  .agent { padding-right: 21px; }
+  .human { padding: 21px; }
+  .cycle .verb { font-size: 17px; }
+}
+@media (max-width: 800px) {
+  .legend { display: none; }
+  .stage { grid-template-columns: minmax(0, 1fr); padding-left: calc(34px + 13px); }
+  .moment { margin-left: calc(-34px - 13px); padding: 21px 0 0; }
+  .uses > li { grid-template-columns: minmax(0, 1fr); padding-block: 13px 21px; }
+  .agent { padding: 0 0 13px; }
+  .human { align-items: flex-start; padding: 13px; border-radius: 8px; }
+  .human svg { margin-top: 3px; }
+}

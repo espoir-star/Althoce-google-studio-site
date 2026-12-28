@@ -1,7 +1,12 @@
 /* Pages secteurs : ce qui leur est propre. Le reste vient de components/story/. */
 
-/* Deux publics dans un même secteur (santé) : un sous-titre, puis ses exemples. */
-.path + .path { margin-top: 55px; }
+/* Plusieurs activités dans un même secteur : on choisit la sienne, puis un sous-titre et ses exemples. */
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 55px; }
+.jump span { margin-right: 5px; color: #5b6b82; font-size: 14px; }
+.jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 21px; border: 1px solid #b9cdec; border-radius: 34px; background: #fff; color: #1d4ed8; font-size: 14px; font-weight: 600; transition: border-color .15s, background .15s; }
+.jump a:hover { border-color: #2563eb; background: #f3f8ff; }
+.jump a:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.path + .path { margin-top: 89px; }
 .pathHead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 5px 55px; align-items: end; margin-bottom: 34px; }
 .pathHead h3 { font-size: 24px; letter-spacing: -.035em; }
 
@@ -31,7 +36,9 @@
 }
 @media (max-width: 600px) {
   .pathHead { grid-template-columns: minmax(0, 1fr); }
-  .path + .path { margin-top: 34px; }
+  .jump { margin-bottom: 34px; }
+  .jump span { flex-basis: 100%; }
+  .path + .path { margin-top: 55px; }
   .steady { margin: 21px -21px -21px; padding: 21px; }
   .team { aspect-ratio: 1.2; }
 }

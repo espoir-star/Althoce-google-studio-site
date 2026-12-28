@@ -8,12 +8,19 @@ import s from './JourneySteps.module.css';
 /** Les illustrations des quatre étapes du parcours : accueil (JourneyPanels), page Services et encart La Centrale. */
 const { visuals } = homeJourney;
 
+/** Exemples propres à une page (villes) : la feuille de route de l’étape 1 et l’agent de l’étape 3. Sans valeur, ceux de l’accueil. */
+export type JourneyExample = {
+  priorities: { name: string; gain: number; status: string; tone: string }[];
+  agent: { request: string; name: string; done: string[]; approval: string; action: string };
+};
+type SceneProps = { example?: JourneyExample };
+
 /** Rang d’apparition d’un élément quand son étape s’ouvre (voir « Mise en scène » dans le CSS). */
 const at = (rank: number) => ({ '--at': rank }) as CSSProperties;
 
 /** 1. Comprendre : la feuille de route remise après le diagnostic. */
-function Priorities() {
-  const { title, tag, rows } = visuals.priorities;
+function Priorities({ example }: SceneProps) {
+  const { title, tag } = visuals.priorities, rows = example?.priorities ?? visuals.priorities.rows;
   return <div className={s.sheet}>
     <p className={s.sheetHead}><span className={s.icon}><ListChecks size={17} strokeWidth={1.75} /></span>{title}<small>{tag}</small></p>
     <ol className={s.priorities}>{rows.map((row, i) => <li key={row.name} style={at(i)}>
@@ -25,7 +32,7 @@ function Priorities() {
 }
 
 /** 2. Équiper : les assistants du marché, posés sur des règles d’usage. */
-function Tools() {
+function Tools(_: SceneProps) {
   return <div className={s.tools}>
     <ul className={s.toolGrid}>{visuals.tools.map((tool, i) => <li key={tool.name} style={at(i)}><Image src={tool.src} alt="" width={30} height={30} loading="lazy" />{tool.name}</li>)}</ul>
     <div className={s.sheet}>
@@ -36,8 +43,8 @@ function Tools() {
 }
 
 /** 3. Automatiser : une demande, le travail préparé par l’agent, puis l’accord d’une personne. */
-function AgentRun() {
-  const { request, name, done, approval, action } = visuals.agent;
+function AgentRun({ example }: SceneProps) {
+  const { request, name, done, approval, action } = example?.agent ?? visuals.agent;
   return <div className={s.run}>
     <p className={s.request} style={at(0)}><span className={s.icon}><MessageSquare size={17} strokeWidth={1.75} /></span>{request}</p>
     <div className={s.sheet}>
@@ -50,7 +57,7 @@ function AgentRun() {
 
 /** 4. Centraliser : les agents réunis dans La Centrale, et le suivi de ce qu’ils font, chez le client. */
 const agentIcons = { collecte: Files, relation: MessageSquare, analyse: ChartColumn, prospection: Send };
-function Platform() {
+function Platform(_: SceneProps) {
   const { environment, title, subtitle, agents, log } = visuals.centrale;
   return <div className={s.environment}>
     <p className={s.environmentHead}><LockKeyhole size={15} strokeWidth={2} />{environment}</p>

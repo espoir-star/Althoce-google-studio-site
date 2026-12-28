@@ -5,8 +5,9 @@ import CaseResults from '@/components/story/CaseResults';
 import CentraleStory from '@/components/story/CentraleStory';
 import Demo from '@/components/story/Demo';
 import JourneyStrip from '@/components/story/JourneyStrip';
-import Relay from '@/components/story/Relay';
 import Scene from '@/components/story/Scene';
+import WhyNow from '@/components/story/WhyNow';
+import WorkCycle from '@/components/story/WorkCycle';
 import { InlineLinks, LinkRows, Question, Section, SectionHeading, StoryHero, TwoTone } from '@/components/story/Story';
 import { centraleMetierContexts } from '@/lib/centrale-links';
 import { metierPages } from '@/lib/metier-pages';
@@ -24,9 +25,9 @@ import s from './Metiers.module.css';
 /** Une phrase par ligne, tant que la largeur le permet. */
 const sentences = (text: string) => text.split(/(?<=\.) /).map((part, i) => <Fragment key={part}>{i > 0 && ' '}<span className={s.sentence}>{nb(part)}</span></Fragment>);
 
-// Page d’un métier : l’agent au travail d’abord, puis les tâches qu’il prépare et ce que l’équipe valide, l’installation,
-// un cas client et la suite. Mise en scène : lib/metier-pages.ts ; textes : lib/metier-dossiers.ts ; règles :
-// docs/plan-adn-pages-2026-12.md.
+// Page d’un métier : ce qui change dans le métier, l’agent au travail sur une situation, puis tout le cycle de travail (ce que
+// l’agent prépare, ce que l’équipe garde), l’installation, un cas client et la suite. Mise en scène : lib/metier-pages.ts ;
+// textes : lib/metier-dossiers.ts ; règles : docs/plan-adn-pages-2026-12.md.
 export default function MetierPage({ story: d }: { story: MetierStory }) {
   const f = d.dossier;
   const page = metierPages[d.slug];
@@ -45,14 +46,16 @@ export default function MetierPage({ story: d }: { story: MetierStory }) {
       secondary={<a className={st.secondary} href="#exemple">Voir l’agent au travail<ArrowDown size={17} aria-hidden="true" /></a>}
     ><JourneyStrip step="automatiser" path={`/agent-ia/${d.slug}/`} /></StoryHero>
 
+    <WhyNow now={page.now} className={tone()} />
+
     <Section id="exemple" titleId="exemple-title" className={tone()}>
       <SectionHeading id="exemple-title" question="À quoi cela ressemble ?" title={page.demo.title}><p>Un exemple pour vous projeter. Nous construisons votre agent à partir de vos outils et de vos règles.</p></SectionHeading>
       <Demo moments={page.demo.moments}><Scene blocks={page.demo.blocks} /></Demo>
     </Section>
 
     <Section id="agents" titleId="agents-title" className={tone()}>
-      <SectionHeading id="agents-title" question="Et pour vos autres tâches ?" title="Ce que votre agent|peut prendre en charge."><p>Nous adaptons ces exemples à vos outils et aux tâches de votre équipe.</p></SectionHeading>
-      <Relay id={`scenarios-${d.slug}`} items={f.scenarios} icons={page.uses} />
+      <SectionHeading id="agents-title" question="Où l’IA vous aide-t-elle ?" title={page.cycle.title}><p>{nb(page.cycle.text)}</p></SectionHeading>
+      <WorkCycle id={`scenarios-${d.slug}`} items={f.scenarios} />
       <p className={s.guard}><ShieldCheck size={20} strokeWidth={1.75} aria-hidden="true" /><span>{nb(f.guard)}</span></p>
     </Section>
 

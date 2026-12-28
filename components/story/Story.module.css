@@ -103,7 +103,8 @@
 .sheet li svg { margin-top: 3px; color: #2563eb; }
 
 /* Cas client : la carte de l’accueil, seule. */
-.caseNote { margin-top: 13px; font-size: 14px; }
+.caseNote { margin-top: 21px; color: #48566a; font-size: 14px; }
+.caseNote a { color: #1d4ed8; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 1100px) {
   .container { width: calc(100% - 68px); }

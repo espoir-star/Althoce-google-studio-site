@@ -3,6 +3,11 @@ import { additionalSectorStories } from "./sector-additions";
 import { sectorNavigation } from "./solutions-navigation";
 export type { SectorStory } from "./expertise";
 
+/**
+ * Les textes des pages secteurs. Les exemples d’agents suivent l’ordre du travail (`stage`) et, quand un secteur réunit
+ * plusieurs activités, se rangent par activité (`path`). Le premier exemple de chaque activité sert aussi au test de
+ * maturité et à son PDF (lib/maturite/sector-notes.ts). Sources et vérifications : docs/sources-pages-2026-12.md.
+ */
 export const sectorStories: SectorStory[] = [
   {
     slug: "comptabilite",
@@ -11,102 +16,41 @@ export const sectorStories: SectorStory[] = [
     category: "metier",
     audience: "Associés · Responsables de mission · Collaborateurs",
     title: "IA pour les cabinets d’expertise comptable",
+    heading: "L’IA pour alléger la production de votre cabinet.",
     promise: "Des dossiers prêts pour votre expertise.",
-    intro:
-      "Collecte des pièces, rapprochement bancaire, lettrage : Althoce conçoit des agents IA sur mesure et forme vos collaborateurs pour consacrer davantage de temps à la révision et au conseil.",
-    description:
-      "Agents IA et formation pour experts-comptables : collecte, rapprochement bancaire, lettrage et préparation du bilan, adaptés aux outils de votre cabinet.",
+    intro: "Collecte des pièces, rapprochement bancaire, lettrage : Althoce conçoit des agents IA sur mesure et forme vos collaborateurs pour consacrer davantage de temps à la révision et au conseil.",
+    description: "Agents IA et formation pour experts-comptables : collecte, rapprochement bancaire, lettrage et préparation du bilan, adaptés aux outils de votre cabinet.",
     image: "/images/sectors/finance-dossiers.webp",
-    imageAlt:
-      "Des collaborateurs examinent ensemble des dossiers et des documents financiers.",
+    imageAlt: "Des collaborateurs examinent ensemble des dossiers et des documents financiers.",
     trainingImage: "/images/sectors/finance-formation.webp",
     approach: {
-      title: "Des agents intégrés à votre production comptable.",
+      title: "Des agents intégrés|à votre production comptable.",
       text: "Nous partons de vos logiciels et des contrôles déjà en place. Les agents complètent ce qui fonctionne et prennent en charge les recherches, préparations et relances qui mobilisent encore vos collaborateurs.",
-      deliverables: [
-        "Des pièces reliées au bon dossier client.",
-        "Des rapprochements proposés avec leurs justificatifs.",
-        "Les anomalies regroupées pour la revue du collaborateur.",
-      ],
+      deliverables: ["Des pièces reliées au bon dossier client.", "Des rapprochements proposés avec leurs justificatifs.", "Les anomalies regroupées pour la revue du collaborateur."],
     },
-    boundaries:
-      "Les dossiers clients restent séparés. Les corrections comptables et les déclarations restent validées par les personnes habilitées.",
-    training:
-      "Vos collaborateurs pratiquent sur des dossiers représentatifs du cabinet : préparer une analyse, contrôler la réponse et réutiliser une méthode commune.",
-    trainingPractice: [
-      "Relancer une pièce sans redemander ce qui a déjà été reçu.",
-      "Contrôler une proposition de rapprochement ou de lettrage.",
-      "Préparer un commentaire de gestion à partir de chiffres vérifiés.",
-    ],
+    boundaries: "Les dossiers clients restent séparés. Les corrections comptables et les déclarations restent validées par les personnes habilitées.",
+    training: "Vos collaborateurs pratiquent sur des dossiers représentatifs du cabinet : préparer une analyse, contrôler la réponse et réutiliser une méthode commune.",
+    trainingPractice: ["Relancer une pièce sans redemander ce qui a déjà été reçu.", "Contrôler une proposition de rapprochement ou de lettrage.", "Préparer un commentaire de gestion à partir de chiffres vérifiés."],
+    usesTitle: "De la collecte à la révision :|des agents IA utiles au cabinet.",
+    usesText: "Des exemples que nous adaptons à vos outils et à votre façon de travailler.",
     scenarios: [
-      {
-        title: "Collecte et relance des pièces",
-        output:
-          "L’agent compare les pièces attendues aux documents reçus et prépare une relance ciblée par client et par période.",
-        review: "Le collaborateur confirme les manquants avant l’envoi.",
-      },
-      {
-        title: "Agent IA de rapprochement bancaire",
-        output:
-          "L’agent compare le relevé bancaire aux écritures du compte de banque, propose les correspondances et signale les opérations non pointées ou les écarts.",
-        review:
-          "Le collaborateur vérifie l’état de rapprochement et décide des régularisations.",
-      },
-      {
-        title: "Agent IA de lettrage",
-        output:
-          "L’agent propose des associations entre factures, avoirs et règlements dans les comptes clients ou fournisseurs. Les paiements partiels, groupés et écarts restent visibles.",
-        review:
-          "Le collaborateur valide le lettrage et traite les cas ambigus.",
-      },
-      {
-        title: "Préparation du dossier de révision",
-        output:
-          "L’agent rassemble les justificatifs, les mouvements à examiner et les pièces manquantes dans une liste de contrôle par dossier.",
-        review:
-          "Le responsable de mission conduit la révision et valide les corrections.",
-      },
-      {
-        title: "Préparation du rendez-vous bilan",
-        output:
-          "À partir des états validés, l’agent prépare une note de synthèse avec les variations de l’exercice et les questions à aborder avec le client.",
-        review: "L’expert-comptable vérifie l’analyse et apporte son conseil.",
-      },
+      { stage: "Collecter", title: "Collecte et relance des pièces", output: "L’agent compare les pièces attendues aux documents reçus et prépare une relance ciblée par client et par période.", review: "Le collaborateur confirme les manquants avant l’envoi." },
+      { stage: "Rapprocher", title: "Agent IA de rapprochement bancaire", output: "L’agent compare le relevé bancaire aux écritures du compte de banque, propose les correspondances et signale les opérations non pointées ou les écarts.", review: "Le collaborateur vérifie l’état de rapprochement et décide des régularisations." },
+      { stage: "Rapprocher", title: "Agent IA de lettrage", output: "L’agent propose des associations entre factures, avoirs et règlements dans les comptes clients ou fournisseurs. Les paiements partiels, groupés et écarts restent visibles.", review: "Le collaborateur valide le lettrage et traite les cas ambigus." },
+      { stage: "Réviser", title: "Préparation du dossier de révision", output: "L’agent rassemble les justificatifs, les mouvements à examiner et les pièces manquantes dans une liste de contrôle par dossier.", review: "Le responsable de mission conduit la révision et valide les corrections." },
+      { stage: "Conseiller", title: "Préparation du rendez-vous bilan", output: "À partir des états validés, l’agent prépare une note de synthèse avec les variations de l’exercice et les questions à aborder avec le client.", review: "L’expert-comptable vérifie l’analyse et apporte son conseil." },
     ],
-    guides: [
-      "12-cas-usage-experts-comptables",
-      "guide-claude-pennylane",
-      "7-chantiers-ia-cabinet",
-    ],
+    guides: ["12-cas-usage-experts-comptables", "guide-claude-pennylane", "7-chantiers-ia-cabinet"],
     related: [],
     caseSlug: "cabinet-comptable-lyon",
     caseLabel: "Un projet dans un cabinet comptable à Lyon",
+    cta: { title: "Quelle tâche ralentit encore vos dossiers ?", description: "Parlons de votre production, de votre logiciel comptable et des opérations qui prennent le plus de temps à vos collaborateurs." },
     faq: [
-      {
-        q: "Notre logiciel fait déjà du rapprochement et du lettrage. Quel intérêt ?",
-        a: "Nous commençons par ces fonctions existantes. Un agent complémentaire est pertinent si des tâches restent manuelles : rechercher un justificatif, examiner des règlements groupés ou préparer les exceptions. Nous ne recréons pas ce que votre logiciel fait déjà correctement.",
-      },
-      {
-        q: "Peut-on connecter l’agent à notre logiciel comptable ?",
-        a: "Nous vérifions les connexions et exports disponibles dans votre configuration. Un premier essai peut partir de fichiers sélectionnés avant d’envisager une connexion régulière.",
-      },
-      {
-        q: "Comment protéger les dossiers de nos clients ?",
-        a: "Les accès sont définis par collaborateur et par dossier. L’hébergement, la conservation et les conditions des outils sont examinés avant d’utiliser des données réelles.",
-      },
-      {
-        q: "Peut-on commencer par former les collaborateurs ?",
-        a: "Oui. La formation IA comptable peut être une première étape indépendante. Nous choisissons les exercices avec vous et travaillons sur des données fictives, anonymisées ou autorisées.",
-      },
+      { q: "Notre logiciel fait déjà du rapprochement et du lettrage. Quel intérêt ?", a: "Nous commençons par ces fonctions existantes. Un agent complémentaire est pertinent si des tâches restent manuelles : rechercher un justificatif, examiner des règlements groupés ou préparer les exceptions. Nous ne recréons pas ce que votre logiciel fait déjà correctement." },
+      { q: "Peut-on connecter l’agent à notre logiciel comptable ?", a: "Nous vérifions les connexions et exports disponibles dans votre configuration. Un premier essai peut partir de fichiers sélectionnés avant d’envisager une connexion régulière." },
+      { q: "Comment protéger les dossiers de nos clients ?", a: "Les accès sont définis par collaborateur et par dossier. L’hébergement, la conservation et les conditions des outils sont examinés avant d’utiliser des données réelles." },
+      { q: "Peut-on commencer par former les collaborateurs ?", a: "Oui. La formation IA comptable peut être une première étape indépendante. Nous choisissons les exercices avec vous et travaillons sur des données fictives, anonymisées ou autorisées." },
     ],
-    heading: "L’IA pour alléger la production de votre cabinet.",
-    usesTitle:
-      "De la collecte à la révision : des agents IA utiles au cabinet.",
-    cta: {
-      title: "Quelle tâche ralentit encore vos dossiers ?",
-      description:
-        "Parlons de votre production, de votre logiciel comptable et des opérations qui prennent le plus de temps à vos collaborateurs.",
-    },
   },
   {
     slug: "droit",
@@ -114,88 +58,49 @@ export const sectorStories: SectorStory[] = [
     group: "professions",
     audience: "Cabinets d’avocats · Études notariales",
     title: "IA pour les cabinets d’avocats et les études notariales",
+    heading: "L’IA prépare vos dossiers. Vous exercez votre jugement.",
     promise: "Préparer les pièces. Préserver votre jugement.",
-    intro:
-      "Avocats et notaires : Althoce conçoit des agents IA pour organiser les pièces, comparer les versions et préparer les échanges clients. Vos équipes sont formées à les utiliser dans le respect de leurs obligations professionnelles.",
-    description:
-      "IA pour avocats et notaires : formation, organisation des pièces et préparation documentaire sur mesure, avec sources vérifiables et contrôle du professionnel.",
+    intro: "Avocats et notaires : Althoce conçoit des agents IA qui classent les pièces, comparent les versions et préparent vos dossiers, dans un environnement choisi avec vous. Vos équipes sont formées à les utiliser dans le respect de leurs obligations professionnelles.",
+    description: "IA pour avocats et notaires : formation, organisation des pièces et préparation documentaire sur mesure, avec sources vérifiables et contrôle du professionnel.",
     image: "/images/sectors/droit.webp",
-    imageAlt:
-      "Des professionnels échangent autour de documents dans un bureau juridique.",
+    imageAlt: "Des professionnels échangent autour de documents dans un bureau juridique.",
     trainingImage: "/images/sectors/droit-atelier.webp",
     approach: {
-      title: "Moins de recherche avant l’analyse du dossier.",
-      text: "Vos agents travaillent à partir des pièces et modèles du cabinet ou de l’étude. Chaque information utile renvoie au document qui la justifie.",
-      deliverables: [
-        "Des pièces classées et plus faciles à retrouver.",
-        "Des modifications repérées entre deux versions.",
-        "Des échanges clients préparés avec l’historique du dossier.",
-      ],
+      title: "Vos pièces restent|dans un cadre choisi avec vous.",
+      text: "Avant le premier dossier, nous décidons ensemble de l’outil, de l’hébergement et des documents autorisés. Les essais commencent sur des pièces fictives ou anonymisées. L’agent s’appuie ensuite sur vos modèles et sur les bases juridiques que vous utilisez.",
+      deliverables: ["Chaque information renvoie à sa pièce et à sa page.", "Une référence introuvable est signalée, jamais remplacée.", "Les accès se règlent dossier par dossier."],
     },
-    boundaries:
-      "Le secret professionnel et les accès par dossier encadrent le projet. L’analyse et le conseil restent du ressort du professionnel.",
-    training:
-      "Les exercices sont adaptés au travail du cabinet ou de l’étude : préparation contentieuse, collecte notariale ou revue de contrats.",
-    trainingPractice: [
-      "Construire une chronologie avec renvois aux pièces.",
-      "Vérifier une référence juridique avant de la reprendre.",
-      "Rédiger un projet de réponse fidèle au dossier.",
+    boundaries: "Le secret professionnel encadre tout le projet. L’analyse, le conseil, l’acte et la signature restent ceux du professionnel.",
+    training: "Un programme pour le cabinet, un autre pour l’étude : contentieux et contrats d’un côté ; vente, copropriété et succession de l’autre.",
+    trainingPractice: ["Construire une chronologie avec des renvois aux pièces.", "Repérer une référence juridique inventée.", "Décider de ce qui peut être confié à l’outil, et de ce qui ne le peut pas."],
+    usesTitle: "Deux professions.|Deux façons de préparer un dossier.",
+    usesText: "Le contentieux d’un côté, l’acte de l’autre. Voici ce qu’un agent peut préparer dans chacun de vos métiers.",
+    paths: [
+      { id: "avocats", label: "Cabinets d’avocats", title: "Pour les cabinets d’avocats", text: "Des premières pièces du client à la facture, sans toucher à votre stratégie." },
+      { id: "notaires", label: "Études notariales", title: "Pour les études notariales", text: "De l’ouverture du dossier au projet d’acte, avec des contrôles à chaque passage." },
     ],
     scenarios: [
-      {
-        title: "Chronologie d’un dossier contentieux",
-        output:
-          "L’agent extrait les dates et faits des pièces et correspondances, puis construit une chronologie avec les références de chaque élément.",
-        review:
-          "L’avocat vérifie les faits, les contradictions et leur portée.",
-      },
-      {
-        title: "Collecte des pièces en étude notariale",
-        output:
-          "L’agent suit les documents reçus selon la liste de l’étude et prépare les demandes de pièces manquantes ou à actualiser.",
-        review:
-          "Le collaborateur habilité confirme la validité et la nécessité des pièces.",
-      },
-      {
-        title: "Comparaison de contrats",
-        output:
-          "L’agent met en regard les versions d’un contrat et signale les clauses modifiées, supprimées ou ajoutées.",
-        review:
-          "Le professionnel interprète les modifications et valide la position à retenir.",
-      },
-      {
-        title: "Préparation des rendez-vous clients",
-        output:
-          "L’agent réunit les derniers échanges, les demandes en attente et les documents utiles dans une note de préparation.",
-        review:
-          "Le responsable du dossier confirme les échéances et les engagements.",
-      },
+      { path: "avocats", stage: "Classer", title: "Classer les pièces et bâtir la chronologie", output: "Mails, PDF, photos : l’agent renomme, date et numérote les pièces. Il prépare le bordereau et une chronologie qui renvoie à chaque source.", review: "L’avocat retient les pièces à communiquer et qualifie les faits." },
+      { path: "avocats", stage: "Répliquer", title: "Comparer les conclusions adverses", output: "L’agent compare le nouveau jeu au précédent, isole les moyens et les pièces ajoutés, puis prépare un tableau : argument, réponse, pièce.", review: "L’avocat choisit la stratégie de réplique." },
+      { path: "avocats", stage: "Vérifier", title: "Contrôler chaque citation avant l’envoi", output: "L’agent ouvre chaque arrêt et chaque article dans vos bases. Il signale une référence introuvable, une version dépassée ou un texte qui dit autre chose.", review: "L’avocat lit la décision et en apprécie la portée." },
+      { path: "avocats", stage: "Facturer", title: "Reconstituer les temps passés", output: "À partir de l’agenda, des mails et des documents, l’agent propose les diligences du mois et un projet de facture.", review: "L’avocat corrige et arrête le montant." },
+      { path: "notaires", stage: "Constituer", title: "Réunir les pièces d’une vente", output: "L’agent dresse la liste selon le bien et les parties, prépare les demandes au vendeur, au syndic et à la mairie, puis suit la validité des diagnostics.", review: "Le clerc juge la validité des pièces." },
+      { path: "notaires", stage: "Lire", title: "Parcourir règlement et procès-verbaux", output: "Destination de l’immeuble, restrictions d’activité, travaux votés : l’agent relève les passages utiles, avec leur page.", review: "Le notaire en apprécie l’incidence et informe l’acquéreur." },
+      { path: "notaires", stage: "Contrôler", title: "Vérifier la concordance du projet d’acte", output: "Identités, désignation, lots, surfaces, prix, prêt : l’agent confronte le projet aux pièces et liste les écarts.", review: "Le notaire corrige et répond de l’acte." },
+      { path: "notaires", stage: "Suivre", title: "Faire avancer une succession", output: "L’agent liste les comptes, les biens et les donations à réunir, prépare les courriers aux banques et suit les réponses.", review: "Le notaire établit la dévolution." },
     ],
     guides: ["claude-droit-10-cas-usage"],
     related: ["juridique"],
     caseSlug: "cabinet-avocats-agent-ia-telephonique",
     caseLabel: "L’accueil téléphonique d’un cabinet d’avocats",
+    cta: { title: "Quel travail préparatoire pourriez-vous alléger ?", description: "Partons d’un type de dossier et des recherches que votre équipe répète le plus souvent." },
     faq: [
-      {
-        q: "Peut-on utiliser des dossiers confidentiels ?",
-        a: "Le projet commence par le choix des outils et des règles d’accès, d’hébergement et de conservation. Les premiers exercices peuvent utiliser des documents fictifs ou publics, avant toute utilisation de dossiers réels.",
-      },
-      {
-        q: "Comment limiter les erreurs de références juridiques ?",
-        a: "Les réponses doivent renvoyer à des sources consultables. Le professionnel vérifie leur existence, leur actualité et leur portée avant de les utiliser. Une référence absente doit être signalée.",
-      },
-      {
-        q: "La formation est-elle différente pour les avocats et les notaires ?",
-        a: "Oui. La préparation d’un contentieux, la collecte en étude et la revue contractuelle appellent des exercices distincts. Nous construisons le programme avec les personnes qui suivront la formation.",
-      },
+      { q: "Peut-on utiliser des dossiers confidentiels ?", a: "Pas dans n’importe quel outil. Nous partons du secret professionnel et des recommandations de votre profession pour définir avec vous l’environnement, l’hébergement, les accès et la conservation. Les premiers essais se font sur des pièces fictives, publiques ou anonymisées." },
+      { q: "Comment éviter une jurisprudence inventée ?", a: "L’agent consulte les bases que vous autorisez et renvoie à chaque décision. S’il ne la trouve pas, il le signale au lieu de la reformuler. Le professionnel lit la source avant de la reprendre." },
+      { q: "L’agent peut-il déposer nos écritures ou rédiger nos actes ?", a: "Non. Il prépare, compare et contrôle. Le dépôt des écritures, la signature et la responsabilité de l’acte restent les vôtres." },
+      { q: "Notre étude dispose déjà d’un assistant IA. Que pouvez-vous apporter ?", a: "Nous travaillons autour : collecte des pièces, suivi des dossiers, lien avec votre logiciel et formation des équipes. Nous ne doublons pas un outil qui vous convient." },
+      { q: "La formation est-elle différente pour les avocats et les notaires ?", a: "Oui. La préparation d’un contentieux, la collecte en étude et la revue contractuelle appellent des exercices distincts. Nous construisons le programme avec les personnes qui suivront la formation." },
     ],
-    heading: "L’IA prépare vos dossiers. Vous exercez votre jugement.",
-    usesTitle: "Des agents pour les étapes qui précèdent votre analyse.",
-    cta: {
-      title: "Quel travail préparatoire pourriez-vous alléger ?",
-      description:
-        "Partons d’un type de dossier et des recherches que votre équipe répète le plus souvent.",
-    },
   },
   {
     slug: "medical",
@@ -203,177 +108,90 @@ export const sectorStories: SectorStory[] = [
     group: "professions",
     audience: "Cabinets et centres de santé · Cliniques et établissements",
     title: "IA pour les cabinets médicaux et les établissements de santé",
+    heading: "L’IA pour alléger l’administratif autour du soin.",
     promise: "Alléger l’organisation autour du soin.",
-    intro:
-      "Althoce accompagne les cabinets et établissements de santé dans leurs tâches administratives et documentaires. Des agents sur mesure et des formations aident vos équipes à traiter les demandes et à retrouver l’information utile.",
-    description:
-      "Formation IA et accompagnement sur mesure pour cabinets médicaux et établissements de santé : organisation administrative, documentation et contrôle des accès.",
+    intro: "Althoce accompagne les cabinets et établissements de santé dans leurs tâches administratives et documentaires. Des agents sur mesure et des formations aident vos équipes à traiter les demandes, classer les courriers et préparer les dossiers qualité.",
+    description: "Formation IA et accompagnement sur mesure pour cabinets médicaux et établissements de santé : organisation administrative, documentation et contrôle des accès.",
     image: "/images/sectors/medical.webp",
-    imageAlt:
-      "Une coordinatrice et un responsable administratif travaillent dans le bureau d’un centre de santé.",
+    imageAlt: "Une coordinatrice et un responsable administratif travaillent dans le bureau d’un centre de santé.",
     trainingImage: "/images/services/formation.webp",
     approach: {
-      title: "Une aide adaptée à votre organisation de santé.",
-      text: "Nous choisissons avec le secrétariat, la coordination ou la direction une tâche qui encombre le quotidien. L’agent s’appuie sur vos consignes et transmet à la bonne personne les demandes à reprendre.",
-      deliverables: [
-        "Des demandes administratives mieux préparées.",
-        "Des procédures à jour plus faciles à consulter.",
-        "Moins de recherches pour préparer les dossiers qualité.",
-      ],
+      title: "Commencer sans donnée de santé,|puis avancer dans votre cadre.",
+      text: "Le premier usage peut porter sur vos consignes, vos procédures ou votre organisation. Les données de patients viennent ensuite, si le projet le demande, avec un hébergeur certifié pour les données de santé et l’accord de vos responsables.",
+      deliverables: ["Les demandes administratives arrivent triées au secrétariat.", "Une procédure se retrouve avec sa version en vigueur.", "Les preuves d’une visite sont réunies critère par critère."],
     },
-    boundaries:
-      "Ces usages concernent l’administration et la documentation, pas le diagnostic, le triage clinique ou le traitement. Le cadre des données de santé est étudié avant toute utilisation.",
+    boundaries: "Ces usages concernent l’administration et la documentation, pas le diagnostic, le triage clinique ou le traitement. Le cadre des données de santé est étudié avant toute utilisation.",
+    training: "Secrétariat, coordination, qualité et fonctions support s’exercent sur les tâches de leur service, avec des documents fictifs ou autorisés.",
+    trainingPractice: ["Répondre à une demande administrative avec la bonne consigne.", "Reconnaître un message à transmettre à un soignant.", "Retrouver et vérifier une procédure en vigueur."],
+    usesTitle: "Le cabinet et l’établissement.|Deux quotidiens différents.",
+    usesText: "Au cabinet, le secrétariat absorbe tout. En établissement, l’information circule entre les services. Les agents ne préparent donc pas la même chose.",
     paths: [
-      {
-        id: "cabinets",
-        title: "Pour les cabinets et centres de santé",
-        text: "Soutenir le secrétariat dans les demandes récurrentes et l’accueil administratif.",
-      },
-      {
-        id: "etablissements",
-        title: "Pour les cliniques et établissements",
-        text: "Aider la qualité et les services support à partager la bonne information.",
-      },
-    ],
-    training:
-      "Secrétariat, coordination et fonctions support s’exercent sur les tâches de leur service, avec des documents fictifs ou autorisés.",
-    trainingPractice: [
-      "Préparer une réponse administrative claire.",
-      "Retrouver et vérifier une procédure en vigueur.",
-      "Reconnaître une demande à transmettre à un soignant.",
+      { id: "cabinets", label: "Cabinets et centres", title: "Pour les cabinets et centres de santé", text: "Soulager le secrétariat, du premier message au tiers payant." },
+      { id: "etablissements", label: "Cliniques et établissements", title: "Pour les cliniques et établissements", text: "Aider la qualité et les services à suivre ce qui doit être tracé." },
     ],
     scenarios: [
-      {
-        title: "Préparation des demandes au secrétariat",
-        output:
-          "L’agent rassemble le motif administratif, les coordonnées utiles et les informations manquantes dans une fiche à traiter.",
-        review:
-          "Le secrétariat prend en charge la demande ; les questions de soin vont aux professionnels.",
-      },
-      {
-        title: "Réponses aux questions pratiques",
-        output:
-          "À partir des consignes approuvées, l’agent prépare les réponses sur les horaires, l’accueil ou les documents administratifs à fournir.",
-        review: "Le personnel vérifie la réponse et sa source.",
-      },
-      {
-        title: "Préparation des dossiers qualité",
-        output:
-          "L’agent rassemble les procédures et justificatifs correspondant aux points de la revue, puis signale les pièces absentes ou anciennes.",
-        review:
-          "Le responsable qualité apprécie les preuves et les conclusions.",
-      },
-      {
-        title: "Suivi des actions entre services",
-        output:
-          "À partir des comptes rendus validés, l’agent prépare la liste des actions, responsables et échéances à suivre.",
-        review:
-          "Les responsables confirment l’affectation et les dates ; les urgences médicales restent hors de ce circuit.",
-      },
+      { path: "cabinets", stage: "Accueillir", title: "Trier les demandes de rendez-vous", output: "L’agent repère le motif administratif, propose un créneau selon vos règles et rappelle les documents à apporter. Il n’évalue jamais un symptôme : le message est transmis tel quel.", review: "Le secrétariat confirme les rendez-vous. Un soignant lit les messages transmis." },
+      { path: "cabinets", stage: "Classer", title: "Rattacher les courriers reçus", output: "Résultats, comptes rendus, demandes : l’agent propose le bon dossier, le type et la date, puis isole les identités douteuses.", review: "Le secrétariat lève les doutes. Le praticien lit chaque document." },
+      { path: "cabinets", stage: "Facturer", title: "Reprendre les rejets du tiers payant", output: "L’agent classe les retours par motif, rapproche les paiements et prépare la correction ou la relance.", review: "La personne en charge valide avant l’envoi." },
+      { path: "etablissements", stage: "Suivre", title: "Repérer les lettres de liaison manquantes", output: "À partir des sorties du jour, l’agent vérifie que la lettre est présente, datée et remise. Il prépare la relance au service, sans rien écrire de médical.", review: "Le médecin rédige et signe la lettre." },
+      { path: "etablissements", stage: "Prouver", title: "Préparer une visite de certification", output: "L’agent réunit par critère les procédures et les preuves, et signale celles qui sont anciennes ou absentes.", review: "Le responsable qualité apprécie les preuves et les conclusions." },
+      { path: "etablissements", stage: "Améliorer", title: "Suivre les actions après un retour d’expérience", output: "À partir du compte rendu validé, l’agent liste les actions, leurs pilotes et leurs échéances, puis prépare les rappels.", review: "Chaque pilote confirme les dates et clôt son action." },
     ],
     guides: [],
     related: ["operations", "telephonique"],
+    cta: { title: "Quel temps administratif pourrait être mieux employé ?", description: "Décrivons ensemble une tâche de votre secrétariat ou de vos fonctions support, et la façon dont une IA pourrait les aider." },
     faq: [
-      {
-        q: "Peut-on commencer sans données de patients ?",
-        a: "Oui. Les procédures internes, consignes d’accueil et documents administratifs sans données de patients constituent des points de départ possibles.",
-      },
-      {
-        q: "Que faut-il prévoir pour les données de santé ?",
-        a: "La nature des données, les responsabilités, les droits d’accès et les obligations d’hébergement, notamment le cadre HDS lorsqu’il s’applique, doivent être étudiés. Un hébergement en France ne suffit pas à garantir un cadre adapté.",
-      },
-      {
-        q: "Avec qui construisez-vous le projet ?",
-        a: "Dans un cabinet, avec le responsable et le secrétariat ou la coordination. Dans un établissement, les équipes concernées, la DSI et les responsables qualité ou données sont associés selon le projet.",
-      },
+      { q: "Peut-on commencer sans données de patients ?", a: "Oui. Les procédures internes, consignes d’accueil et documents administratifs sans données de patients constituent des points de départ possibles." },
+      { q: "Que faut-il prévoir pour les données de santé ?", a: "Si un prestataire les héberge, il doit être certifié hébergeur de données de santé (HDS). Les responsabilités, les droits d’accès, l’information des patients et l’analyse d’impact s’étudient avec vous. Un hébergement en France ne suffit pas à garantir un cadre adapté." },
+      { q: "L’agent peut-il évaluer une urgence ?", a: "Non. Il ne trie pas les situations médicales et n’interprète pas un symptôme. Un message qui en évoque un est transmis à un professionnel, sans être reformulé." },
+      { q: "Avec qui construisez-vous le projet ?", a: "Dans un cabinet, avec le responsable et le secrétariat ou la coordination. Dans un établissement, les équipes concernées, la DSI et les responsables qualité ou données sont associés selon le projet." },
     ],
-    heading: "L’IA pour alléger l’administratif autour du soin.",
-    usesTitle: "Deux organisations, des besoins différents.",
-    cta: {
-      title: "Quel temps administratif pourrait être mieux employé ?",
-      description:
-        "Décrivons ensemble une tâche de votre secrétariat ou de vos fonctions support, et la façon dont une IA pourrait les aider.",
-    },
   },
   {
     slug: "assurance-patrimoine",
     name: "Assurance, courtage & patrimoine",
     group: "professions",
-    audience:
-      "Cabinets de courtage · Conseil en patrimoine · Équipes de gestion",
+    audience: "Cabinets de courtage · Conseil en patrimoine · Équipes de gestion",
     title: "IA pour l’assurance, le courtage et le patrimoine",
+    heading: "L’IA pour préparer les dossiers et mieux servir vos clients.",
     promise: "Préparer les dossiers. Consacrer l’échange au client.",
-    intro:
-      "Collecte de pièces, préparation des rendez-vous et suivi des échéances : Althoce conçoit des agents IA pour les cabinets de courtage et de patrimoine. Le conseil reste entre les mains de vos professionnels.",
-    description:
-      "Formation IA et agents sur mesure pour le courtage et le patrimoine : collecte documentaire, préparation des rendez-vous et suivi administratif des dossiers.",
+    intro: "Recueil des besoins, comparaison des offres, suivi des sinistres : Althoce conçoit des agents IA pour les cabinets de courtage et de patrimoine. Le conseil reste entre les mains de vos professionnels.",
+    description: "Formation IA et agents sur mesure pour le courtage et le patrimoine : collecte documentaire, préparation des rendez-vous et suivi administratif des dossiers.",
     image: "/images/services/coaching-dirigeant.webp",
-    imageAlt:
-      "Deux professionnels préparent un échange autour de documents de travail.",
+    imageAlt: "Deux professionnels préparent un échange autour de documents de travail.",
     trainingImage: "/images/sectors/finance-formation.webp",
     approach: {
-      title: "Retrouver le contexte avant chaque échange.",
-      text: "Les agents réunissent les informations de vos dossiers et préparent le suivi selon les méthodes du cabinet. Votre équipe passe moins de temps à reconstituer l’historique.",
-      deliverables: [
-        "Les pièces manquantes identifiées avant le rendez-vous.",
-        "Une synthèse des échanges et questions en attente.",
-        "Les renouvellements et échéances réunis dans une vue de suivi.",
-      ],
+      title: "Le dossier est prêt.|Le conseil vous appartient.",
+      text: "Nous partons de vos fiches, de vos contrats et de votre logiciel de gestion. Les agents réunissent les faits et leurs dates ; la préconisation et sa justification restent écrites par vos professionnels.",
+      deliverables: ["Les réponses manquantes ressortent avant le rendez-vous.", "Les garanties se comparent ligne à ligne.", "Chaque relance reprend l’état réel du dossier."],
     },
-    boundaries:
-      "Les accès restent limités aux personnes habilitées. Le profil client, les recommandations et le choix des produits ne sont pas confiés à ces agents.",
-    training:
-      "Vos conseillers et gestionnaires apprennent à préparer un rendez-vous et à vérifier une synthèse sans mélanger information factuelle et conseil.",
-    trainingPractice: [
-      "Repérer une pièce ancienne ou manquante.",
-      "Préparer les questions à confirmer avec le client.",
-      "Rédiger un suivi fidèle aux engagements pris.",
+    boundaries: "Les accès restent limités aux personnes habilitées. Le profil client, la recommandation, le choix des produits et la tarification ne sont pas confiés à ces agents.",
+    training: "Conseillers et gestionnaires apprennent à préparer un rendez-vous, à comparer des contrats et à vérifier une synthèse sans mélanger un fait et un conseil.",
+    trainingPractice: ["Compléter une fiche de besoins sans rien supposer.", "Comparer deux contrats, exclusions comprises.", "Rédiger un suivi fidèle aux engagements pris."],
+    usesTitle: "Avant le rendez-vous, après la signature,|le dossier reste à jour.",
+    usesText: "Le courtier et le conseiller en patrimoine n’ouvrent pas les mêmes dossiers. Voici ce qu’un agent peut préparer pour chacun.",
+    paths: [
+      { id: "courtage", label: "Courtage et assurance", title: "Pour les cabinets de courtage", text: "Du recueil des besoins au sinistre, avec la trace de chaque échange." },
+      { id: "patrimoine", label: "Conseil en patrimoine", title: "Pour les conseillers en patrimoine", text: "Une situation à jour avant chaque rendez-vous, et un suivi qui dure." },
     ],
     scenarios: [
-      {
-        title: "Collecte documentaire",
-        output:
-          "L’agent compare les pièces reçues à la liste du cabinet et prépare une demande ciblée pour compléter ou actualiser le dossier.",
-        review: "Le gestionnaire confirme les documents à réclamer.",
-      },
-      {
-        title: "Préparation d’un rendez-vous",
-        output:
-          "L’agent rassemble les notes, documents récents et questions en attente dans une fiche de préparation datée.",
-        review:
-          "Le conseiller actualise les informations avec le client et conduit l’analyse.",
-      },
-      {
-        title: "Suivi des échéances",
-        output:
-          "L’agent réunit les dates de renouvellement et demandes en attente, puis prépare les rappels administratifs.",
-        review:
-          "L’équipe vérifie les dates et valide les messages avant envoi.",
-      },
+      { path: "courtage", stage: "Recueillir", title: "Remplir la fiche des besoins", output: "À partir des notes du rendez-vous, l’agent remplit la fiche, pointe les réponses manquantes ou incohérentes et prépare la trame du conseil.", review: "Le conseiller complète, justifie sa recommandation et signe." },
+      { path: "courtage", stage: "Comparer", title: "Mettre les offres côte à côte", output: "L’agent monte le dossier de souscription, puis présente les propositions reçues au même format : garanties, plafonds, franchises, exclusions.", review: "Le courtier choisit, négocie et conseille." },
+      { path: "courtage", stage: "Suivre", title: "Faire avancer un sinistre", output: "L’agent prépare les demandes de pièces, suit l’expert et la compagnie, et rédige le point d’étape pour l’assuré.", review: "Le gestionnaire tranche les questions de garantie." },
+      { path: "courtage", stage: "Suivre", title: "Répondre à une demande d’attestation", output: "L’agent retrouve le contrat, vérifie qu’il est à jour et prépare le document ou la demande à la compagnie.", review: "Le gestionnaire valide avant l’envoi." },
+      { path: "patrimoine", stage: "Préparer", title: "Réunir le dossier du rendez-vous annuel", output: "Avis d’imposition, relevés, tableaux d’amortissement : l’agent met la situation à jour et signale les pièces trop anciennes.", review: "Le conseiller confirme la situation avec son client." },
+      { path: "patrimoine", stage: "Conseiller", title: "Préparer la trace du conseil", output: "L’agent reprend les objectifs et les contraintes exprimés, puis propose la trame du rapport avec les points à justifier.", review: "Le conseiller rédige et assume la recommandation." },
+      { path: "patrimoine", stage: "Suivre", title: "Repérer les clients à recontacter", output: "Contrat sans mouvement, échéance, changement de vie signalé : l’agent dresse la liste et prépare un message pour chacun.", review: "Le conseiller choisit qui appeler, et quand." },
     ],
     guides: [],
     related: ["operations", "service-client"],
+    cta: { title: "Retrouver plus de temps pour le conseil.", description: "Parlons de la préparation et du suivi qui mobilisent aujourd’hui vos conseillers et gestionnaires." },
     faq: [
-      {
-        q: "L’agent recommande-t-il un contrat ou un placement ?",
-        a: "Non. Il prépare les informations et le suivi administratif. L’analyse des besoins, l’adéquation du conseil et la recommandation restent assurées par les professionnels habilités.",
-      },
-      {
-        q: "Peut-on adapter les agents à notre activité de courtage ?",
-        a: "Oui. Nous partons de vos types de dossiers, pièces et interlocuteurs. Un cabinet de courtage et un cabinet de patrimoine ne travaillent pas avec les mêmes méthodes.",
-      },
-      {
-        q: "Peut-on commencer par la préparation des rendez-vous ?",
-        a: "Oui. Nous pouvons tester ce seul usage sur des documents sélectionnés et mesurer le temps de préparation et de relecture avec votre équipe.",
-      },
+      { q: "L’agent recommande-t-il un contrat ou un placement ?", a: "Non. Il prépare les informations et le suivi administratif. L’analyse des besoins, l’adéquation du conseil et la recommandation restent assurées par les professionnels habilités." },
+      { q: "Peut-il nous aider à justifier notre conseil ?", a: "Il réunit la matière : besoins exprimés, réponses manquantes, offres comparées, dates des échanges. La justification reste la vôtre, et l’agent ne garantit pas à lui seul le respect de vos obligations." },
+      { q: "Peut-on adapter les agents à notre activité de courtage ?", a: "Oui. Nous partons de vos types de dossiers, pièces et interlocuteurs. Un cabinet de courtage et un cabinet de patrimoine ne travaillent pas avec les mêmes méthodes." },
+      { q: "Peut-on commencer par la préparation des rendez-vous ?", a: "Oui. Nous pouvons tester ce seul usage sur des documents sélectionnés et mesurer le temps de préparation et de relecture avec votre équipe." },
     ],
-    heading: "L’IA pour préparer les dossiers et mieux servir vos clients.",
-    usesTitle: "Des agents au service du suivi de vos dossiers.",
-    cta: {
-      title: "Retrouver plus de temps pour le conseil.",
-      description:
-        "Parlons de la préparation et du suivi qui mobilisent aujourd’hui vos conseillers et gestionnaires.",
-    },
   },
   {
     slug: "immobilier",
@@ -381,79 +199,48 @@ export const sectorStories: SectorStory[] = [
     group: "professions",
     audience: "Transaction · Gestion locative · Syndics",
     title: "IA pour les agences immobilières et les syndics",
+    heading: "L’IA pour suivre vos biens, vos dossiers et vos clients.",
     promise: "Un dossier suivi. Un interlocuteur disponible.",
-    intro:
-      "Transaction, gestion locative ou syndic : Althoce conçoit des agents IA autour de vos dossiers et forme vos équipes. L’objectif : retrouver l’information plus vite et faire avancer les demandes sans multiplier les ressaisies.",
-    description:
-      "Agents IA et formation pour l’immobilier : dossiers de transaction, demandes locatives et préparation des assemblées, adaptés à vos outils et validations.",
+    intro: "Transaction, gestion locative ou syndic : Althoce conçoit des agents IA autour de vos dossiers et forme vos équipes. L’objectif : retrouver l’information plus vite et faire avancer les demandes sans multiplier les ressaisies.",
+    description: "Agents IA et formation pour l’immobilier : dossiers de transaction, demandes locatives et préparation des assemblées, adaptés à vos outils et validations.",
     image: "/images/sectors/immobilier.webp",
-    imageAlt:
-      "Des professionnels de l’immobilier examinent un dossier dans leur agence.",
+    imageAlt: "Des professionnels de l’immobilier examinent un dossier dans leur agence.",
     trainingImage: "/images/sectors/immobilier-atelier.webp",
     approach: {
-      title: "Chaque demande rattachée au bon bien.",
-      text: "Vos agents relient les pièces, les échanges et les tâches dans vos outils de gestion. Le suivi s’adapte à votre activité : vendre un bien, gérer une location ou préparer une assemblée.",
-      deliverables: [
-        "Une vue des pièces encore attendues.",
-        "L’historique utile avant de répondre à un locataire.",
-        "Les documents de copropriété réunis par sujet.",
-      ],
+      title: "Chaque demande rattachée|au bon bien.",
+      text: "Nous relions votre logiciel métier, votre messagerie et vos documents. L’agent retrouve le bien, le bail ou la copropriété, puis prépare la suite là où vous travaillez déjà.",
+      deliverables: ["Un dossier de vente suivi dès la signature du mandat.", "L’historique complet avant de répondre à un locataire.", "Les devis et les pièces réunis résolution par résolution."],
     },
-    boundaries:
-      "Vos équipes gardent la décision sur les locataires, les interventions et les engagements. Les dossiers personnels restent accessibles aux seules personnes habilitées.",
-    training:
-      "Négociateurs, gestionnaires et collaborateurs de syndic pratiquent sur des situations propres à leur activité.",
-    trainingPractice: [
-      "Préparer une fiche de visite fiable.",
-      "Résumer une demande et les actions déjà engagées.",
-      "Rédiger une réponse avec les bonnes pièces du dossier.",
+    boundaries: "Vos équipes gardent la décision sur les locataires, les prix, les interventions et les engagements. Les dossiers personnels restent accessibles aux seules personnes habilitées.",
+    training: "Négociateurs, gestionnaires et collaborateurs de syndic pratiquent sur des situations propres à leur activité.",
+    trainingPractice: ["Préparer une annonce à partir des pièces du bien.", "Résumer un signalement et ce qui a déjà été fait.", "Reconnaître un justificatif qu’il ne faut pas demander."],
+    usesTitle: "Transaction, gestion, syndic :|à chaque métier ses dossiers.",
+    usesText: "Vendre un bien, gérer un bail, préparer une assemblée. Voici ce qu’un agent peut prendre en charge avant votre décision.",
+    paths: [
+      { id: "transaction", label: "Transaction", title: "Pour la transaction", text: "Du mandat à la visite, un dossier qui ne prend pas de retard." },
+      { id: "gestion", label: "Gestion locative", title: "Pour la gestion locative", text: "Répondre vite au locataire, sans perdre l’historique du logement." },
+      { id: "syndic", label: "Syndic", title: "Pour les syndics", text: "Préparer l’assemblée, puis faire vivre ce qui a été voté." },
     ],
     scenarios: [
-      {
-        title: "Transaction : compléter le dossier de vente",
-        output:
-          "L’agent suit les pièces reçues pour le bien, repère celles qui manquent et prépare les demandes au vendeur.",
-        review:
-          "Le négociateur vérifie la validité des documents avant de les transmettre.",
-      },
-      {
-        title: "Gestion locative : traiter une demande avec son historique",
-        output:
-          "L’agent réunit le signalement du locataire, les échanges précédents et les interventions déjà réalisées pour préparer la réponse.",
-        review:
-          "Le gestionnaire apprécie l’urgence et décide de l’intervention.",
-      },
-      {
-        title: "Syndic : préparer les sujets d’assemblée",
-        output:
-          "L’agent classe les devis, correspondances et justificatifs par sujet pour faciliter la préparation du dossier.",
-        review:
-          "Le syndic vérifie les documents, les résolutions et les formalités.",
-      },
+      { path: "transaction", stage: "Constituer", title: "Compléter le dossier dès le mandat", output: "Titre, diagnostics, taxe foncière, documents de copropriété : l’agent dresse la liste, prépare les demandes et suit les dates de validité.", review: "Le négociateur contrôle chaque pièce." },
+      { path: "transaction", stage: "Publier", title: "Préparer une annonce exacte", output: "L’agent rédige à partir des pièces, vérifie la présence des mentions attendues et signale un écart de surface ou de classe énergie.", review: "Le négociateur valide et publie." },
+      { path: "transaction", stage: "Suivre", title: "Rendre compte d’une visite", output: "À partir d’une note vocale, l’agent met la fiche à jour et prépare le retour au vendeur et la relance de l’acquéreur.", review: "Le négociateur relit et envoie." },
+      { path: "gestion", stage: "Répondre", title: "Traiter le signalement d’un locataire", output: "L’agent retrouve le bail, la dernière intervention et le contrat d’entretien, puis prépare la réponse et l’ordre de service.", review: "Le gestionnaire apprécie l’urgence et engage la dépense." },
+      { path: "gestion", stage: "Louer", title: "Vérifier un dossier de candidature", output: "L’agent contrôle la liste des pièces autorisées et isole celles que vous ne pouvez pas demander. Il ne note ni ne classe les candidats.", review: "Le gestionnaire décide, avec le propriétaire." },
+      { path: "gestion", stage: "Encaisser", title: "Suivre loyers, charges et indexations", output: "L’agent pointe les règlements, calcule l’indexation prévue au bail et prépare quittances, décomptes et relances.", review: "Le gestionnaire valide avant tout envoi." },
+      { path: "syndic", stage: "Préparer", title: "Monter le dossier d’assemblée", output: "Demandes des copropriétaires, devis, comptes, annexes : l’agent réunit les pièces par résolution et signale ce qui manque.", review: "Le syndic rédige les résolutions et convoque." },
+      { path: "syndic", stage: "Exécuter", title: "Passer du procès-verbal aux actions", output: "Notifications, ordres de service, appels de fonds : l’agent prépare la suite de chaque décision votée.", review: "Le syndic valide chaque engagement." },
+      { path: "syndic", stage: "Surveiller", title: "Suivre les échéances de chaque immeuble", output: "DPE collectif, plan de travaux, contrats, assurances, contrôles : l’agent tient le tableau et prépare les rappels.", review: "Le gestionnaire décide de ce qui passe à l’ordre du jour." },
     ],
     guides: ["claude-data-gouv-20-prompts"],
     related: ["operations", "service-client"],
+    cta: { title: "Quel dossier vous fait perdre le fil ?", description: "Parlons des demandes qui s’accumulent et des informations que votre équipe doit sans cesse rechercher." },
     faq: [
-      {
-        q: "Faut-il changer de logiciel immobilier ?",
-        a: "Nous étudions d’abord les connexions ou exports de votre logiciel actuel. Le projet s’appuie sur vos références de biens et de dossiers.",
-      },
-      {
-        q: "L’IA peut-elle choisir un locataire ?",
-        a: "Les agents présentés préparent les dossiers et le suivi. Ils ne sélectionnent ni ne notent les candidats. Les décisions restent prises par les professionnels.",
-      },
-      {
-        q: "La formation convient-elle à une petite agence ?",
-        a: "Oui. Nous adaptons le programme aux tâches, aux outils et au niveau de l’équipe. Une formation peut suffire pour démarrer, sans projet d’agent connecté.",
-      },
+      { q: "Faut-il changer de logiciel immobilier ?", a: "Nous étudions d’abord les connexions ou exports de votre logiciel actuel. Le projet s’appuie sur vos références de biens et de dossiers." },
+      { q: "L’IA peut-elle choisir un locataire ?", a: "Non. Les agents présentés préparent les dossiers et le suivi. Ils ne sélectionnent ni ne notent les candidats. Les décisions restent prises par les professionnels." },
+      { q: "Un agent peut-il répondre aux demandes reçues le soir ?", a: "Oui, si vous le souhaitez. Il s’appuie sur la fiche du bien, précise qu’il est un assistant IA, pose les questions utiles et propose un créneau. Le négociateur reprend la conversation." },
+      { q: "La formation convient-elle à une petite agence ?", a: "Oui. Nous adaptons le programme aux tâches, aux outils et au niveau de l’équipe. Une formation peut suffire pour démarrer, sans projet d’agent connecté." },
     ],
-    heading: "L’IA pour suivre vos biens, vos dossiers et vos clients.",
-    usesTitle: "Des agents pour vos trois activités.",
-    cta: {
-      title: "Quel dossier vous fait perdre le fil ?",
-      description:
-        "Parlons des demandes qui s’accumulent et des informations que votre équipe doit sans cesse rechercher.",
-    },
   },
   {
     slug: "commerce-distribution",
@@ -461,90 +248,43 @@ export const sectorStories: SectorStory[] = [
     group: "organisations",
     audience: "Entreprises B2B · Négoce · Développement commercial",
     title: "IA pour le commerce et le négoce",
+    heading: "L’IA pour prospecter, répondre et faire avancer vos ventes.",
     promise: "Plus de temps pour faire avancer vos affaires.",
-    intro:
-      "Althoce conçoit des agents IA qui préparent la prospection, le suivi des devis et les réponses aux appels d’offres. Reliés à vos outils commerciaux, ils laissent davantage de place aux échanges avec vos clients.",
-    description:
-      "IA pour le commerce B2B et le négoce : prospection, devis, relances et appels d’offres. Formation et agents sur mesure connectés à votre organisation commerciale.",
+    intro: "De la demande de prix à la facture, Althoce conçoit des agents IA qui préparent devis, commandes, relances et appels d’offres. Reliés à vos outils commerciaux, ils laissent davantage de place aux échanges avec vos clients.",
+    description: "IA pour le commerce B2B et le négoce : prospection, devis, relances et appels d’offres. Formation et agents sur mesure connectés à votre organisation commerciale.",
     image: "/images/sectors/commerce-distribution.webp",
-    imageAlt:
-      "Une équipe commerciale prépare ses dossiers et ses échanges clients au bureau.",
+    imageAlt: "Une équipe commerciale prépare ses dossiers et ses échanges clients au bureau.",
     trainingImage: "/images/sectors/commerce-distribution-atelier.webp",
     approach: {
-      title: "Des agents construits autour de votre cycle de vente.",
-      text: "Nous relions les informations des comptes, des offres et des échanges pour que vos équipes disposent du bon contexte au moment d’agir.",
-      deliverables: [
-        "Une prospection préparée selon vos critères de ciblage.",
-        "Des devis suivis avec l’historique de la relation.",
-        "Des réponses aux consultations fondées sur vos références réelles.",
-      ],
+      title: "Des agents construits|autour de votre cycle de vente.",
+      text: "Nous relions votre CRM, votre logiciel de gestion et votre messagerie. L’agent travaille avec vos tarifs, vos stocks et l’historique du client. La commande reste en attente tant que personne ne l’a validée.",
+      deliverables: ["Une demande de prix devient un devis à relire.", "Une commande arrive saisie, avec ses doutes signalés.", "Un litige s’ouvre avec toutes ses pièces."],
     },
-    boundaries:
-      "Vos commerciaux gardent la main sur les contacts, les prix et les engagements. Les envois suivent les règles de prospection et les validations définies avec vous.",
-    training:
-      "Vos commerciaux travaillent sur leurs rendez-vous, offres et relances pour utiliser l’IA avec précision et conserver leur ton.",
-    trainingPractice: [
-      "Préparer un rendez-vous à partir du contexte client.",
-      "Transformer des notes en suivi commercial.",
-      "Vérifier une réponse aux exigences d’un appel d’offres.",
-    ],
+    boundaries: "Vos commerciaux gardent la main sur les contacts, les prix et les engagements. Les envois suivent les règles de prospection et les validations définies avec vous.",
+    training: "Commerciaux et administration des ventes travaillent sur leurs demandes de prix, leurs commandes et leurs relances, avec leur ton et leurs tarifs.",
+    trainingPractice: ["Passer d’un mail client à un devis vérifiable.", "Repérer une référence ambiguë avant la saisie.", "Vérifier une réponse aux exigences d’un appel d’offres."],
+    usesTitle: "De la prospection à la facture,|chaque étape est préparée.",
+    usesText: "Le négoce se joue dans la vitesse de réponse et la justesse de la commande. Voici où un agent peut vous avancer.",
     scenarios: [
-      {
-        title: "Prospection ciblée",
-        output:
-          "L’agent rassemble les informations utiles sur les comptes qui correspondent à vos critères et prépare un angle de prise de contact.",
-        review: "Le commercial choisit les prospects et valide le message.",
-      },
-      {
-        title: "Suivi des devis",
-        output:
-          "L’agent retrouve la proposition, les échanges et les questions restées ouvertes pour préparer une relance adaptée.",
-        review:
-          "Le commercial confirme les prix, disponibilités et engagements.",
-      },
-      {
-        title: "Réponse aux appels d’offres",
-        output:
-          "L’agent relève les exigences du dossier, réunit les références et prépare une trame de réponse ou de mémoire technique. Les justificatifs manquants sont signalés.",
-        review:
-          "L’équipe décide de répondre, valide le chiffrage et les capacités annoncées, puis dépose l’offre.",
-      },
-      {
-        title: "Transmission à l’ADV",
-        output:
-          "À partir de l’offre acceptée, l’agent prépare la fiche de commande et signale les références ou conditions à compléter.",
-        review: "L’ADV vérifie la commande avant confirmation au client.",
-      },
+      { stage: "Chiffrer", title: "Transformer une demande de prix en devis", output: "L’agent retrouve les articles, les équivalences, le tarif du client et le délai, puis prépare le devis en brouillon.", review: "Le commercial décide de la remise, des substitutions et de l’envoi." },
+      { stage: "Chiffrer", title: "Préparer un appel d’offres", output: "L’agent relève les exigences, réunit références et attestations, puis prépare la trame de réponse avec ce qui manque.", review: "L’équipe décide de répondre, chiffre et dépose l’offre." },
+      { stage: "Commander", title: "Saisir la commande reçue par mail", output: "PDF, tableau ou trois lignes de texte : l’agent rapproche les références du client de vos articles, applique son tarif et prépare la commande.", review: "L’administration des ventes lève les doutes et valide." },
+      { stage: "Commander", title: "Contrôler la réponse du fournisseur", output: "Prix, quantité, date : l’agent compare l’accusé de réception à votre commande et liste les clients touchés par un décalage.", review: "L’acheteur accepte ou conteste." },
+      { stage: "Facturer", title: "Comprendre une facture rejetée", output: "L’agent compare facture, commande et bon de livraison, trouve l’écart et prépare l’avoir ou la réponse.", review: "La comptabilité vérifie et émet le document." },
+      { stage: "Développer", title: "Relancer les devis et ouvrir de nouveaux comptes", output: "L’agent repère les devis sans réponse et les prix à actualiser. Il prépare aussi un angle de contact pour les entreprises qui correspondent à vos critères.", review: "Le commercial choisit, personnalise et envoie." },
     ],
     guides: [],
     related: ["commercial"],
-    caseSlug: "negoce-vins-bordelais-agent-ia-sdr",
-    caseLabel: "Un projet de prospection dans le négoce de vins bordelais",
+    caseSlug: "distributeur-b2b-agent-ia-ops",
+    caseLabel: "Un projet d’administration des ventes chez un distributeur B2B",
+    cta: { title: "Où votre cycle de vente perd-il du temps ?", description: "Prospection, devis ou appels d’offres : choisissons ensemble la première étape à alléger pour votre équipe." },
     faq: [
-      {
-        q: "Les appels d’offres publics et privés sont-ils concernés ?",
-        a: "Oui. Le travail de préparation dépend du dossier de consultation : exigences, pièces, références et réponse technique. Votre équipe garde la décision de candidater, la validation des engagements et le dépôt.",
-      },
-      {
-        q: "Faut-il changer de CRM ?",
-        a: "Nous partons de votre CRM et de votre messagerie. Les possibilités de connexion sont vérifiées avant de choisir le premier usage à mettre en place.",
-      },
-      {
-        q: "L’agent peut-il envoyer les relances ?",
-        a: "Cela se définit avec vous. Il peut d’abord préparer des brouillons. Un éventuel envoi repose sur des règles validées, les droits de contact et un suivi des oppositions.",
-      },
-      {
-        q: "Peut-on former les commerciaux avant de créer un agent ?",
-        a: "Oui. La formation peut commencer par la préparation des rendez-vous ou des offres, avec vos outils actuels.",
-      },
+      { q: "Les appels d’offres publics et privés sont-ils concernés ?", a: "Oui. Le travail de préparation dépend du dossier de consultation : exigences, pièces, références et réponse technique. Votre équipe garde la décision de candidater, la validation des engagements et le dépôt." },
+      { q: "Faut-il changer de CRM ou de logiciel de gestion ?", a: "Non. Nous partons de vos outils et de votre messagerie. Les possibilités de connexion sont vérifiées avant de choisir le premier usage à mettre en place." },
+      { q: "L’agent peut-il enregistrer une commande tout seul ?", a: "Nous conseillons de commencer par une commande préparée et mise en attente. Les références ambiguës, les prix inhabituels et les dépassements d’encours remontent à votre équipe. Les règles évoluent ensuite avec vous." },
+      { q: "Êtes-vous une plateforme de facturation électronique ?", a: "Non. La transmission passe par la plateforme agréée que vous avez choisie. Nos agents interviennent autour : écarts, rejets et pièces à réunir." },
+      { q: "Peut-on former les commerciaux avant de créer un agent ?", a: "Oui. La formation peut commencer par la préparation des rendez-vous ou des offres, avec vos outils actuels." },
     ],
-    heading: "L’IA pour prospecter, répondre et faire avancer vos ventes.",
-    usesTitle: "Des agents de la prospection à la commande.",
-    cta: {
-      title: "Où votre cycle de vente perd-il du temps ?",
-      description:
-        "Prospection, devis ou appels d’offres : choisissons ensemble la première étape à alléger pour votre équipe.",
-    },
   },
   {
     slug: "industrie",
@@ -552,87 +292,42 @@ export const sectorStories: SectorStory[] = [
     group: "organisations",
     audience: "PME industrielles · Achats · Qualité · Fonctions support",
     title: "IA pour les PME industrielles",
+    heading: "L’IA pour alléger le travail documentaire de votre industrie.",
     promise: "Le bon document, pour la bonne décision.",
-    intro:
-      "Devis fournisseurs, procédures qualité, dossiers de consultation : Althoce conçoit des agents IA et forme vos équipes pour retrouver, comparer et préparer les informations nécessaires à leurs décisions.",
-    description:
-      "IA pour l’industrie : comparaison d’offres fournisseurs, documentation qualité et transmission des actions. Formation et agents adaptés aux processus de votre PME.",
+    intro: "Consultations, achats, réclamations, notices : Althoce conçoit des agents IA et forme vos équipes pour préparer les dossiers qui entourent la production. Chaque décision technique reste entre vos mains.",
+    description: "IA pour l’industrie : comparaison d’offres fournisseurs, documentation qualité et transmission des actions. Formation et agents adaptés aux processus de votre PME.",
     image: "/images/sectors/industrie.webp",
-    imageAlt:
-      "Des collègues d’une entreprise industrielle examinent des dossiers techniques au bureau.",
+    imageAlt: "Des collègues d’une entreprise industrielle examinent des dossiers techniques au bureau.",
     trainingImage: "/images/sectors/industrie-atelier.webp",
     approach: {
-      title: "Vos documents techniques deviennent plus faciles à exploiter.",
-      text: "Les agents s’appuient sur vos références et vos versions approuvées. Ils rapprochent les informations dispersées pour éviter à vos équipes de recommencer les mêmes recherches.",
-      deliverables: [
-        "Des offres fournisseurs présentées sur une base comparable.",
-        "La bonne version d’une procédure à portée de main.",
-        "Les constats et justificatifs réunis pour les revues qualité.",
-      ],
+      title: "Vos documents techniques|deviennent plus faciles à exploiter.",
+      text: "Nous partons de vos versions approuvées, de votre logiciel de gestion et de votre historique de fabrication. La qualité des données compte autant que l’outil : nous commençons là où elles sont déjà fiables.",
+      deliverables: ["Des consultations lues, avec leurs points à clarifier.", "Des offres comparées sur une même base.", "Un lot, son certificat et ses contrôles réunis."],
     },
-    boundaries:
-      "Les décisions qualité, les engagements d’achat et les consignes de sécurité restent validés par vos responsables. Ces usages ne pilotent pas les machines.",
-    training:
-      "Acheteurs, responsables qualité et fonctions support s’exercent sur leurs documents pour apprendre à comparer, retrouver une référence et vérifier une synthèse.",
-    trainingPractice: [
-      "Comparer les prix et exclusions de plusieurs devis.",
-      "Vérifier la version d’une procédure.",
-      "Préparer une synthèse de non-conformité à partir des constats.",
-    ],
+    boundaries: "Les décisions qualité, les engagements d’achat, l’analyse de risques et les consignes de sécurité restent validés par vos responsables. Ces usages ne pilotent pas les machines.",
+    training: "Deviseurs, acheteurs, responsables qualité et fonctions support s’exercent sur leurs documents pour apprendre à comparer, retrouver une référence et vérifier une synthèse.",
+    trainingPractice: ["Lire une consultation et lister les questions au client.", "Comparer les prix et les exclusions de plusieurs devis.", "Préparer une synthèse de non-conformité à partir des constats."],
+    usesTitle: "De la consultation à la maintenance,|les dossiers sont préparés.",
+    usesText: "Autour de chaque pièce fabriquée, il y a un plan, un devis, un certificat, une notice. C’est là qu’un agent peut vous aider.",
     scenarios: [
-      {
-        title: "Comparaison des offres fournisseurs",
-        output:
-          "L’agent remet les devis dans une grille commune : prix, unités, options, transport et délais. Les différences de périmètre ressortent.",
-        review: "L’acheteur vérifie les conditions et conduit la négociation.",
-      },
-      {
-        title: "Préparation des revues de non-conformité",
-        output:
-          "L’agent rassemble constats, photos et échanges dans une synthèse chronologique, avec les éléments encore manquants.",
-        review:
-          "L’équipe qualité établit les causes et décide des mesures à prendre.",
-      },
-      {
-        title: "Recherche dans les procédures",
-        output:
-          "L’agent retrouve le passage utile dans les documents approuvés et indique la version utilisée.",
-        review:
-          "Le responsable confirme que la procédure s’applique à la situation.",
-      },
-      {
-        title: "Préparation d’une réponse technique",
-        output:
-          "L’agent rapproche le cahier des charges des capacités et références documentées de l’entreprise pour préparer la réponse.",
-        review:
-          "Les équipes techniques et commerciales valident la faisabilité et les engagements.",
-      },
+      { stage: "Chiffrer", title: "Préparer le chiffrage d’une consultation", output: "L’agent lit le plan et le cahier des charges : matière, tolérances, traitements, quantités. Il retrouve les pièces proches déjà fabriquées et liste les questions à poser.", review: "Le deviseur fixe la gamme, le prix et la marge." },
+      { stage: "Acheter", title: "Comparer les offres fournisseurs", output: "Prix, unités, options, transport, délais : l’agent met les devis dans une même grille et fait ressortir les différences de périmètre.", review: "L’acheteur vérifie les conditions et négocie." },
+      { stage: "Contrôler", title: "Ouvrir une réclamation client", output: "Photos, numéro de lot, relevés de contrôle : l’agent remonte l’historique et prépare les premières étapes du 8D.", review: "L’équipe qualité établit les causes et répond." },
+      { stage: "Contrôler", title: "Vérifier un certificat matière", output: "L’agent compare les valeurs à la spécification, rattache le certificat au lot et signale une valeur hors tolérance.", review: "La qualité libère ou bloque le lot." },
+      { stage: "Documenter", title: "Mettre à jour une notice", output: "L’agent assemble la notice à partir des versions approuvées et signale les rubriques ou les langues manquantes.", review: "Le bureau d’études valide et signe." },
+      { stage: "Dépanner", title: "Retrouver une panne déjà connue", output: "L’agent cherche les interventions proches, le mode opératoire et la pièce de rechange, puis prépare le bon d’intervention.", review: "Le technicien pose le diagnostic et sécurise la machine." },
     ],
     guides: ["copilot-8-cas-usage"],
     related: ["achats"],
     caseSlug: "eti-industrielle-agent-ia-achats",
     caseLabel: "La préparation des achats dans une ETI industrielle",
+    cta: { title: "Quel dossier mobilise trop de temps dans vos équipes ?", description: "Comparaison de devis, documentation qualité ou réponse technique : partons de votre priorité." },
     faq: [
-      {
-        q: "Peut-on démarrer à partir de fichiers ?",
-        a: "Oui. Des exports ou documents sélectionnés permettent de tester un usage avant d’envisager une connexion à l’ERP ou à la gestion documentaire.",
-      },
-      {
-        q: "Comment éviter d’utiliser une ancienne procédure ?",
-        a: "Nous identifions les documents de référence et leur responsable. L’agent doit montrer la version utilisée et signaler une référence manquante ou ambiguë.",
-      },
-      {
-        q: "Intervenez-vous sur le pilotage des machines ?",
-        a: "Les usages présentés concernent les documents et les fonctions support. Ils ne commandent pas les machines et ne prennent pas de décision de sécurité.",
-      },
+      { q: "L’agent peut-il chiffrer une pièce tout seul ?", a: "Non. Il prépare la feuille de chiffrage à partir de votre historique : pièces proches, temps connus, questions ouvertes. Si les données manquent, il le dit. Le prix et la marge restent ceux du deviseur." },
+      { q: "Peut-on démarrer à partir de fichiers ?", a: "Oui. Des exports ou documents sélectionnés permettent de tester un usage avant d’envisager une connexion à l’ERP ou à la gestion documentaire." },
+      { q: "Comment éviter d’utiliser une ancienne procédure ?", a: "Nous identifions les documents de référence et leur responsable. L’agent doit montrer la version utilisée et signaler une référence manquante ou ambiguë." },
+      { q: "Intervenez-vous sur le pilotage des machines ?", a: "Non. Les usages présentés concernent les documents et les fonctions support. Ils ne commandent pas les machines et ne prennent pas de décision de sécurité." },
     ],
-    heading: "L’IA pour alléger le travail documentaire de votre industrie.",
-    usesTitle: "Des agents pour les achats, la qualité et les offres.",
-    cta: {
-      title: "Quel dossier mobilise trop de temps dans vos équipes ?",
-      description:
-        "Comparaison de devis, documentation qualité ou réponse technique : partons de votre priorité.",
-    },
   },
   {
     slug: "marketing-communication",
@@ -640,85 +335,40 @@ export const sectorStories: SectorStory[] = [
     group: "organisations",
     audience: "Dirigeants d’agence · Chefs de projet · Équipes de production",
     title: "IA pour les agences marketing et communication",
+    heading: "L’IA pour fluidifier la production de votre agence.",
     promise: "Garder du temps pour les idées et les clients.",
-    intro:
-      "Du brief au bilan de campagne, Althoce conçoit des agents IA adaptés à vos méthodes et forme vos équipes. Les informations restent rattachées au bon client, et vos créatifs gardent la direction des idées.",
-    description:
-      "Formation IA et agents sur mesure pour agences marketing : briefs, bilans de campagne, production multi-clients et circuits de validation des livrables.",
+    intro: "Du brief au bilan de campagne, Althoce conçoit des agents IA adaptés à vos méthodes et forme vos équipes. Chaque client garde ses consignes et ses données, et vos créatifs gardent la direction des idées.",
+    description: "Formation IA et agents sur mesure pour agences marketing : briefs, bilans de campagne, production multi-clients et circuits de validation des livrables.",
     image: "/images/sectors/marketing-communication.webp",
-    imageAlt:
-      "Une équipe d’agence prépare des contenus et échange autour d’un projet client.",
+    imageAlt: "Une équipe d’agence prépare des contenus et échange autour d’un projet client.",
     trainingImage: "/images/sectors/marketing-communication-atelier.webp",
     approach: {
-      title: "Moins de reprises entre le brief et la livraison.",
-      text: "Les agents réunissent les échanges, les consignes de marque et les données de campagne pour préparer le travail des chefs de projet et de la production.",
-      deliverables: [
-        "Un brief clair avant de lancer la production.",
-        "Les retours client réunis sur la bonne version.",
-        "Des bilans préparés à partir des données de campagne.",
-      ],
+      title: "Moins de reprises|entre le brief et la livraison.",
+      text: "Nous partons d’un livrable qui revient souvent et de vos outils : régies, gestion de projet, messagerie. Chaque client a son espace, sa charte et ses exemples approuvés.",
+      deliverables: ["Un brief comparé au devis signé.", "Les retours client réunis sur la bonne version.", "La trace de l’IA conservée avec chaque livrable."],
     },
-    boundaries:
-      "Les données et les consignes restent séparées par client. Votre équipe valide les contenus, les budgets et les publications.",
-    training:
-      "Chefs de projet et créatifs pratiquent sur les livrables de l’agence : transformer un brief, décliner un message et vérifier une analyse.",
-    trainingPractice: [
-      "Préparer un brief à partir d’un échange client.",
-      "Conserver le ton de chaque marque.",
-      "Contrôler les chiffres d’un bilan de campagne.",
-    ],
+    boundaries: "Les données et les consignes restent séparées par client. Votre équipe valide les contenus, les budgets et les publications.",
+    training: "Chefs de projet et créatifs pratiquent sur les livrables de l’agence : transformer un échange en brief, décliner un message, vérifier une analyse.",
+    trainingPractice: ["Préparer un brief à partir d’un échange client.", "Conserver le ton de chaque marque.", "Décider quand et comment signaler l’usage de l’IA."],
+    usesTitle: "Du brief au bilan,|la production avance sans se perdre.",
+    usesText: "Quatre temps rythment un projet d’agence. Voici ce qu’un agent peut préparer pour vos chefs de projet et vos créatifs.",
     scenarios: [
-      {
-        title: "Passage du brief en production",
-        output:
-          "L’agent transforme les notes et échanges en brief structuré : objectif, livrables, contraintes et questions à confirmer.",
-        review:
-          "Le chef de projet valide le brief et le périmètre avec le client.",
-      },
-      {
-        title: "Bilan de campagne",
-        output:
-          "L’agent rassemble les exports des canaux et prépare une synthèse des résultats, avec les périodes et sources utilisées.",
-        review:
-          "Le responsable vérifie les calculs et formule les recommandations.",
-      },
-      {
-        title: "Consolidation des retours client",
-        output:
-          "L’agent regroupe les commentaires sur le livrable et fait ressortir les contradictions ou décisions en attente.",
-        review: "Le chef de projet arbitre avant la reprise par la production.",
-      },
-      {
-        title: "Déclinaisons éditoriales",
-        output:
-          "À partir d’un message approuvé, l’agent prépare des variantes pour les formats demandés en respectant les consignes de marque.",
-        review:
-          "L’équipe créative sélectionne, retravaille et valide avant publication.",
-      },
+      { stage: "Cadrer", title: "Passer du rendez-vous au brief", output: "À partir du compte rendu, l’agent rédige le brief et le rétroplanning, les compare au devis signé et signale ce qui dépasse.", review: "Le chef de projet valide, ou propose un avenant." },
+      { stage: "Cadrer", title: "Préparer une compétition", output: "L’agent relève les critères, les livrables et les échéances, ressort vos références autorisées et propose une trame.", review: "La direction décide d’y aller et chiffre." },
+      { stage: "Produire", title: "Décliner une création approuvée", output: "Formats, longueurs, canaux : l’agent prépare les versions et vérifie la charte et les mentions prévues.", review: "L’équipe créative retouche et choisit." },
+      { stage: "Valider", title: "Réunir les retours du client", output: "Mails, commentaires, message vocal : l’agent les range par version et fait ressortir les contradictions.", review: "Le chef de projet arbitre avant la reprise." },
+      { stage: "Valider", title: "Noter la part de l’IA avant le bon à tirer", output: "L’agent garde la trace de ce qui est généré ou retouché, déroule votre grille et propose une mention.", review: "La direction de création tranche." },
+      { stage: "Mesurer", title: "Monter le bilan de campagne", output: "L’agent réunit les données des régies et du site, vérifie les périodes et compare au plan média.", review: "Le responsable explique les résultats et recommande." },
     ],
     guides: ["guide-claude-meta-ads"],
     related: ["marketing", "operations"],
+    cta: { title: "Quelle étape ralentit vos livraisons ?", description: "Partons d’un brief, d’un bilan ou d’un cycle de retours que votre équipe aimerait simplifier." },
     faq: [
-      {
-        q: "Comment conserver la voix de chaque client ?",
-        a: "Les agents utilisent des consignes et exemples validés propres à chaque marque. Les espaces et accès sont séparés par client, puis testés avec votre équipe.",
-      },
-      {
-        q: "Peut-on commencer par un seul livrable ?",
-        a: "Oui. Un bilan mensuel ou la préparation d’un brief permet de tester l’apport de l’agent et l’effort de relecture avant d’étendre l’usage.",
-      },
-      {
-        q: "L’agent gère-t-il les budgets publicitaires ?",
-        a: "Les agents présentés préparent la production et l’analyse. Le choix des campagnes, les budgets et la publication restent validés par vos responsables.",
-      },
+      { q: "Comment conserver la voix de chaque client ?", a: "Les agents utilisent des consignes et exemples validés propres à chaque marque. Les espaces et accès sont séparés par client, puis testés avec votre équipe." },
+      { q: "Tous nos contenus créés avec l’IA doivent-ils porter une mention ?", a: "Non, pas tous. La règle européenne vise notamment les images, sons et vidéos qui imitent le réel et peuvent tromper. L’agent suit votre grille et garde la trace des choix. Il ne remplace ni un avis juridique ni celui de l’ARPP." },
+      { q: "Peut-on commencer par un seul livrable ?", a: "Oui. Un bilan mensuel ou la préparation d’un brief permet de tester l’apport de l’agent et l’effort de relecture avant d’étendre l’usage." },
+      { q: "L’agent gère-t-il les budgets publicitaires ?", a: "Non. Les agents présentés préparent la production et l’analyse. Le choix des campagnes, les budgets et la publication restent validés par vos responsables." },
     ],
-    heading: "L’IA pour fluidifier la production de votre agence.",
-    usesTitle: "Des agents pour les étapes répétitives de la production.",
-    cta: {
-      title: "Quelle étape ralentit vos livraisons ?",
-      description:
-        "Partons d’un brief, d’un bilan ou d’un cycle de retours que votre équipe aimerait simplifier.",
-    },
   },
   {
     slug: "associations",
@@ -726,86 +376,40 @@ export const sectorStories: SectorStory[] = [
     group: "organisations",
     audience: "Associations · Fédérations · Fondations · Réseaux",
     title: "IA pour les associations et les fédérations",
+    heading: "L’IA pour donner plus de temps à votre mission.",
     promise: "Moins de suivi dispersé. Plus de place pour votre mission.",
-    intro:
-      "Adhésions, demandes de subvention et bilans d’activité : Althoce forme vos salariés et bénévoles et conçoit des agents IA adaptés aux moyens de votre association.",
-    description:
-      "Formation IA et agents sur mesure pour associations : adhésions, demandes de subvention, bilans d’activité et transmission entre salariés et bénévoles.",
+    intro: "Subventions, reçus fiscaux, adhésions, assemblée générale : Althoce forme vos salariés et bénévoles et conçoit des agents IA adaptés aux moyens de votre association.",
+    description: "Formation IA et agents sur mesure pour associations : adhésions, demandes de subvention, bilans d’activité et transmission entre salariés et bénévoles.",
     image: "/images/sectors/associations.webp",
-    imageAlt:
-      "Des membres d’une équipe associative préparent des documents dans un espace de travail partagé.",
+    imageAlt: "Des membres d’une équipe associative préparent des documents dans un espace de travail partagé.",
     trainingImage: "/images/sectors/associations-atelier.webp",
     approach: {
-      title: "Un appui que salariés et bénévoles peuvent partager.",
-      text: "Nous choisissons les tâches qui se répètent et les informations déjà disponibles. L’outil reste simple à utiliser et à transmettre quand l’équipe change.",
-      deliverables: [
-        "Un suivi plus lisible des demandes d’adhésion.",
-        "Les pièces et informations réunies pour les financeurs.",
-        "Des procédures faciles à retrouver pour les nouveaux bénévoles.",
-      ],
+      title: "Un appui que salariés et bénévoles|peuvent partager.",
+      text: "Nous choisissons un dossier qui revient chaque année et les informations que vous avez déjà. L’outil reste simple à prendre en main, et à transmettre quand l’équipe change.",
+      deliverables: ["Les échéances des financeurs visibles à l’avance.", "Les pièces déjà fournies réutilisées d’un dossier à l’autre.", "Une règle claire sur les données à ne pas confier à l’IA."],
     },
-    boundaries:
-      "Les données des adhérents et bénéficiaires sont limitées aux personnes concernées. Vos responsables valident les chiffres, déclarations et engagements.",
-    training:
-      "Les exercices partent de votre mission et du niveau des participants. Chacun repart avec des méthodes réutilisables dans les outils de la structure.",
-    trainingPractice: [
-      "Rédiger un compte rendu fidèle.",
-      "Préparer une demande à partir des pièces disponibles.",
-      "Documenter une démarche pour le prochain bénévole.",
-    ],
+    boundaries: "Les données des adhérents et bénéficiaires sont limitées aux personnes concernées. Vos responsables valident les chiffres, déclarations et engagements.",
+    training: "Les exercices partent de votre mission et du niveau des participants. Chacun repart avec des méthodes réutilisables dans les outils de la structure.",
+    trainingPractice: ["Préparer une demande à partir des pièces disponibles.", "Rédiger un compte rendu fidèle.", "Reconnaître les données des bénéficiaires à protéger."],
+    usesTitle: "De la subvention à l’assemblée générale,|le suivi est préparé.",
+    usesText: "L’administratif prend du temps à la mission. Voici les moments de l’année où un agent peut vous en rendre.",
     scenarios: [
-      {
-        title: "Suivi des adhésions",
-        output:
-          "L’agent rassemble les demandes de renouvellement et pièces manquantes, puis prépare les réponses adaptées à chaque dossier.",
-        review:
-          "Le responsable confirme les informations avant mise à jour ou envoi.",
-      },
-      {
-        title: "Dossiers de subvention",
-        output:
-          "L’agent lit les critères du financeur et prépare la liste des pièces ainsi qu’une trame de réponse à partir du projet et du budget.",
-        review:
-          "L’équipe vérifie l’éligibilité, les montants et les engagements.",
-      },
-      {
-        title: "Bilans d’activité",
-        output:
-          "L’agent regroupe les remontées des antennes et prépare un bilan relié aux justificatifs, en signalant les chiffres à compléter.",
-        review:
-          "Les responsables confirment les résultats et les dépenses déclarées.",
-      },
-      {
-        title: "Accueil des bénévoles",
-        output:
-          "L’agent retrouve les démarches et contacts dans les documents approuvés pour répondre aux questions récurrentes.",
-        review:
-          "Le référent maintient les informations à jour et traite les situations particulières.",
-      },
+      { stage: "Financer", title: "Répondre à un appel à projets", output: "L’agent compare votre projet aux critères, réunit statuts, comptes et budget, puis prépare la réponse à partir de vos dossiers passés.", review: "La direction vérifie l’éligibilité et dépose le dossier." },
+      { stage: "Financer", title: "Préparer le compte rendu financier", output: "Dépenses par action, écarts avec le budget, justificatifs : l’agent monte le tableau et propose les explications.", review: "La trésorerie vérifie, signe et transmet." },
+      { stage: "Collecter", title: "Préparer les reçus fiscaux", output: "L’agent rapproche les dons et les donateurs, repère doublons et adresses manquantes, puis prépare les reçus et le total à déclarer.", review: "La trésorerie valide avant l’envoi." },
+      { stage: "Animer", title: "Suivre les adhésions", output: "L’agent voit qui a réglé et quelle pièce manque, puis prépare un rappel adapté à chaque situation.", review: "Le secrétariat traite les cas particuliers." },
+      { stage: "Animer", title: "Préparer l’assemblée générale", output: "Membres à jour, convocations, pouvoirs, trame du rapport : l’agent réunit le dossier, puis propose un projet de procès-verbal.", review: "Le bureau relit et valide." },
+      { stage: "Restituer", title: "Réunir les remontées des antennes", output: "L’agent harmonise les tableaux reçus, prépare les demandes de chiffres manquants et le bilan d’activité.", review: "Chaque antenne confirme ses chiffres." },
     ],
     guides: [],
     related: ["operations", "finance"],
+    cta: { title: "Quelle tâche prend trop de place dans votre mission ?", description: "Parlons de votre équipe, de ses moyens et d’un premier usage qui lui serait vraiment utile." },
     faq: [
-      {
-        q: "Est-ce adapté à une petite association ?",
-        a: "Oui. Une formation et des méthodes partagées peuvent suffire. Nous vérifions qu’un agent connecté apporte assez d’utilité au regard de son coût et de son entretien.",
-      },
-      {
-        q: "Les bénévoles peuvent-ils être formés ?",
-        a: "Oui. Le programme, les outils et les exercices sont adaptés au groupe. Nous privilégions des pratiques simples à transmettre.",
-      },
-      {
-        q: "L’IA peut-elle rédiger une demande de subvention ?",
-        a: "Elle peut préparer un projet de réponse à partir de vos activités, pièces et budget réels. Votre équipe vérifie et dépose le dossier ; l’agent ne garantit pas l’obtention du financement.",
-      },
+      { q: "Est-ce adapté à une petite association ?", a: "Oui. Une formation et des méthodes partagées peuvent suffire. Nous vérifions qu’un agent connecté apporte assez d’utilité au regard de son coût et de son entretien." },
+      { q: "Nos équipes utilisent déjà des outils gratuits. Par quoi commencer ?", a: "Par une règle commune : quels outils, quelles données, quelle relecture. Nous la construisons avec vous pendant la formation, puis nous choisissons ensemble un premier usage." },
+      { q: "Les bénévoles peuvent-ils être formés ?", a: "Oui. Le programme, les outils et les exercices sont adaptés au groupe. Nous privilégions des pratiques simples à transmettre." },
+      { q: "L’IA peut-elle rédiger une demande de subvention ?", a: "Elle peut préparer un projet de réponse à partir de vos activités, pièces et budget réels. Votre équipe vérifie et dépose le dossier ; l’agent ne garantit pas l’obtention du financement." },
     ],
-    heading: "L’IA pour donner plus de temps à votre mission.",
-    usesTitle: "Des agents pour le suivi administratif de votre association.",
-    cta: {
-      title: "Quelle tâche prend trop de place dans votre mission ?",
-      description:
-        "Parlons de votre équipe, de ses moyens et d’un premier usage qui lui serait vraiment utile.",
-    },
   },
   ...additionalSectorStories,
 ];

@@ -1,0 +1,6 @@
+/* Trois faits datés, séparés par des filets : ni cartes ni pictogrammes. */
+.fact { display: flex; flex-direction: column; align-items: flex-start; }
+.fact .when { margin: 0 0 8px; color: #2459bd; font-size: 14px; font-weight: 650; line-height: 1.5; }
+.source { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; margin-top: auto; padding-top: 8px; color: #56657a; font-size: 13px; line-height: 1.5; text-decoration: underline; text-decoration-color: #b9c6d8; text-underline-offset: 3px; }
+.source svg { flex-shrink: 0; }
+.source:is(:hover, :focus-visible) { color: #2459bd; text-decoration-color: currentColor; }

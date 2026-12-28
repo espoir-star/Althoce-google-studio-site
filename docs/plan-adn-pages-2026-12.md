@@ -32,8 +32,9 @@ Références : `docs/positionnement-2026-12.md` (textes et fil rouge) et
 
 ## Ce qui ne bouge jamais
 
-Titre Google, description, adresse, adresse canonique, H1, questions fréquentes,
-ancres et liens internes déjà présents. Les données structurées restent fidèles
+Titre Google, description, adresse, adresse canonique, H1, ancres et liens
+internes déjà présents. Les questions fréquentes ne changent que pour devenir
+plus utiles. Les données structurées restent fidèles
 à ce que la page affiche. Chaque page est comparée avant et après.
 
 ## Constat, par famille
@@ -91,8 +92,7 @@ commun (`components/story/`), réutilisé ensuite partout.
 - Les logiciels du secteur reliés par les connecteurs quand ils existent au
   catalogue, le cadre des données propre au secteur, les exemples d’agents
   montrés plutôt que listés.
-- Mise en scène dans `lib/sector-pages.ts` ; les textes et les questions
-  fréquentes n’ont pas changé (`lib/sectors-content.ts`).
+- Mise en scène dans `lib/sector-pages.ts`, textes dans `lib/sectors-content.ts`.
 - La Centrale est mise en scène sur les pages droit, finance, expert-comptable,
   assurance et patrimoine, industrie. Pas sur la page santé : l’hébergement des
   données de santé se cadre avant toute promesse.
@@ -104,6 +104,25 @@ commun (`components/story/`), réutilisé ensuite partout.
 - `/agences/` et les 19 pages « Agence IA » par ville : un seul gabarit, avec ce
   qui est propre à chaque ville mis en avant, sur le modèle des villes de
   formation.
+
+### Reprise du contenu (étapes 3, 4 et 5)
+
+Retour d’Espoir du 28 décembre 2026 : la forme était bonne, pas le contenu. Des
+cas d’usage datés, un récit de ville sans logique (« Partir de votre terrain »),
+des exemples posés au hasard. La page experts-comptables sert de modèle.
+
+- **Le même récit partout** : ce qui change dans l’activité, une situation du
+  quotidien, le travail étape par étape, l’installation, la preuve, la suite.
+- **« Pourquoi maintenant ? »** (`components/story/WhyNow.tsx`) : trois faits
+  datés par page, chacun avec sa source. Registre et dates de relecture :
+  `docs/sources-pages-2026-12.md`.
+- **Le travail dans l’ordre** (`components/story/WorkCycle.tsx`) : les exemples
+  suivent les étapes du métier, avec ce que l’agent prépare et ce que l’équipe
+  décide. Un secteur qui réunit plusieurs activités (avocats et notaires,
+  transaction, gestion et syndic) les présente l’une après l’autre.
+- **Villes** : le récit de l’accueil, avec son parcours en quatre étapes. Les
+  exemples des étapes 1 et 3 et les quatre activités sont propres à la ville.
+- **Experts-comptables** : textes inchangés, seulement rangés par étape.
 
 ### Ensuite, à décider avec Espoir
 
@@ -121,6 +140,7 @@ ordinateur, tablette et téléphone.
 
 - [x] Étape 1 : services (en production le 28 décembre 2026, PR 65)
 - [x] Étape 2 : formations (en production le 28 décembre 2026, PR 66)
-- [x] Étape 3 : métiers (28 décembre 2026, branche `feat/adn-pages-metiers`, à valider avant la mise en production)
-- [x] Étape 4 : secteurs (28 décembre 2026, branche `feat/adn-pages-secteurs`, à valider avant la mise en production)
-- [x] Étape 5 : villes « conseil IA » (28 décembre 2026, branche `feat/adn-pages-villes`, à valider avant la mise en production)
+- [x] Étape 3 : métiers (28 décembre 2026)
+- [x] Étape 4 : secteurs (28 décembre 2026)
+- [x] Étape 5 : villes « conseil IA » (28 décembre 2026)
+- [x] Reprise du contenu des étapes 3, 4 et 5 (28 décembre 2026, branche `feat/adn-pages-villes`, PR 69 qui réunit les trois étapes, à valider avant la mise en production)

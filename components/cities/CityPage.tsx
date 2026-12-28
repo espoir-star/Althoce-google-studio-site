@@ -3,16 +3,15 @@ import Image from 'next/image';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { FaqSection, PreAuditCTA } from '@/components/brand/Sections';
 import TrustStrip from '@/components/brand/TrustStrip';
+import JourneyPanels from '@/components/home/JourneyPanels';
 import CaseResults from '@/components/story/CaseResults';
-import Demo from '@/components/story/Demo';
-import Scene from '@/components/story/Scene';
+import CentraleStory from '@/components/story/CentraleStory';
 import { InlineLinks, LinkRows, Question, Section, SectionHeading, StoryHero, TwoTone, keep, type StoryLink } from '@/components/story/Story';
 import { cityFaq, cityLocation, cityStories, type CityStory } from '@/lib/cities-content';
 import { cityPages, cityRegions } from '@/lib/city-pages';
 import { homeJourney } from '@/lib/home-content';
-import { metierStories } from '@/lib/metiers-content';
 import { metierNavigation, sectorNavigation } from '@/lib/solutions-navigation';
-import { dots } from '@/lib/typo';
+import { dots, nb } from '@/lib/typo';
 import st from '../story/Story.module.css';
 import s from './Cities.module.css';
 
@@ -43,35 +42,41 @@ function CityRows({ slugs, name, className = '' }: { slugs: string[]; name: stri
 /** Les quatre étapes du parcours, puis ce qui les accompagne : mêmes noms et mêmes adresses que sur l’accueil. */
 const offers: StoryLink[] = [...homeJourney.steps, homeJourney.always.training, homeJourney.always.upkeep].map(({ title, text, href }) => ({ title, text, href }));
 
+/**
+ * Une ville suit le récit de l’accueil, avec ses propres exemples : par où commencer (le parcours, illustré par une
+ * situation locale), dans quelle activité, avec quelles garanties sur les données, pour quel résultat, avec quelles
+ * équipes, et comment nous travaillons ensemble à distance.
+ */
 export default function CityPage({ story: d }: { story: CityStory }) {
   const page = cityPages[d.slug], place = cityLocation(d);
-  const metier = metierStories.find(item => item.slug === d.metier)!;
   return <main className={st.story}>
     <StoryHero
       id="ville-title" crumbs={[{ label: 'Althoce en France', href: '/agences/' }, { label: d.name }]} audience={d.region}
       title={<>Agence IA {keep(place)}.<br /><span className={st.accent}>Votre contexte.<br />Votre solution.</span></>}
       lead={`Althoce, cabinet de conseil et d’intégration IA, accompagne les professions réglementées et les entreprises exigeantes ${place}. Vos outils, vos données et vos responsabilités guident la formation et les solutions sur mesure.`}
       photo={{ src: `/images/cities/${d.slug}.webp`, alt: `${d.landmark} à ${d.name}`, message: [d.landmark, `Nous accompagnons vos équipes ${place}.`] }}
-      cta="Parlons de votre entreprise" secondary={<a className={st.secondary} href="#exemple">Voir un exemple<ArrowDown size={17} aria-hidden="true" /></a>}
+      cta="Parlons de votre entreprise" secondary={<a className={st.secondary} href="#parcours">Voir par où commencer<ArrowDown size={17} aria-hidden="true" /></a>}
     ><TrustStrip className={`${st.container} ${s.trust}`} inset /></StoryHero>
 
-    <Section titleId="terrain-title" className={st.soft}>
-      <SectionHeading id="terrain-title" question={`Par où commencer ${place} ?`} title="Partir de votre terrain.|Choisir où agir."><p>{d.intro}</p></SectionHeading>
-      <ul className={st.columns}>{d.uses.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.text}</p></li>)}</ul>
-      <a className={st.textLink} href={`/agent-ia/${d.metier}/`}>{`Explorer un métier plus en détail : ${metier.dossier.label.charAt(0).toLowerCase()}${metier.dossier.label.slice(1)}`}<ArrowUpRight size={18} aria-hidden="true" /></a>
+    <Section id="parcours" titleId="parcours-title" className={st.soft}>
+      <SectionHeading id="parcours-title" question={`Par où commencer ${place} ?`} title="Votre parcours IA.|De l’idée à l’usage."><p>{nb(page.start)}</p><a className={st.textLink} href="/services/">Explorer tous nos services<ArrowUpRight size={18} aria-hidden="true" /></a></SectionHeading>
+      <JourneyPanels example={page.journey} />
     </Section>
 
-    <Section id="exemple" titleId="exemple-title">
-      <SectionHeading id="exemple-title" question="À quoi cela ressemble ?" title={page.demo.title}><p>{d.focus}</p></SectionHeading>
-      <Demo moments={page.demo.moments}><Scene blocks={page.demo.blocks} /></Demo>
+    <Section id="activites" titleId="activites-title">
+      <SectionHeading id="activites-title" question="Et dans votre activité ?" title={page.activities.title}><p>{nb(page.activities.intro)}</p><a className={st.textLink} href="/secteurs/">Voir tous les secteurs<ArrowUpRight size={18} aria-hidden="true" /></a></SectionHeading>
+      <LinkRows items={page.activities.items} />
+      <InlineLinks name="Usages IA par métier" label={<a href="/agent-ia/">Par métier</a>} items={metierNavigation.map(item => ({ title: item.label, href: item.href }))} />
     </Section>
 
-    <Section titleId="accompagnement-title" className={st.soft}>
-      <SectionHeading id="accompagnement-title" question="Comment avançons-nous ensemble ?" title="Un accompagnement.|De l’idée à l’usage."><p>Les données autorisées, les accès et les validations donnent le cadre. Formation, diagnostic, intégration ou suivi : nous construisons la mission adaptée à votre métier, sans parcours imposé.</p></SectionHeading>
-      <LinkRows items={offers} />
+    <CentraleStory context="ville" question="Et vos données, dans tout cela ?" className={st.soft} />
+
+    <Section titleId="case-title">
+      <SectionHeading id="case-title" question="Qu’est-ce que cela change ?" title="Un projet réel,|avant et après."><p>{page.local ?? 'Un projet accompagné par Althoce, sur des tâches proches des vôtres.'}</p><a className={st.textLink} href="/cas-clients/">Voir tous nos cas clients<ArrowUpRight size={18} aria-hidden="true" /></a></SectionHeading>
+      <CaseResults metier={page.caseMetier} />
     </Section>
 
-    <Section id="formations" titleId="formations-title">
+    <Section id="formations" titleId="formations-title" className={st.soft}>
       <div className={st.split}>
         <div className={s.team}><Image src="/images/services/formation.webp" alt="Des collaborateurs expérimentent l’IA ensemble pendant un atelier de formation" fill sizes="(max-width: 900px) calc(100vw - 42px), 44vw" /></div>
         <div>
@@ -83,31 +88,24 @@ export default function CityPage({ story: d }: { story: CityStory }) {
       </div>
     </Section>
 
-    <Section titleId="case-title" className={st.soft}>
-      <SectionHeading id="case-title" question="Et chez un client ?" title="Un projet réel,|avant et après."><p>{page.local ?? 'Un projet accompagné par Althoce, sur des tâches proches des vôtres.'}</p></SectionHeading>
-      <CaseResults metier={page.caseMetier} />
-      <a className={st.textLink} href="/cas-clients/">Voir tous nos cas clients<ArrowUpRight size={18} aria-hidden="true" /></a>
-    </Section>
-
     <Section titleId="presence-title">
-      <SectionHeading id="presence-title" question="Et à distance ?" title="Proches du travail.|Où que vous soyez."><p>{`Nous accompagnons les entreprises ${place} et sur l’ensemble du territoire. Les échanges à distance et les ateliers sur site sont organisés selon le périmètre convenu.`}</p></SectionHeading>
+      <SectionHeading id="presence-title" question={d.slug === 'bordeaux' ? 'Et au quotidien ?' : 'Et à distance ?'} title="Proches du travail.|Où que vous soyez."><p>{d.slug === 'bordeaux' ? 'Althoce est un cabinet bordelais. Les ateliers sur site et les échanges à distance s’organisent selon votre projet.' : `Althoce est basé à Bordeaux et accompagne les entreprises ${place}, à distance ou sur site selon votre projet.`}</p><a className={st.textLink} href="/a-propos/">Découvrir le cabinet Althoce<ArrowUpRight size={18} aria-hidden="true" /></a></SectionHeading>
       <ul className={st.columns}>
-        <li><h3>Des échanges réguliers</h3><p>Des points de travail avec les personnes concernées pour avancer et valider les étapes.</p></li>
-        <li><h3>Un cadre partagé</h3><p>Les accès, les données, les validations et les modalités de suivi sont définis avec votre équipe.</p></li>
-        <li><h3>Un cabinet bordelais</h3><p>Conseil, conception et formation : une seule démarche, du premier échange au suivi.</p></li>
+        <li><h3>Une seule démarche</h3><p>Conseil, conception et formation avancent ensemble, du premier échange au suivi.</p></li>
+        <li><h3>Des échanges réguliers</h3><p>Des points de travail avec les personnes concernées, pour avancer et valider les étapes.</p></li>
+        <li><h3>Un cadre partagé</h3><p>Les accès, les données, les validations et le suivi sont définis avec votre équipe.</p></li>
       </ul>
-      <a className={st.textLink} href="/a-propos/">Découvrir le cabinet Althoce<ArrowUpRight size={18} aria-hidden="true" /></a>
+      <div className={s.around}>
+        <h3>Nous accompagnons aussi les entreprises de ces territoires</h3>
+        <CityRows slugs={d.near} name="Accompagnement IA dans les villes voisines" className={s.near} />
+        <a className={st.textLink} href="/agences/">Althoce, partout en France<ArrowUpRight size={18} aria-hidden="true" /></a>
+      </div>
     </Section>
 
     <FaqSection
       id="faq" className={st.soft} description="Les réponses pour préparer un premier échange." items={cityFaq(d)} showContactLink={false}
       heading={<><Question>Encore une question ?</Question><h2 id="faq-title"><TwoTone text={`Votre projet IA|${place}.`} /></h2></>}
     />
-
-    <Section titleId="autour-title">
-      <SectionHeading id="autour-title" question={`Et autour ${d.slug === 'le-havre' ? 'du Havre' : `de ${d.name}`} ?`} title="Nous accompagnons aussi|les entreprises de ces territoires."><a className={st.textLink} href="/agences/">Althoce, partout en France<ArrowUpRight size={18} aria-hidden="true" /></a></SectionHeading>
-      <CityRows slugs={d.near} name="Accompagnement IA dans les villes voisines" className={s.near} />
-    </Section>
 
     <PreAuditCTA />
   </main>;

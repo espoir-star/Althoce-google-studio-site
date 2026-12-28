@@ -12,6 +12,8 @@
 .cities a:is(:hover, :focus-visible) > span:last-child { border-color: #2459bd; background: #2459bd; color: #fff; }
 
 /* Les villes voisines : trois de front, entre deux filets. */
+.around { margin-top: 55px; }
+.around h3 { margin-bottom: 21px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; line-height: 1.35; }
 .near { grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #d5e2f4; }
 
 /* Page « Althoce en France » : une région par bande. */
