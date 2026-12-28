@@ -3,11 +3,12 @@ import Image from 'next/image';
 import { ArrowUpRight, ArrowRight, Check, Plus } from 'lucide-react';
 import TrustStrip from './brand/TrustStrip';
 import { PreAuditCTA, FaqItem as SharedFaqItem } from './brand/Sections';
-import { homeAudiences, homeFaqs, homeHero, homeDepartments, homeDifference, homePrinciples, homeStory } from '@/lib/home-content';
+import { homeAudiences, homeConnectors, homeFaqs, homeHero, homeDepartments, homeDifference, homePrinciples, homeStory } from '@/lib/home-content';
 import { caseStories } from '@/lib/cases-content';
 import CaseStudyCarousel from './home/CaseStudyCarousel';
-import DepartmentHub from './home/DepartmentHub';
-import JourneyStairs from './home/JourneyStairs';
+import ConnectorStream from './home/ConnectorStream';
+import DepartmentPlatform from './home/DepartmentPlatform';
+import JourneyPanels from './home/JourneyPanels';
 import cs from './home/CaseStudyCarousel.module.css';
 import { centrale } from '@/lib/centrale-content';
 import meetingImage from '@/public/images/home/reunion-bureau.webp';
@@ -18,7 +19,8 @@ import phoneArt from '@/public/images/cases/accueil-telephonique-editorial.webp'
 import s from './HomePage.module.css';
 
 // Accueil de décembre 2026. La page suit les questions d’un visiteur, dans l’ordre où il se les pose : par où
-// commencer (le parcours), où il mène (les départements réunis dans La Centrale), ce que deviennent ses données
+// commencer (le parcours), où il mène (les départements réunis dans La Centrale), ce que deviennent ses logiciels (les
+// connecteurs) puis ses données
 // (notre façon de travailler), ce que cela change (les cas clients), et dans son métier (les deux publics). Chaque
 // section s’ouvre sur sa question (homeStory, lib/home-content.ts) ; voir docs/positionnement-2026-12.md.
 
@@ -76,7 +78,6 @@ function Audiences() {
           </li>)}</ul>
         </div>)}
       </div>
-      <p className={s.casesNote}>Vous travaillez déjà sur un logiciel métier ? <a href="/connecteur-mcp/">Relier vos logiciels de cabinet à l’IA</a>.</p>
     </div>
   </section>;
 }
@@ -88,7 +89,7 @@ function Journey() {
         <div><Question>{homeStory.journey.question}</Question><h2 id="services-title">Votre parcours IA.<br /><span>Un partenaire à chaque étape.</span></h2></div>
         <div><p>{homeStory.journey.intro}</p><TextLink href="/services/">Explorer tous nos services</TextLink></div>
       </div>
-      <JourneyStairs />
+      <JourneyPanels />
     </div>
   </section>;
 }
@@ -96,17 +97,38 @@ function Journey() {
 function Departments() {
   return <section id="agents" className={s.section} aria-labelledby="agents-title">
     <div className={s.container}>
-      <div className={s.sectionHeading}>
-        <div><Question>{homeStory.departments.question}</Question><h2 id="agents-title">Tous vos départements.<br /><span>Une seule plateforme.</span></h2></div>
-        <div><p>{homeStory.departments.intro}</p><TextLink href="/agent-ia/">Tous les usages par métier</TextLink></div>
+      <div id="decouvrir-la-centrale" className={s.platformGrid}>
+        <div className={s.platformCopy}>
+          <Question>{homeStory.departments.question}</Question>
+          <h2 id="agents-title">Tous vos départements.<br /><span>Une seule plateforme.</span></h2>
+          <p className={s.lead}>{homeStory.departments.intro}</p>
+          <h3 id="decouvrir-la-centrale-title">{homeDifference.title}</h3>
+          <ul className={s.proofs}>{homeDifference.proofs.map(proof => <li key={proof.id}><Check size={17} strokeWidth={2.25} aria-hidden="true" />{proof.label}</li>)}</ul>
+          <div className={s.platformActions}>
+            <a className={s.outline} href={centrale.path}>Découvrir La Centrale<ArrowUpRight size={17} aria-hidden="true" /></a>
+            <TextLink href="/agent-ia/">Tous les usages par métier</TextLink>
+          </div>
+        </div>
+        <DepartmentPlatform />
       </div>
-      <DepartmentHub departments={homeDepartments} difference={homeDifference} centralePath={centrale.path} />
-      {/* Le schéma est une illustration : les liens vers les pages des départements vivent ici. */}
+      {/* La fenêtre est une illustration : les liens vers les pages des départements vivent ici. */}
       <nav className={s.departmentLinks} aria-label="Agents IA par département">
         <span>Par département</span>
         <ul>{homeDepartments.map(d => <li key={d.id}><a href={d.href}>{d.short}</a></li>)}</ul>
       </nav>
-      <p className={s.departmentsNote}>Un logiciel sans connexion prête à l’emploi ? <a href="/connecteur-mcp/">Nous créons le connecteur sur mesure</a>.</p>
+    </div>
+  </section>;
+}
+
+function Connectors() {
+  return <section id="connecteurs" className={`${s.section} ${s.soft}`} aria-labelledby="connecteurs-title">
+    <div className={s.container}>
+      <div className={s.sectionHeading}>
+        <div><Question>{homeStory.connectors.question}</Question><h2 id="connecteurs-title">Vous gardez vos logiciels.<br /><span>Nous y branchons l’IA.</span></h2></div>
+        <div><p>{homeStory.connectors.intro}</p><TextLink href="/connecteur-mcp/">Voir tous les connecteurs MCP</TextLink></div>
+      </div>
+      <ConnectorStream />
+      <p className={s.brandNote}>{homeConnectors.brandNote}</p>
     </div>
   </section>;
 }
@@ -176,6 +198,6 @@ function FAQ() {
 export default function HomePageClient() {
   return <main id="home-content" className={s.home}>
     <a href="#services" className={s.skipLink}>Aller au contenu</a>
-    <Hero /><Journey /><Departments /><Principles /><CaseStudies /><Audiences /><FAQ /><PreAuditCTA id="pricing" />
+    <Hero /><Journey /><Departments /><Connectors /><Principles /><CaseStudies /><Audiences /><FAQ /><PreAuditCTA id="pricing" />
   </main>;
 }

@@ -1,0 +1,33 @@
+/* La fenêtre de La Centrale et ses neuf départements (accueil). Voir DepartmentPlatform.tsx. */
+.platform { border: 1px solid #d5e2f4; border-radius: 12px 42px 12px 12px; background: linear-gradient(135deg, #f1f6fe, #e3edfc); box-shadow: 0 34px 70px -44px #14376480; }
+.platform .bar, .platform .foot { display: flex; align-items: center; gap: 8px; padding: 13px 21px; font-size: 14px; line-height: 1.5; }
+.platform .bar { border-bottom: 1px solid #d5e2f4; color: #6b7280; }
+.bar strong { color: #101318; font-size: 16px; font-weight: 650; letter-spacing: -.02em; }
+.logo { display: grid; place-items: center; width: 30px; height: 30px; margin-right: 3px; border-radius: 9px; background: linear-gradient(135deg, #2563eb, #173e88); }
+.platform .foot { border-top: 1px solid #d5e2f4; color: #283b57; font-weight: 550; }
+.foot svg { flex-shrink: 0; color: #2563eb; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin: 0; padding: 21px; list-style: none; }
+.grid li { position: relative; display: grid; align-content: start; justify-items: start; min-width: 0; min-height: 134px; padding: 13px; border: 1px solid #dbe6f6; border-radius: 16px; background: #fff; box-shadow: 0 13px 30px -26px #14376499; transition: transform .7s cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 45ms), background-color .4s ease calc(var(--i) * 45ms); }
+.icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: #e5edfa; color: #2459bd; }
+.live { position: absolute; top: 21px; right: 13px; width: 8px; height: 8px; border-radius: 50%; background: #35b67a; box-shadow: 0 0 0 4px #35b67a24; transition: opacity .3s ease .8s; }
+.grid strong { margin-top: 13px; color: #101318; font-size: 16px; font-weight: 650; letter-spacing: -.02em; line-height: 1.3; }
+.task { margin-top: 2px; color: #555d69; font-size: 14px; line-height: 1.4; }
+
+/* Avant l’arrivée à l’écran : dispersés, pas encore en service. */
+.platform[data-reveal="pending"] .grid li { border-style: dashed; background: #ffffffa6; box-shadow: none; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+.platform[data-reveal="pending"] .live { opacity: 0; }
+
+@media (max-width: 640px) {
+  .platform { border-radius: 10px 32px 10px 10px; }
+  .platform .bar, .platform .foot { padding: 13px; }
+  .grid { gap: 8px; padding: 13px; }
+  .grid li { min-height: 0; padding: 13px 8px; justify-items: center; text-align: center; }
+  .grid strong { margin-top: 8px; font-size: 13px; letter-spacing: -.025em; line-height: 1.25; }
+  .live, .task { display: none; }
+  /* Écran étroit : une dispersion plus courte, pour ne rien rogner. */
+  .platform[data-reveal="pending"] .grid li { transform: translate(calc(var(--x) * .25), calc(var(--y) * .25)) rotate(var(--r)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid li, .live { transition: none; }
+}

@@ -30,10 +30,11 @@ accompagnent tout le parcours. Une formation peut toujours démarrer sans diagno
   La Centrale, annoncée par Espoir le 18 décembre 2026. Ce n’est pas un chiffre
   client. Ne pas écrire « des milliers » ni « des centaines de milliers » sans
   nouvelle validation.
-- Sur l’accueil, les logiciels sont présentés par famille et par département
-  (CRM, comptabilité, SIRH…), sans marque. Les noms de logiciels (ACD, Cegid,
-  MyUnisoft, Sage, Tiime…) vivent sur les pages métier et le catalogue des
-  connecteurs.
+- Sur l’accueil, les marques de logiciels (ACD, Cegid, MyUnisoft, Sage, Tiime…)
+  ne figurent que dans la section des connecteurs, demandée par Espoir le
+  28 décembre 2026. Partout ailleurs sur cette page, on parle de familles
+  (CRM, comptabilité, paie…). La note sur la propriété des noms et logos reste
+  sous la section.
 - « Notre façon de travailler » s’adresse à toute entreprise réglementée, pas
   seulement aux cabinets. Quatre principes : confidentialité, validation humaine,
   traçabilité, règles d’usage partagées avec formation.
@@ -64,7 +65,7 @@ L’accueil nomme les professions qui ont déjà leur page : experts-comptables
 
 ## Étape 1 : la page d’accueil (19 décembre 2026)
 
-Huit sections, qui se suivent comme une histoire. Depuis le 28 décembre, la page
+Neuf sections, qui se suivent comme une histoire. Depuis le 28 décembre, la page
 suit les questions d’un visiteur, dans l’ordre où il se les pose. Chaque section
 s’ouvre sur sa question, et son titre y répond (`homeStory`,
 `lib/home-content.ts`) :
@@ -72,11 +73,12 @@ s’ouvre sur sa question, et son titre y répond (`homeStory`,
 1. haut de page : la promesse, et les deux publics dans le titre ;
 2. « Par où commencer ? » : le parcours IA ;
 3. « Où mène ce parcours ? » : les départements réunis dans La Centrale ;
-4. « Et vos données, dans tout cela ? » : notre façon de travailler ;
-5. « Qu’est-ce que cela change ? » : les cas clients ;
-6. « Et dans votre métier ? » : les deux publics ;
-7. « Encore une question ? » : les questions fréquentes ;
-8. l’appel à l’action.
+4. « Et avec vos logiciels actuels ? » : les connecteurs ;
+5. « Et vos données, dans tout cela ? » : notre façon de travailler ;
+6. « Qu’est-ce que cela change ? » : les cas clients ;
+7. « Et dans votre métier ? » : les deux publics ;
+8. « Encore une question ? » : les questions fréquentes ;
+9. l’appel à l’action.
 
 Retour d’Espoir du 28 décembre, à l’origine de cet ordre : les métiers
 arrivaient « trop tôt » (deuxième section), la page manquait d’« un fil
@@ -96,28 +98,33 @@ filets fins, tuiles bleu pâle, une seule animation discrète.
   en gardant la main sur ses données). Les professions ne sont pas listées
   ici. Sur la photo : « L’IA travaille pour vos équipes. Pas à leur place. »
   Les logos Claude, ChatGPT, Mistral et Copilot restent dans le bandeau.
-- **Les deux publics** (sixième section) : « Votre activité a ses règles. Votre
+- **Les deux publics** (septième section) : « Votre activité a ses règles. Votre
   IA aussi. » Deux listes de même poids, côte à côte, séparées par des filets
   fins : « Professions réglementées » (experts-comptables en tête, avec
   l’étiquette « Au cœur de notre activité ») et « Entreprises exigeantes sur
   leurs données ». Une ligne par métier : son nom et trois exemples d’usages.
   Aucune carte.
-- **Parcours IA** (`components/home/JourneyStairs.tsx`) : un escalier de quatre
-  blocs. Chaque étape a son propre visuel, sans répétition : le diagnostic, les
-  logos des assistants (une seule fois, à l’étape « Équiper »), les agents par
-  département, puis La Centrale avec sa liste d’agents en service. Le texte est
-  posé sous chaque bloc. La formation, qui accompagne toutes les étapes, a son
-  propre bloc de la largeur de l’escalier, avec les quatre formats du
-  catalogue ; le pilotage tient sur une ligne en dessous. Chaque bloc reste un
-  lien vers la page du service. Aucune animation en boucle.
-- **Départements** (`components/home/DepartmentHub.tsx`) : même dessin que le
-  schéma « Vos logiciels / Vos équipes » de La Centrale. Les neuf départements
-  de part et d’autre, avec leurs familles de logiciels, La Centrale au centre.
-  Un interrupteur « Outils dispersés → Réunis dans La Centrale » montre la
-  différence, et le schéma se réunit tout seul à l’arrivée à l’écran. C’est une
-  illustration : les départements n’y sont pas cliquables. Leurs liens sont
-  conservés dans une ligne discrète sous le schéma, car sept de ces pages ne
-  sont liées depuis l’accueil que par là.
+- **Parcours IA** (`components/home/JourneySteps.tsx` et `JourneyPanels.tsx`),
+  refait le 28 décembre (« pas très clair ») : un chemin de quatre étapes
+  numérotées, chacune avec un verbe et un bénéfice (Comprendre, Équiper,
+  Automatiser, Centraliser). Il se lit sans cliquer. En dessous, une seule étape
+  à la fois, en grand, avec une illustration concrète et différente : une feuille
+  de route, les assistants posés sur des règles d’usage, une demande préparée
+  par un agent puis validée, l’environnement de La Centrale. « Étape suivante »
+  invite à avancer. Rien ne défile tout seul. Les quatre panneaux sont dans le
+  HTML envoyé par le serveur. La formation et le pilotage, qui accompagnent
+  toutes les étapes, tiennent dans une bande sous le chemin.
+- **Départements** (`components/home/DepartmentPlatform.tsx`), refaits le
+  28 décembre : le texte à gauche, la fenêtre de La Centrale à droite, avec une
+  case par département et un exemple de tâche. Les cases se rangent une fois à
+  l’arrivée à l’écran. C’est une illustration : elles ne sont pas cliquables.
+  Les liens sont conservés dans une ligne discrète sous la section, car sept de
+  ces pages ne sont liées depuis l’accueil que par là.
+- **Connecteurs** (`components/home/ConnectorStream.tsx`), ajoutés le
+  28 décembre : les logos du catalogue avancent, une ligne par famille, vers le
+  connecteur Althoce puis vers « Votre IA ». Les assistants y sont écrits en
+  toutes lettres, sans logo, pour ne pas répéter le parcours. Aucun statut n’est
+  affiché. Le bandeau se met en pause au survol et au clavier.
 
 Sans JavaScript ou avec « réduire les animations », ces blocs s’affichent
 complets et immobiles.
@@ -133,7 +140,7 @@ Ce qui ne change pas, pour le référencement :
 - les textes partagés avec d’autres pages : `brand` (`lib/brand-content.ts`),
   `homeOffers` et `homeMethod` (`lib/home-content.ts`). L’accueil utilise ses
   propres exports (`homeHero`, `homeProfessions`, `homeJourney`,
-  `homeDepartments`, `homeDifference`, `homePrinciples`).
+  `homeDepartments`, `homeDifference`, `homeConnectors`, `homePrinciples`).
 
 Ce qui s’ajoute : treize liens internes vers les pages secteurs, le catalogue des
 connecteurs et la page Intégration IA ; le mot-clé « professions réglementées »
