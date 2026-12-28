@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { ArrowUpRight, ArrowRight, Check, Plus } from 'lucide-react';
 import TrustStrip from './brand/TrustStrip';
 import { PreAuditCTA, FaqItem as SharedFaqItem } from './brand/Sections';
-import { homeAudiences, homeFaqs, homeHero, homeProfessions, homeSectorLinks, homeDepartments, homeDifference, homePrinciples } from '@/lib/home-content';
+import { homeAudiences, homeFaqs, homeHero, homeDepartments, homeDifference, homePrinciples, homeStory } from '@/lib/home-content';
 import { caseStories } from '@/lib/cases-content';
 import CaseStudyCarousel from './home/CaseStudyCarousel';
 import DepartmentHub from './home/DepartmentHub';
@@ -17,12 +17,18 @@ import contractArt from '@/public/images/cases/juridique-editorial.webp';
 import phoneArt from '@/public/images/cases/accueil-telephonique-editorial.webp';
 import s from './HomePage.module.css';
 
-// Accueil de décembre 2026. Le fil : pour qui (professions réglementées et entreprises exigeantes sur leurs
-// données), comment (le parcours), ce qui nous distingue (La Centrale), notre façon de travailler, les preuves.
-// Les textes vivent dans lib/home-content.ts ; voir docs/positionnement-2026-12.md.
+// Accueil de décembre 2026. La page suit les questions d’un visiteur, dans l’ordre où il se les pose : par où
+// commencer (le parcours), où il mène (les départements réunis dans La Centrale), ce que deviennent ses données
+// (notre façon de travailler), ce que cela change (les cas clients), et dans son métier (les deux publics). Chaque
+// section s’ouvre sur sa question (homeStory, lib/home-content.ts) ; voir docs/positionnement-2026-12.md.
 
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return <a className={s.textLink} href={href}>{children}<ArrowUpRight size={18} aria-hidden="true" /></a>;
+}
+
+/** La question à laquelle la section répond : c’est le fil conducteur de la page. */
+function Question({ children }: { children: React.ReactNode }) {
+  return <p className={s.question}>{children}</p>;
 }
 
 function Hero() {
@@ -49,36 +55,28 @@ function Hero() {
   </section>;
 }
 
-function Professions() {
-  const [lead, ...others] = homeProfessions;
+function Audiences() {
   return <section id="professions" className={s.section} aria-labelledby="professions-title">
     <div className={s.container}>
       <div className={s.sectionHeading}>
-        <div><h2 id="professions-title">Votre activité a ses règles.<br /><span>Votre IA aussi.</span></h2></div>
-        <div><p>{homeAudiences.intro}</p><TextLink href="/secteurs/">Voir tous les secteurs</TextLink></div>
+        <div><Question>{homeStory.audiences.question}</Question><h2 id="professions-title">Votre activité a ses règles.<br /><span>Votre IA aussi.</span></h2></div>
+        <div><p>{homeStory.audiences.intro}</p><TextLink href="/secteurs/">Voir tous les secteurs</TextLink></div>
       </div>
-      <p id="audience-professions" className={s.audienceLabel}>{homeAudiences.professions}</p>
-      <div className={s.professions} role="group" aria-labelledby="audience-professions">
-        <article className={s.professionLead}>
-          <p className={s.professionTag}>Au cœur de notre activité</p>
-          <h3>{lead.title}</h3>
-          <p>{lead.text}</p>
-          <a className={s.professionLeadLink} href={lead.href}>{lead.label}<span className={s.cardArrow}><ArrowUpRight size={19} aria-hidden="true" /></span></a>
-          <a className={s.professionAside} href="/connecteur-mcp/">Relier vos logiciels de cabinet à l’IA<ArrowUpRight size={16} aria-hidden="true" /></a>
-        </article>
-        {others.map(item => <a key={item.href} className={s.profession} href={item.href}>
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
-          <span className={s.offerLink}>{item.label}<span className={s.cardArrow}><ArrowUpRight size={19} aria-hidden="true" /></span></span>
-        </a>)}
+      <div className={s.audiences}>
+        {homeAudiences.map(audience => <div key={audience.id} role="group" aria-labelledby={audience.id}>
+          <p id={audience.id} className={s.audienceLabel}>{audience.name}</p>
+          <ul className={s.sectors}>{audience.items.map(item => <li key={item.href}>
+            <a className={s.sector} href={item.href}>
+              <div>
+                <div className={s.sectorHead}><h3>{item.title}</h3>{'tag' in item && <span className={s.sectorTag}>{item.tag}</span>}</div>
+                <p>{item.text}{'label' in item && <span className={s.srOnly}> {item.label}</span>}</p>
+              </div>
+              <span className={s.cardArrow}><ArrowUpRight size={17} aria-hidden="true" /></span>
+            </a>
+          </li>)}</ul>
+        </div>)}
       </div>
-      <div className={s.companies} role="group" aria-labelledby="audience-companies">
-        <div className={s.companiesHead}><p id="audience-companies" className={s.audienceLabel}>{homeAudiences.companies}</p><p>{homeAudiences.companiesText}</p></div>
-        <div className={s.companyGrid}>{homeSectorLinks.map(item => <a key={item.href} className={s.company} href={item.href}>
-          <div><h3>{item.label}</h3><p>{item.text}</p></div>
-          <span className={s.cardArrow}><ArrowUpRight size={18} aria-hidden="true" /></span>
-        </a>)}</div>
-      </div>
+      <p className={s.casesNote}>Vous travaillez déjà sur un logiciel métier ? <a href="/connecteur-mcp/">Relier vos logiciels de cabinet à l’IA</a>.</p>
     </div>
   </section>;
 }
@@ -87,8 +85,8 @@ function Journey() {
   return <section id="services" className={`${s.section} ${s.soft}`} aria-labelledby="services-title">
     <div className={s.container}>
       <div id="approche" className={s.sectionHeading}>
-        <div><h2 id="services-title">Votre parcours IA.<br /><span>Un partenaire à chaque étape.</span></h2></div>
-        <div><p>Cabinet ou entreprise, nos services IA suivent votre rythme. Nous restons à vos côtés à chaque étape.</p><TextLink href="/services/">Explorer tous nos services</TextLink></div>
+        <div><Question>{homeStory.journey.question}</Question><h2 id="services-title">Votre parcours IA.<br /><span>Un partenaire à chaque étape.</span></h2></div>
+        <div><p>{homeStory.journey.intro}</p><TextLink href="/services/">Explorer tous nos services</TextLink></div>
       </div>
       <JourneyStairs />
     </div>
@@ -99,8 +97,8 @@ function Departments() {
   return <section id="agents" className={s.section} aria-labelledby="agents-title">
     <div className={s.container}>
       <div className={s.sectionHeading}>
-        <div><h2 id="agents-title">Tous vos départements.<br /><span>Une seule plateforme.</span></h2></div>
-        <div><p>Chaque service a ses logiciels et ses tâches répétitives. Nous y relions des agents IA sur mesure, puis nous les réunissons au même endroit.</p><TextLink href="/agent-ia/">Tous les usages par métier</TextLink></div>
+        <div><Question>{homeStory.departments.question}</Question><h2 id="agents-title">Tous vos départements.<br /><span>Une seule plateforme.</span></h2></div>
+        <div><p>{homeStory.departments.intro}</p><TextLink href="/agent-ia/">Tous les usages par métier</TextLink></div>
       </div>
       <DepartmentHub departments={homeDepartments} difference={homeDifference} centralePath={centrale.path} />
       {/* Le schéma est une illustration : les liens vers les pages des départements vivent ici. */}
@@ -123,7 +121,7 @@ const caseOverview = [
 function CaseStudies() {
   return <section id="cases" className={`${s.section} ${s.soft}`} aria-labelledby="cases-title">
     <div className={s.container}>
-      <div className={s.sectionHeading}><h2 id="cases-title">Ce que l’IA change,<br /><span>en cabinet comme en entreprise.</span></h2><div><p>Un cabinet comptable, un cabinet d’avocats, le service juridique d’une ETI : des projets concrets, avec leurs étapes.</p><TextLink href="/cas-clients/">Découvrir nos cas clients</TextLink></div></div>
+      <div className={s.sectionHeading}><div><Question>{homeStory.cases.question}</Question><h2 id="cases-title">Ce que l’IA change,<br /><span>en cabinet comme en entreprise.</span></h2></div><div><p>{homeStory.cases.intro}</p><TextLink href="/cas-clients/">Découvrir nos cas clients</TextLink></div></div>
       <CaseStudyCarousel labels={caseOverview.map(item => item.label)}>
         {caseOverview.map(item => {
           const story = caseStories.find(story => story.slug === item.slug)!;
@@ -153,7 +151,7 @@ function Principles() {
         <div className={s.methodPhoto}><Image src={workingImage} alt="Deux collègues étudient un projet sur ordinateur dans un bureau." fill sizes="(max-width: 900px) calc(100vw - 40px), 44vw" placeholder="blur" /></div>
         <TextLink href="/a-propos/">Découvrir le cabinet Althoce</TextLink>
       </div>
-      <div><h2 id="method-title">Vos exigences sont<br /><span>notre cahier des charges.</span></h2><p className={s.lead}>Notre façon de travailler tient en quatre principes, pour un cabinet comme pour une entreprise.</p>
+      <div><Question>{homeStory.principles.question}</Question><h2 id="method-title">Vos exigences sont<br /><span>notre cahier des charges.</span></h2><p className={s.lead}>{homeStory.principles.intro}</p>
         <ol className={s.methodSteps}>{homePrinciples.map(item => <li key={item.n}><span className={s.stepNumber} aria-hidden="true">{item.n}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol>
       </div>
     </div>
@@ -166,7 +164,7 @@ function FaqItem({ index }: { index: number }) {
 function FAQ() {
   return <section id="faq" className={`${s.section} ${s.faqSection}`} aria-labelledby="faq-title">
     <div className={`${s.container} ${s.faqGrid}`}>
-      <div><h2 id="faq-title">Avant de<br /><span>faire le premier pas.</span></h2><p className={s.lead}>L’accompagnement, les données et le budget : quelques réponses pour vous situer.</p></div>
+      <div><Question>{homeStory.faq.question}</Question><h2 id="faq-title">Avant de<br /><span>faire le premier pas.</span></h2><p className={s.lead}>{homeStory.faq.intro}</p></div>
       <div className={s.faqList}>
         {[7, 12, 5, 8, 2].map(i => <FaqItem key={i} index={i} />)}
         <details className={s.moreFaq}><summary>D’autres questions sur l’IA en entreprise<Plus size={18} aria-hidden="true" /></summary>{[0, 1, 3, 4, 6, 9, 10, 11].map(i => <FaqItem key={i} index={i} />)}</details>
@@ -177,7 +175,7 @@ function FAQ() {
 
 export default function HomePageClient() {
   return <main id="home-content" className={s.home}>
-    <a href="#professions" className={s.skipLink}>Aller au contenu</a>
-    <Hero /><Professions /><Journey /><Departments /><Principles /><CaseStudies /><FAQ /><PreAuditCTA id="pricing" />
+    <a href="#services" className={s.skipLink}>Aller au contenu</a>
+    <Hero /><Journey /><Departments /><Principles /><CaseStudies /><Audiences /><FAQ /><PreAuditCTA id="pricing" />
   </main>;
 }

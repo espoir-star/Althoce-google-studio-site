@@ -47,8 +47,8 @@ accompagnent tout le parcours. Une formation peut toujours démarrer sans diagno
 Retour d’Espoir du 20 décembre : l’accueil était « trop resté profession
 réglementée ». Les deux publics du fil rouge doivent se sentir sur toute la
 page : les professions réglementées, et les entreprises exigeantes sur leurs
-données. Le titre du haut de page les nomme tous les deux, la section suivante
-leur donne chacun un bloc, et les titres des sections parlent d’« activité »,
+données. Le titre du haut de page les nomme tous les deux, la section « Et dans
+votre métier ? » leur donne chacun une liste, et les titres des sections parlent d’« activité »,
 d’« exigences », de « cabinet comme entreprise » plutôt que de « profession »
 et d’« obligations ».
 
@@ -64,10 +64,25 @@ L’accueil nomme les professions qui ont déjà leur page : experts-comptables
 
 ## Étape 1 : la page d’accueil (19 décembre 2026)
 
-Huit sections, qui se suivent comme une histoire : pour qui (haut de page, puis
-les deux publics), comment (le parcours IA), ce qui nous distingue (les
-départements réunis dans La Centrale), notre façon de travailler, les preuves
-(cas concrets), puis les questions fréquentes et l’appel à l’action.
+Huit sections, qui se suivent comme une histoire. Depuis le 28 décembre, la page
+suit les questions d’un visiteur, dans l’ordre où il se les pose. Chaque section
+s’ouvre sur sa question, et son titre y répond (`homeStory`,
+`lib/home-content.ts`) :
+
+1. haut de page : la promesse, et les deux publics dans le titre ;
+2. « Par où commencer ? » : le parcours IA ;
+3. « Où mène ce parcours ? » : les départements réunis dans La Centrale ;
+4. « Et vos données, dans tout cela ? » : notre façon de travailler ;
+5. « Qu’est-ce que cela change ? » : les cas clients ;
+6. « Et dans votre métier ? » : les deux publics ;
+7. « Encore une question ? » : les questions fréquentes ;
+8. l’appel à l’action.
+
+Retour d’Espoir du 28 décembre, à l’origine de cet ordre : les métiers
+arrivaient « trop tôt » (deuxième section), la page manquait d’« un fil
+conducteur » et comptait « trop de carrés avec trop d’infos ». Les métiers
+passent donc après les preuves, quand le visiteur sait ce que fait Althoce, et
+leurs huit cartes deviennent deux listes.
 
 Retours d’Espoir du 19 décembre, appliqués le jour même : moins de texte, plus
 de visuel, puis un rendu plus sobre (« propre, épuré, pas une animation générée
@@ -81,10 +96,12 @@ filets fins, tuiles bleu pâle, une seule animation discrète.
   en gardant la main sur ses données). Les professions ne sont pas listées
   ici. Sur la photo : « L’IA travaille pour vos équipes. Pas à leur place. »
   Les logos Claude, ChatGPT, Mistral et Copilot restent dans le bandeau.
-- **Les deux publics** : « Votre activité a ses règles. Votre IA aussi. » Un
-  groupe « Professions réglementées » (quatre cartes, experts-comptables en
-  avant) et un groupe « Entreprises exigeantes sur leurs données » (quatre
-  cartes dans un panneau de la même largeur).
+- **Les deux publics** (sixième section) : « Votre activité a ses règles. Votre
+  IA aussi. » Deux listes de même poids, côte à côte, séparées par des filets
+  fins : « Professions réglementées » (experts-comptables en tête, avec
+  l’étiquette « Au cœur de notre activité ») et « Entreprises exigeantes sur
+  leurs données ». Une ligne par métier : son nom et trois exemples d’usages.
+  Aucune carte.
 - **Parcours IA** (`components/home/JourneyStairs.tsx`) : un escalier de quatre
   blocs. Chaque étape a son propre visuel, sans répétition : le diagnostic, les
   logos des assistants (une seule fois, à l’étape « Équiper »), les agents par

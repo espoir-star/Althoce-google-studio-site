@@ -93,29 +93,48 @@ export const homeHero = {
   toolsLabel: 'Les IA que nous déployons dans votre entreprise',
 };
 
-/** Les deux publics d’Althoce, présentés à égalité dans la section « Votre activité a ses règles ». */
-export const homeAudiences = {
-  intro: 'Secret professionnel, données clients, informations stratégiques : chaque projet part de ce que vous devez protéger.',
-  professions: 'Professions réglementées',
-  companies: 'Entreprises exigeantes sur leurs données',
-  companiesText: 'Dès que vos données sont sensibles, les mêmes principes s’appliquent.',
+/**
+ * Fil conducteur de l’accueil (28 décembre 2026). La page suit les questions d’un visiteur, dans l’ordre où il se
+ * les pose : chaque section s’ouvre sur sa question, et son titre y répond. Lues de haut en bas, ces lignes
+ * doivent suffire à raconter la page. Les métiers arrivent après les preuves, quand le visiteur sait ce que fait
+ * Althoce : le titre du haut de page a déjà nommé les deux publics.
+ */
+export const homeStory = {
+  journey: { question: 'Par où commencer ?', intro: 'Cabinet ou entreprise, nos services IA suivent votre rythme : vous avancez étape par étape, de vos premiers outils à votre plateforme.' },
+  departments: { question: 'Où mène ce parcours ?', intro: 'Au bout du parcours, chaque service a ses agents IA sur mesure, reliés à ses logiciels. Nous les réunissons au même endroit.' },
+  principles: { question: 'Et vos données, dans tout cela ?', intro: 'À chaque étape, notre façon de travailler tient en quatre principes, pour un cabinet comme pour une entreprise.' },
+  cases: { question: 'Qu’est-ce que cela change ?', intro: 'Un cabinet comptable, un cabinet d’avocats, le service juridique d’une ETI : des projets concrets, avec leurs étapes.' },
+  audiences: { question: 'Et dans votre métier ?', intro: 'Secret professionnel, données clients, informations stratégiques : chaque projet part de ce que vous devez protéger.' },
+  faq: { question: 'Encore une question ?', intro: 'L’accompagnement, les données et le budget : quelques réponses pour vous situer.' },
 };
 
-/** Professions qui ont déjà leur page sur le site. Les exemples d’usages reprennent ceux de chaque page. */
-export const homeProfessions = [
-  { title: 'Experts-comptables', text: 'Collecte et relance des pièces, rapprochement bancaire, lettrage, dossier de révision : des agents intégrés à votre production comptable.', href: '/secteurs/comptabilite/', label: 'IA pour les cabinets d’expertise comptable' },
-  { title: 'Avocats et notaires', text: 'Chronologie d’un dossier, collecte des pièces, comparaison de contrats : moins de recherche avant l’analyse.', href: '/secteurs/droit/', label: 'IA pour les avocats et les notaires' },
-  { title: 'Santé', text: 'Demandes au secrétariat, questions pratiques, dossiers qualité : du temps administratif mieux employé.', href: '/secteurs/medical/', label: 'IA pour les cabinets et établissements de santé' },
-  { title: 'Assurance, courtage et patrimoine', text: 'Collecte documentaire, préparation des rendez-vous, suivi des échéances : plus de temps pour le conseil.', href: '/secteurs/assurance-patrimoine/', label: 'IA pour l’assurance et le patrimoine' },
-];
-
-/** Entreprises exigeantes sur leurs données. Les exemples reprennent la description de chaque page secteur. */
-export const homeSectorLinks = [
-  { label: 'Finance', text: 'Dossiers clients, reporting, trésorerie.', href: '/secteurs/finance/' },
-  { label: 'Immobilier', text: 'Transactions, demandes locatives, assemblées.', href: '/secteurs/immobilier/' },
-  { label: 'Industrie', text: 'Offres fournisseurs, documentation qualité.', href: '/secteurs/industrie/' },
-  { label: 'Secteur public', text: 'Courriers, dossiers et procédures.', href: '/secteurs/secteur-public/' },
-];
+/**
+ * Les deux publics d’Althoce, présentés à égalité dans la section « Votre activité a ses règles » : deux listes de
+ * même poids. Chaque ligne tient en un nom et trois exemples d’usages, repris de la page du métier. « label » est
+ * l’intitulé complet du lien, lu par les lecteurs d’écran.
+ */
+export const homeAudiences = [
+  {
+    id: 'audience-professions',
+    name: 'Professions réglementées',
+    items: [
+      { title: 'Experts-comptables', tag: 'Au cœur de notre activité', text: 'Pièces, rapprochement bancaire, dossier de révision.', href: '/secteurs/comptabilite/', label: 'IA pour les cabinets d’expertise comptable' },
+      { title: 'Avocats et notaires', text: 'Chronologie d’un dossier, pièces, comparaison de contrats.', href: '/secteurs/droit/', label: 'IA pour les avocats et les notaires' },
+      { title: 'Santé', text: 'Secrétariat, questions pratiques, dossiers qualité.', href: '/secteurs/medical/', label: 'IA pour les cabinets et établissements de santé' },
+      { title: 'Assurance, courtage et patrimoine', text: 'Collecte documentaire, rendez-vous, échéances.', href: '/secteurs/assurance-patrimoine/', label: 'IA pour l’assurance et le patrimoine' },
+    ],
+  },
+  {
+    id: 'audience-companies',
+    name: 'Entreprises exigeantes sur leurs données',
+    items: [
+      { title: 'Finance', text: 'Dossiers clients, reporting, trésorerie.', href: '/secteurs/finance/' },
+      { title: 'Immobilier', text: 'Transactions, demandes locatives, assemblées.', href: '/secteurs/immobilier/' },
+      { title: 'Industrie', text: 'Offres fournisseurs, documentation qualité.', href: '/secteurs/industrie/' },
+      { title: 'Secteur public', text: 'Courriers, dossiers et procédures.', href: '/secteurs/secteur-public/' },
+    ],
+  },
+] satisfies { id: string; name: string; items: { title: string; tag?: string; text: string; href: string; label?: string }[] }[];
 
 /**
  * Parcours en trois étapes. Les titres et adresses des quatre accompagnements viennent de homeOffers (index) ;
