@@ -171,7 +171,21 @@ export const homeJourney = {
     ],
     rules: { title: 'Vos règles d’usage', items: ['Comptes et droits réglés', 'Données autorisées définies', 'Équipes formées'] },
     agent: { request: 'Une demande client arrive', name: 'Votre agent IA', done: ['Demande comprise', 'Dossier retrouvé', 'Réponse préparée'], approval: 'Votre accord', action: 'Valider' },
-    environment: { title: 'Votre environnement', items: ['Vos agents', 'Vos logiciels', 'Vos données', 'Vos accès'], places: ['En France', 'ou sur vos serveurs'] },
+    /** Les codes du film de La Centrale (/ia-souveraine/) : quatre agents, une fenêtre, le suivi de ce qu’ils font. */
+    centrale: {
+      environment: 'Votre environnement', title: 'La Centrale', subtitle: 'vos agents',
+      agents: [
+        { id: 'collecte', name: 'Collecte' },
+        { id: 'relation', name: 'Relation client' },
+        { id: 'analyse', name: 'Analyse' },
+        { id: 'prospection', name: 'Prospection' },
+      ],
+      log: [
+        { time: '10:42', by: 'collecte', who: 'Collecte', what: 'a réuni les pièces' },
+        { time: '10:44', by: 'relation', who: 'Relation client', what: 'a préparé la réponse' },
+        { time: '10:47', by: 'equipe', who: 'Votre équipe', what: 'a validé l’envoi' },
+      ],
+    },
   },
 };
 

@@ -110,9 +110,13 @@ filets fins, tuiles bleu pâle, une seule animation discrète.
   Automatiser, Centraliser). Il se lit sans cliquer. En dessous, une seule étape
   à la fois, en grand, avec une illustration concrète et différente : une feuille
   de route, les assistants posés sur des règles d’usage, une demande préparée
-  par un agent puis validée, l’environnement de La Centrale. « Étape suivante »
-  invite à avancer. Rien ne défile tout seul. Les quatre panneaux sont dans le
-  HTML envoyé par le serveur. La formation et le pilotage, qui accompagnent
+  par un agent puis validée, et La Centrale. Les étapes s’enchaînent toutes
+  seules, toutes les six secondes, quand la section est à l’écran (demande du
+  28 décembre) : la ligne se remplit jusqu’à l’étape suivante. Un clic arrête le
+  défilement, un bouton le reprend, comme pour les cas clients. Les quatre
+  panneaux sont dans le HTML envoyé par le serveur. L’étape La Centrale reprend
+  les codes du film : les quatre agents et leurs couleurs, une seule fenêtre, le
+  suivi de ce qu’ils font, dans « Votre environnement ». La formation et le pilotage, qui accompagnent
   toutes les étapes, tiennent dans une bande sous le chemin.
 - **Départements** (`components/home/DepartmentPlatform.tsx`), refaits le
   28 décembre : le texte à gauche, la fenêtre de La Centrale à droite, avec une
@@ -124,10 +128,17 @@ filets fins, tuiles bleu pâle, une seule animation discrète.
   28 décembre : les logos du catalogue avancent, une ligne par famille, vers le
   connecteur Althoce puis vers « Votre IA ». Les assistants y sont écrits en
   toutes lettres, sans logo, pour ne pas répéter le parcours. Aucun statut n’est
-  affiché. Le bandeau se met en pause au survol et au clavier.
+  affiché. Le bandeau se met en pause au survol et au clavier. Sur téléphone, un
+  rail descend le long des logiciels jusqu’au connecteur, relié à l’IA sur la
+  même ligne : tout le trajet tient sur un écran.
 
 Sans JavaScript ou avec « réduire les animations », ces blocs s’affichent
 complets et immobiles.
+
+Typographie de l’accueil : titres de section 42 px (30 px sur mobile), titres
+d’étape et de cas client 34 px, titres de bloc 19 px, textes 14 à 17 px, boutons
+14 px. Aucun texte sous 12 px. Dans un titre de section, la partie bleue
+s’équilibre sur ses propres lignes, sans mot isolé.
 
 Ce qui ne change pas, pour le référencement :
 
