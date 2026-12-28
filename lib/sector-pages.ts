@@ -62,7 +62,7 @@ export const sectorPages: Record<string, SectorPageSetup> = {
       facts: [
         { when: 'Mars 2026', title: 'Les avocats ont leur guide', text: 'Secret professionnel, information du client, honoraires : le Conseil national des barreaux répond aux questions que pose l’IA générative.', source: { label: 'Conseil national des barreaux', href: 'https://cnb.avocat.fr/actualite/le-cnb-adopte-un-guide-sur-la-deontologie-et-l-intelligence-artificielle' } },
         { when: 'Été 2026', title: 'Le notariat ouvre son assistant', text: 'Le Conseil supérieur du notariat donne progressivement accès à un assistant IA aux études, pour dix-huit mois.', source: { label: 'Petites Affiches', href: 'https://www.petitesaffiches.fr/actualites,069/droit,044/le-notariat-mise-sur-une-ia,44669.html' } },
-        { when: '1er janvier 2027', title: 'Vos clients gagnent en confidentialité', text: 'Sous conditions, les consultations des juristes d’entreprise seront protégées, sauf en matière pénale ou fiscale.', source: { label: 'Journal officiel', href: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055098521' } },
+        { when: 'Depuis le 1er janvier 2027', title: 'Vos clients gagnent en confidentialité', text: 'Sous conditions, les consultations des juristes d’entreprise sont protégées, sauf en matière pénale ou fiscale.', source: { label: 'Journal officiel', href: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055098521' } },
       ],
     },
     demo: {
@@ -155,7 +155,7 @@ export const sectorPages: Record<string, SectorPageSetup> = {
       text: 'Factures, origine des produits, importations : le négoce reçoit de nouvelles vérifications. Une partie peut être préparée.',
       facts: [
         { when: 'Depuis le 1er septembre 2026', title: 'La facture électronique est là', text: 'Toutes les entreprises doivent pouvoir la recevoir. Les PME l’émettront au 1er septembre 2027.', source: invoices },
-        { when: 'Dès le 30 décembre 2026', title: 'Bois, café, cacao : l’origine se trace', text: 'Le règlement européen contre la déforestation s’applique aux grandes et moyennes entreprises.', source: { label: 'Commission européenne', href: 'https://trade.ec.europa.eu/access-to-markets/fr/news/retard-jusquen-decembre-2026-et-autres-evolutions-dans-la-mise-en-oeuvre-du-reglement-eudr' } },
+        { when: 'Depuis le 30 décembre 2026', title: 'Bois, café, cacao : l’origine se trace', text: 'Le règlement européen contre la déforestation s’applique aux grandes et moyennes entreprises.', source: { label: 'Commission européenne', href: 'https://trade.ec.europa.eu/access-to-markets/fr/news/retard-jusquen-decembre-2026-et-autres-evolutions-dans-la-mise-en-oeuvre-du-reglement-eudr' } },
         carbon,
       ],
     },
@@ -205,7 +205,7 @@ export const sectorPages: Record<string, SectorPageSetup> = {
       facts: [
         { when: 'Depuis le 2 août 2026', title: 'Un hypertrucage doit être signalé', text: 'Une image, un son ou une vidéo qui imite le réel et peut tromper est annoncé comme généré par une IA.', source: article50 },
         { when: 'Août 2026', title: 'L’ARPP aide à choisir la mention', text: 'Sa fiche guide la décision selon le rôle de l’IA, le réalisme et ce que le public peut croire.', source: { label: 'ARPP', href: 'https://www.arpp.org/actualite/arpp-fiche-pratique-etiquetage-contenus-publicitaires-intelligence-artificielle/' } },
-        { when: 'Dès le 1er janvier 2027', title: 'L’ultra fast-fashion perd la publicité', text: 'La loi du 8 juillet 2026 interdit sa promotion, influenceurs compris.', source: { label: 'ministère de la Transition écologique', href: 'https://www.ecologie.gouv.fr/politiques-publiques/reduire-limpact-environnemental-lindustrie-textile-loi-du-8-juillet-2026' } },
+        { when: 'Depuis le 1er janvier 2027', title: 'L’ultra fast-fashion perd la publicité', text: 'La loi du 8 juillet 2026 interdit sa promotion, influenceurs compris.', source: { label: 'ministère de la Transition écologique', href: 'https://www.ecologie.gouv.fr/politiques-publiques/reduire-limpact-environnemental-lindustrie-textile-loi-du-8-juillet-2026' } },
       ],
     },
     demo: {
