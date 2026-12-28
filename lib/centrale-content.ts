@@ -139,13 +139,14 @@ export const centraleUses: CentraleUseCase[] = [
   },
 ];
 
+/** Les secteurs qui partagent cette exigence, avec leur page. */
 export const centraleSectors = [
-  { name: 'Santé', need: 'Des informations sensibles, des accès à encadrer.' },
-  { name: 'Juridique', need: 'Des dossiers confidentiels, une expertise à préserver.' },
-  { name: 'Finance', need: 'Des analyses à relier aux données de vos outils.' },
-  { name: 'Expertise comptable', need: 'Des pièces et des dossiers à faire circuler.' },
-  { name: 'Industrie', need: 'Des savoir-faire et des processus à protéger.' },
-  { name: 'Secteur public', need: 'Des usages à adapter à votre cadre de travail.' },
+  { name: 'Santé', need: 'Des informations sensibles, des accès à encadrer.', href: '/secteurs/medical/' },
+  { name: 'Juridique', need: 'Des dossiers confidentiels, une expertise à préserver.', href: '/secteurs/droit/' },
+  { name: 'Finance', need: 'Des analyses à relier aux données de vos outils.', href: '/secteurs/finance/' },
+  { name: 'Expertise comptable', need: 'Des pièces et des dossiers à faire circuler.', href: '/secteurs/comptabilite/' },
+  { name: 'Industrie', need: 'Des savoir-faire et des processus à protéger.', href: '/secteurs/industrie/' },
+  { name: 'Secteur public', need: 'Des usages à adapter à votre cadre de travail.', href: '/secteurs/secteur-public/' },
 ];
 
 export const centraleMethod: MethodStep[] = [
