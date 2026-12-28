@@ -146,10 +146,26 @@ la page experts-comptables.
   restent, sans les logos des IA.
 - **Menu et pied de page** : Intégration IA rejoint les services.
 
+### Étape 7 : descriptions des cas clients, La Centrale, connecteurs
+
+Accord d’Espoir du 28 décembre 2026 : des ajustements, pas une refonte.
+
+- **Une description Google par cas client** (`lib/case-metadata.ts`) : 144 à
+  155 caractères, tirées des faits de `lib/cases-content.ts`. Titres inchangés.
+- **La Centrale** : même ordre et mêmes titres. S’ajoutent la question en tête
+  de section, la place dans le parcours (étape 4) et les liens vers les pages
+  secteurs. Les deux illustrations de la partie « données » n’en font plus qu’une.
+- **Connecteurs : une seule trame** (`components/connectors/ConnectorSections.tsx`)
+  pour les pages logiciels, Pennylane et les démarches. Chaque page logiciel
+  montre une demande traitée (`demo`), tirée de ses `uses` : aucune fonction ajoutée.
+- **Le hub** montre d’abord un exemple, puis où l’utiliser, avec quels logiciels,
+  la sécurité, et la mise en place en trois temps.
+- **Le vert** signale partout ce qui reste à l’équipe, comme sur les pages métiers.
+- **Animations réduites** : le mur de logos ne fait plus déborder la page.
+
 ### Ensuite, à décider avec Espoir
 
-La Centrale et connecteurs (déjà proches de l’accueil), texte commun `brand`,
-une description Google propre à chaque cas client (les neuf partagent la même).
+Texte commun `brand`, composants qui ne servent plus.
 
 ## Contrôles à chaque étape
 
@@ -166,4 +182,5 @@ ordinateur, tablette et téléphone.
 - [x] Étape 4 : secteurs (28 décembre 2026)
 - [x] Étape 5 : villes « conseil IA » (28 décembre 2026)
 - [x] Reprise du contenu des étapes 3, 4 et 5 (étapes 3, 4 et 5 en production le 28 décembre 2026, PR 69)
-- [x] Étape 6 : cas clients, À propos, menu (28 décembre 2026, branche `feat/adn-cas-clients`, à valider avant la mise en production)
+- [x] Étape 6 : cas clients, À propos, menu (en production le 28 décembre 2026, PR 71)
+- [x] Étape 7 : descriptions des cas, La Centrale, connecteurs (28 décembre 2026, branche `feat/descriptions-centrale-connecteurs`, à valider avant la mise en production)
