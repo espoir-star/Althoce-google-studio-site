@@ -38,11 +38,13 @@ export interface ToolTraining {
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; message: [string, string] };
   audiences: { title: string; text: string }[];
   levels: ToolLevel[];
   casesIntro: string;
+  /** Le premier cas est montré en trois temps (`demo`, illustré dans components/formation/TrainingScenes.tsx). */
   cases: ToolCase[];
+  demo: [string, string, string];
   dataIntro: string;
   dataPoints: string[];
   choose: string;          // quand choisir cet outil, pour le comparatif
@@ -76,7 +78,7 @@ export const claudeTraining: ToolTraining = {
   metaTitle: 'Formation Claude : Skills, Cowork et Claude Code',
   metaDescription: 'Formation Claude en entreprise : prise en main, Skills, connecteurs et Cowork, puis Claude Code pour construire vos automatisations. En présentiel ou en visio.',
   keywords: ['formation Claude', 'formation Claude entreprise', 'formation Claude Code', 'formation Claude AI', 'Claude Skills', 'Claude Cowork', 'formation Anthropic Claude'],
-  image: { src: '/images/services/formation.webp', alt: 'Une formatrice accompagne une petite équipe pendant un atelier dans un bureau.' },
+  image: { src: '/images/sectors/droit-atelier.webp', alt: 'Une formatrice guide trois juristes sur un document, autour de leurs ordinateurs.', message: ['Rédiger, analyser, construire.', 'Et toujours vérifier.'] },
   audiences: [
     { title: 'Équipes métier', text: 'Juristes, comptables, assistants, chargés de clientèle : utiliser Claude chaque jour pour rédiger, synthétiser et vérifier.' },
     { title: 'Dirigeants et managers', text: 'Fixer les règles d’usage, choisir l’offre adaptée et repérer les tâches à confier à Claude.' },
@@ -127,6 +129,7 @@ export const claudeTraining: ToolTraining = {
     { field: 'Direction administrative', feature: 'Cowork', title: 'Classer et renommer des pièces', text: 'Cowork range un dossier de pièces selon une règle de nommage, puis produit un tableau récapitulatif à contrôler.' },
     { field: 'Opérations', feature: 'Claude Code', title: 'Rapprocher deux exports', text: 'Claude Code écrit un script qui compare deux fichiers et liste les écarts. L’équipe relit le script et le teste sur un échantillon.' },
   ],
+  demo: ['Un Skill reprend la trame du cabinet.', 'Claude prépare une première note.', 'Le collaborateur vérifie chaque montant.'],
   dataIntro: 'La confidentialité se règle avant le premier exercice. Nous passons en revue avec vous :',
   dataPoints: [
     'l’offre utilisée, individuelle ou d’équipe, et ses conditions d’utilisation des données ;',
@@ -142,7 +145,7 @@ export const claudeTraining: ToolTraining = {
     { q: 'Quelle différence entre un projet, un Skill et un connecteur ?', a: 'Un projet réunit les documents et les consignes d’un même sujet. Un Skill décrit une méthode que Claude applique dès que la tâche s’y prête, dans toutes vos conversations. Un connecteur relie Claude à un outil, comme une messagerie ou un espace de stockage, avec les droits que vous choisissez.' },
     { q: 'Nos données servent-elles à entraîner Claude ?', a: 'Cela dépend de l’offre et des réglages. Les offres pour les entreprises relèvent des conditions commerciales d’Anthropic ; les offres individuelles proposent un réglage à vérifier. Nous passons ces points en revue avec vous avant les exercices.' },
     funding,
-    { q: 'Où se déroule la formation ?', a: 'Dans vos locaux, partout en France, ou en visioconférence. Les niveaux 1 et 2 accueillent jusqu’à 12 participants. L’atelier Claude Code se prépare selon votre projet.' },
+    { q: 'Où se déroule la formation ?', a: 'Dans vos locaux, partout en France, ou en visioconférence. Les niveaux 1 et 2 se suivent en petits groupes de 12 participants maximum, pour accompagner chacun. L’atelier Claude Code se prépare selon votre projet.' },
   ],
   cta: { title: 'Formons votre équipe à Claude.', text: 'En 30 minutes, faisons le point sur vos usages, le niveau de vos équipes et l’offre Claude dont vous disposez. Nous vous proposons ensuite le bon niveau.', label: 'Parlons de votre formation Claude' },
 };
@@ -158,7 +161,7 @@ export const chatgptTraining: ToolTraining = {
   metaTitle: 'Formation ChatGPT en entreprise : projets, plugins et Codex',
   metaDescription: 'Formation ChatGPT en entreprise : prise en main, projets, plugins et connecteurs, puis Codex pour construire vos automatisations. En présentiel ou en visio.',
   keywords: ['formation ChatGPT', 'formation ChatGPT entreprise', 'formation ChatGPT professionnel', 'formation plugins ChatGPT', 'formation Codex', 'formation OpenAI Codex', 'formation OpenAI'],
-  image: { src: '/images/home/atelier-equipes.webp', alt: 'Quatre collègues apprennent ensemble autour d’un ordinateur et d’un carnet dans un bureau.' },
+  image: { src: '/images/sectors/immobilier-atelier.webp', alt: 'Une formatrice anime un atelier avec une équipe immobilière, ordinateurs ouverts sur la table.', message: ['Des consignes partagées.', 'Des réponses vérifiées.'] },
   audiences: [
     { title: 'Équipes métier', text: 'Commerciaux, RH, assistants, chargés de clientèle : utiliser ChatGPT chaque jour pour rédiger, analyser et préparer.' },
     { title: 'Dirigeants et managers', text: 'Encadrer les usages, choisir l’offre adaptée et partager des projets et des plugins utiles à toute l’équipe.' },
@@ -209,6 +212,7 @@ export const chatgptTraining: ToolTraining = {
     { field: 'Direction financière', feature: 'Analyse de fichiers', title: 'Commenter un suivi budgétaire', text: 'ChatGPT analyse un export budgétaire fictif, produit un graphique et propose un commentaire. Le contrôleur vérifie les écarts avant diffusion.' },
     { field: 'Opérations', feature: 'Codex', title: 'Automatiser une mise en forme', text: 'Codex écrit un script qui transforme un export brut en tableau prêt à l’emploi. L’équipe relit le code et le teste sur un échantillon.' },
   ],
+  demo: ['Un projet réunit la charte et les consignes.', 'ChatGPT rédige l’annonce à partir de la fiche.', 'Le négociateur relit avant publication.'],
   dataIntro: 'La confidentialité se règle avant le premier exercice. Nous passons en revue avec vous :',
   dataPoints: [
     'l’offre utilisée, individuelle ou entreprise, et ses conditions d’utilisation des données ;',
@@ -247,7 +251,7 @@ export const mistralTraining: ToolTraining = {
   metaTitle: 'Formation Mistral : Vibe (ex Le Chat), Skills et Vibe Code',
   metaDescription: 'Formation Mistral en entreprise : prise en main de Vibe (ex Le Chat), Skills, bibliothèques et connecteurs, puis Vibe Code pour construire. En présentiel ou en visio.',
   keywords: ['formation Mistral', 'formation Mistral AI', 'formation Mistral Vibe', 'formation Le Chat Mistral', 'formation Mistral entreprise', 'formation Vibe Code', 'Mistral Skills'],
-  image: { src: '/images/home/collaboration-bureau.webp', alt: 'Deux collègues observent ensemble une tâche sur ordinateur dans leur environnement de travail.' },
+  image: { src: '/images/sectors/finance-dossiers.webp', alt: 'Trois collègues relisent un document au milieu de leurs dossiers, un ordinateur ouvert à côté.', message: ['Vos documents de référence.', 'Votre méthode.'] },
   audiences: [
     { title: 'Équipes métier', text: 'Clercs, juristes, comptables, assistants : utiliser Vibe chaque jour pour rédiger, synthétiser et vérifier.' },
     { title: 'Dirigeants et managers', text: 'Fixer les règles d’usage, choisir l’offre adaptée et décider de ce que deviennent vos conversations.' },
@@ -298,6 +302,7 @@ export const mistralTraining: ToolTraining = {
     { field: 'Courtage en assurance', feature: 'Connecteur', title: 'Préparer un rendez-vous client', text: 'Un connecteur donne accès, en lecture, à une messagerie de démonstration. Vibe résume les derniers échanges et liste les points à aborder.' },
     { field: 'Opérations', feature: 'Vibe Code', title: 'Contrôler un export avant envoi', text: 'Vibe Code écrit un script qui repère les lignes incomplètes d’un fichier. L’équipe relit le script et le teste sur un échantillon.' },
   ],
+  demo: ['Un Skill reprend les formules de l’étude.', 'Vibe prépare le courrier du dossier.', 'Le clerc relit avant l’envoi.'],
   dataIntro: 'La confidentialité se règle avant le premier exercice. Nous passons en revue avec vous :',
   dataPoints: [
     'l’offre utilisée, individuelle, d’équipe ou Enterprise, et ses conditions d’utilisation des données ;',
@@ -315,7 +320,7 @@ export const mistralTraining: ToolTraining = {
     { q: 'Nos données servent-elles à entraîner les modèles de Mistral ?', a: 'Cela dépend de l’offre et des réglages. Sur plusieurs offres, l’utilisation des conversations pour l’entraînement est activée par défaut et peut être désactivée ; Mistral indique que ses clients Enterprise en sont exclus par défaut. Nous vérifions ces réglages avec vous avant les exercices.' },
     { q: 'Mistral peut-il être installé sur nos serveurs ?', a: 'Mistral indique que son offre Enterprise peut être déployée sur vos serveurs, dans un cloud privé ou sur son propre cloud. Ce type de déploiement relève d’un projet d’intégration, distinct de la formation. La formation se suit sur l’offre dont vous disposez.' },
     funding,
-    { q: 'Où se déroule la formation ?', a: 'Dans vos locaux, partout en France, ou en visioconférence. Les niveaux 1 et 2 accueillent jusqu’à 12 participants. L’atelier Vibe Code se prépare selon votre projet.' },
+    { q: 'Où se déroule la formation ?', a: 'Dans vos locaux, partout en France, ou en visioconférence. Les niveaux 1 et 2 se suivent en petits groupes de 12 participants maximum, pour accompagner chacun. L’atelier Vibe Code se prépare selon votre projet.' },
   ],
   cta: { title: 'Formons votre équipe à Mistral.', text: 'En 30 minutes, faisons le point sur vos usages, le niveau de vos équipes et l’offre Mistral dont vous disposez. Nous vous proposons ensuite le bon niveau.', label: 'Parlons de votre formation Mistral' },
 };
@@ -331,7 +336,7 @@ export const copilotTraining: ToolTraining = {
   metaTitle: 'Formation Copilot : Microsoft 365 Copilot et Copilot Studio',
   metaDescription: 'Formation Copilot pour débutants et équipes : Word, Excel, Outlook et Teams, puis création d’agents avec Copilot Studio Lite et Copilot Studio. En présentiel ou en visio.',
   keywords: ['formation Copilot', 'formation Microsoft 365 Copilot', 'formation Copilot Studio', 'formation Copilot débutant', 'Copilot Studio Lite', 'agent builder Copilot', 'créer un agent Copilot'],
-  image: { src: '/images/home/reunion-bureau.webp', alt: 'Trois collègues échangent autour d’un ordinateur portable et de documents dans un bureau.' },
+  image: { src: '/images/home/reunion-bureau.webp', alt: 'Trois collègues échangent autour d’un ordinateur portable et de documents dans un bureau.', message: ['Dans vos applications,', 'dès le premier exercice.'] },
   audiences: [
     { title: 'Équipes métier, débutants compris', text: 'Utiliser Copilot dans Word, Excel, Outlook et Teams, sans prérequis technique.' },
     { title: 'Managers et référents', text: 'Créer des agents simples pour l’équipe avec Copilot Studio Lite et en fixer les règles de partage.' },
@@ -382,6 +387,7 @@ export const copilotTraining: ToolTraining = {
     { field: 'Ressources humaines', feature: 'Copilot Studio Lite', title: 'Un agent pour les procédures internes', text: 'Un agent répond aux questions courantes à partir d’un site SharePoint de procédures fictives, et renvoie vers le document source.' },
     { field: 'Accueil et service client', feature: 'Copilot Studio', title: 'Un agent qui oriente les demandes', text: 'Un agent qualifie une demande entrante et la transmet au bon service grâce à un flux. L’équipe définit ce que l’agent ne doit jamais traiter seul.' },
   ],
+  demo: ['Copilot résume les derniers échanges.', 'Il prépare l’ordre du jour, puis le compte rendu.', 'Le collaborateur relit et complète.'],
   dataIntro: 'Copilot s’appuie sur votre environnement Microsoft 365. Nous passons en revue avec vous :',
   dataPoints: [
     'la licence de chacun : Copilot Chat ou Microsoft 365 Copilot ;',

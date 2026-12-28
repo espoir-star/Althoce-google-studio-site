@@ -20,7 +20,7 @@ export const formationDirigeant = {
   ],
   sessions: [
     {
-      time: '09 h – 10 h · 60 min',
+      time: '09 h à 10 h · 60 min',
       title: 'Comprendre l’IA et décider',
       points: [
         'Comparer ChatGPT, Claude, Gemini, Copilot et Mistral : usages, coûts, fiabilité et limites.',
@@ -29,7 +29,7 @@ export const formationDirigeant = {
       outcome: { label: 'Votre point de départ', text: 'Un usage pertinent et les critères pour choisir votre outil.' },
     },
     {
-      time: '10 h – 11 h 15 · 75 min',
+      time: '10 h à 11 h 15 · 75 min',
       title: 'Le dirigeant augmenté',
       points: [
         'Préparer une réunion, synthétiser des informations et structurer une analyse.',
@@ -38,7 +38,7 @@ export const formationDirigeant = {
       outcome: { label: 'En pratique', text: 'Une préparation de décision relue et ajustée par vos soins.' },
     },
     {
-      time: '11 h 15 – 12 h 30 · 75 min',
+      time: '11 h 15 à 12 h 30 · 75 min',
       title: 'Confidentialité et gouvernance',
       points: [
         'Identifier les risques liés aux données clients, au secret professionnel, aux accès et aux réponses erronées.',
@@ -47,7 +47,7 @@ export const formationDirigeant = {
       outcome: { label: 'Votre cadre d’usage', text: 'Une première checklist de gouvernance adaptée à votre métier.' },
     },
     {
-      time: '13 h 30 – 14 h 45 · 75 min',
+      time: '13 h 30 à 14 h 45 · 75 min',
       title: 'Prioriser les opportunités IA',
       points: [
         'Cartographier les tâches et comparer impact, faisabilité, coûts et risques.',
@@ -56,7 +56,7 @@ export const formationDirigeant = {
       outcome: { label: 'Vos priorités', text: 'Une matrice argumentée pour choisir où commencer.' },
     },
     {
-      time: '14 h 45 – 16 h · 75 min',
+      time: '14 h 45 à 16 h · 75 min',
       title: 'Construire votre assistant de direction',
       points: [
         'Traduire une méthode de travail en instructions, exemples et critères de résultat.',
@@ -65,7 +65,7 @@ export const formationDirigeant = {
       outcome: { label: 'Votre assistant pédagogique', text: 'Des consignes réutilisables et deux scénarios de test documentés.' },
     },
     {
-      time: '16 h – 17 h · 60 min',
+      time: '16 h à 17 h · 60 min',
       title: 'Tracer votre feuille de route à 90 jours',
       points: [
         'Définir le pilote, ses responsables, les ressources, le budget indicatif et les contrôles.',

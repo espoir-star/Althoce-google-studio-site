@@ -8,10 +8,14 @@ const at = (rank: number) => ({ '--at': rank }) as CSSProperties;
 /**
  * « À quoi cela ressemble ? » : trois temps en toutes lettres, et leur illustration. L’illustration est un exemple de
  * principe, masqué aux lecteurs d’écran : les trois temps disent la même chose. Aucun chiffre, aucun client inventé.
+ * `caption` nomme l’exercice montré quand la section en présente plusieurs.
  */
-export default function Demo({ moments, children }: { moments: readonly string[]; children: ReactNode }) {
+export default function Demo({ moments, caption, children }: { moments: readonly string[]; caption?: { kicker: string; title: string }; children: ReactNode }) {
   return <Reveal className={s.demo} threshold={0.3}>
-    <ol className={s.moments}>{moments.map((moment, i) => <li key={moment} style={at(i)}><span className={s.number} aria-hidden="true">{i + 1}</span><span>{moment}</span></li>)}</ol>
+    <div className={s.side}>
+      {caption && <div className={s.caption}><span>{caption.kicker}</span><h3>{caption.title}</h3></div>}
+      <ol className={s.moments}>{moments.map((moment, i) => <li key={moment} style={at(i)}><span className={s.number} aria-hidden="true">{i + 1}</span><span>{moment}</span></li>)}</ol>
+    </div>
     <div className={s.scene} aria-hidden="true"><div className={s.stack}>{children}</div></div>
   </Reveal>;
 }

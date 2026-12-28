@@ -98,7 +98,7 @@ ordinateur, tablette et téléphone.
 
 ## Avancement
 
-- [x] Étape 1 : services (28 décembre 2026, branche `feat/adn-pages-services`, à valider avant la mise en production)
-- [ ] Étape 2 : formations
+- [x] Étape 1 : services (en production le 28 décembre 2026, PR 65)
+- [x] Étape 2 : formations (28 décembre 2026, branche `feat/adn-pages-formations`, à valider avant la mise en production)
 - [ ] Étape 3 : métiers
 - [ ] Étape 4 : secteurs

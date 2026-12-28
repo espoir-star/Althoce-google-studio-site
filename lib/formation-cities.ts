@@ -1,5 +1,28 @@
 import {cityStories,cityLocation,type CityStory} from './cities-content';
-export type LocalTraining={city:CityStory;intro:string;exercise:string;deliverable:string;audience:string;sector:string};
+/** L’exercice de la ville, montré en trois blocs (components/formation/TrainingScenes.tsx). */
+export type CityScene={sources:[string,string];prepared:[string,string];check:string};
+export type LocalTraining={city:CityStory;intro:string;exercise:string;deliverable:string;audience:string;sector:string;scene:CityScene};
+const scenes:Record<string,CityScene>={
+ bordeaux:{sources:['Fiche produit','Échange client'],prepared:['Besoin du client résumé','Réponse commerciale rédigée'],check:'Délai de livraison'},
+ paris:{sources:['Notes de réunion','Ordre du jour'],prepared:['Décisions regroupées','Plan d’action avec ses sources'],check:'Une échéance'},
+ lyon:{sources:['Propositions fournisseurs','Critères de l’équipe'],prepared:['Critères relevés dans chaque offre','Écarts mis en regard'],check:'Condition de paiement'},
+ marseille:{sources:['Demande reçue','Pièces transmises'],prepared:['Informations regroupées','Pièces manquantes repérées'],check:'Un justificatif'},
+ toulouse:{sources:['Documentation technique','Question posée'],prepared:['Passages utiles retrouvés','Réponse reliée à ses sources'],check:'Une référence'},
+ nantes:{sources:['Contenu de référence','Ton de l’entreprise'],prepared:['Version courte','Version pour votre site'],check:'Une formulation'},
+ lille:{sources:['Demande client','Base produit autorisée'],prepared:['Produit concerné identifié','Réponse préparée'],check:'Une disponibilité'},
+ strasbourg:{sources:['Message commercial','Informations clés'],prepared:['Version française','Version allemande'],check:'Une condition de vente'},
+ nice:{sources:['Historique de la demande','Derniers échanges'],prepared:['Situation résumée','Points en attente listés'],check:'Un engagement pris'},
+ rennes:{sources:['Procédure interne','Questions des nouveaux'],prepared:['Étapes simplifiées','Vocabulaire expliqué'],check:'Une étape'},
+ montpellier:{sources:['Objectif du contenu','Messages validés'],prepared:['Brief structuré','Angles proposés'],check:'Un argument'},
+ grenoble:{sources:['Documents techniques','Questions de l’équipe'],prepared:['Points clés résumés','Passages utiles cités'],check:'Une valeur technique'},
+ dijon:{sources:['Pièces du dossier','Modèle de tableau'],prepared:['Éléments utiles relevés','Tableau de suivi rempli'],check:'Un montant'},
+ reims:{sources:['Données produit vérifiées','Profil du client'],prepared:['Arguments classés','Objections préparées'],check:'Une caractéristique'},
+ angers:{sources:['Notes d’activité','Trame du bilan'],prepared:['Actions regroupées','Informations manquantes signalées'],check:'Une donnée à réunir'},
+ 'le-havre':{sources:['Échanges du dossier','Documents fournisseur'],prepared:['Synthèse du dossier','Actions attendues listées'],check:'Une pièce à retrouver'},
+ 'saint-etienne':{sources:['Ancienne procédure','Nouvelle version'],prepared:['Changements repérés','Liste à relire préparée'],check:'Une consigne modifiée'},
+ toulon:{sources:['Demandes types','Règles d’orientation'],prepared:['Demandes classées','Destinataire proposé'],check:'Une demande ambiguë'},
+ nimes:{sources:['Notes d’activité','Compte rendu précédent'],prepared:['Faits relevés','Synthèse rédigée'],check:'Un élément à compléter'}
+};
 const local:Record<string,[string,string,string,string,string]>={
  bordeaux:['À Bordeaux, formez votre équipe à utiliser l’IA sur ses vrais dossiers : préparer un échange commercial, structurer une synthèse et vérifier les réponses. Althoce accompagne les premiers essais jusqu’à leur application dans votre quotidien.','Préparer une réponse commerciale à partir d’une fiche produit et d’un échange client.','Un modèle de préparation réutilisable pour vos prochains échanges.','Négoce, services et équipes commerciales','commerce-distribution'],
  paris:['À Paris, vos équipes jonglent entre réunions, documents et décisions à préparer. Nos formations IA leur donnent une méthode commune pour synthétiser, rédiger et vérifier, avec leurs outils de travail.','Transformer des notes de réunion en une synthèse et un plan d’action sourcé.','Une trame de compte rendu et une checklist de relecture.','Conseil, fonctions support et directions','finance'],
@@ -21,13 +44,13 @@ const local:Record<string,[string,string,string,string,string]>={
  toulon:['À Toulon, apprenez à utiliser l’IA pour préparer les réponses et organiser les informations du quotidien. L’atelier met l’accent sur la qualité des consignes et la relecture avant partage.','Classer des demandes types et préparer leur orientation vers la bonne personne.','Une grille de qualification des demandes et de validation des réponses.','Services et administration','immobilier'],
  nimes:['À Nîmes, nos formations IA donnent à votre équipe des habitudes simples pour rédiger et synthétiser avec méthode. Les participants repartent avec des repères adaptés à leurs propres tâches.','Préparer un compte rendu d’activité et distinguer les faits des éléments à compléter.','Une trame de synthèse et une checklist de vérification.','Petites entreprises et réseaux associatifs','associations']
 };
-export const formationCities:LocalTraining[]=cityStories.map(city=>{const [intro,exercise,deliverable,audience,sector]=local[city.slug];return {city,intro,exercise,deliverable,audience,sector}});
+export const formationCities:LocalTraining[]=cityStories.map(city=>{const [intro,exercise,deliverable,audience,sector]=local[city.slug];return {city,intro,exercise,deliverable,audience,sector,scene:scenes[city.slug]}});
 export function trainingDescription(d:LocalTraining){return `Formation IA ${cityLocation(d.city)} pour professions réglementées et entreprises exigeantes. Parcours métier, personnalisés et individuels, avec suivi.`}
 export function trainingFaq(d:LocalTraining){const place=cityLocation(d.city);return [
  {q:`Comment organiser une formation IA ${place} ?`,a:`Nous échangeons d’abord sur les participants, leur niveau et leurs tâches. La formation ${place} peut être organisée sur site ou à distance selon les modalités convenues. Le lieu et le calendrier sont confirmés lors du cadrage.`},
  {q:'Quel programme choisir pour mon équipe ?',a:'La Formation IA métier suit le programme de votre profession. La formule personnalisée commence par un audit de vos usages, puis se construit autour de deux à trois cas de votre organisation. Le Coaching IA Solo accompagne les indépendants sur une journée ; la Formation IA Dirigeant & Associés aide 1 à 5 décideurs à pratiquer, encadrer les usages et préparer une feuille de route à 90 jours.'},
  {q:`Quels exercices peut-on travailler ${place} ?`,a:`Un exemple : ${d.exercise} Les exercices sont adaptés à votre organisation et aux documents utilisables pendant l’atelier.`},
- {q:'Quelles sont les durées et la taille des groupes ?',a:'Les formations métier durent à partir de 7 heures, soit une journée, avec 1 à 10 participants inclus et 12 maximum avec supplément. La Formation IA Dirigeant & Associés dure 7 heures pour 1 à 5 personnes, avec un entretien de 45 minutes en amont et un suivi à J+30. Le Coaching IA Solo dure 4h30 en visio, avec suivi à J+15.'},
+ {q:'Quelles sont les durées et la taille des groupes ?',a:'Les formations métier durent à partir de 7 heures, soit une journée. Elles se suivent en petits groupes, pour accompagner chaque participant : 1 à 10 personnes incluses, 12 maximum par groupe avec supplément. Si votre équipe est plus nombreuse, nous organisons plusieurs groupes, sur des journées distinctes. La Formation IA Dirigeant & Associés dure 7 heures pour 1 à 5 personnes, avec un entretien de 45 minutes en amont et un suivi à J+30. Le Coaching IA Solo dure 4h30 en visio, avec suivi à J+15.'},
  {q:'Les exercices utilisent-ils nos données confidentielles ?',a:'Nous préparons des cas avec des données fictives, anonymisées ou explicitement autorisées. Les droits d’accès, la confidentialité et la vérification des réponses font partie de la pratique.'},
  {q:'La formation comprend-elle un agent IA déployé dans nos outils ?',a:'Les formations métier, Dirigeant & Associés et le coaching Solo produisent des exercices, des assistants ou des prototypes pédagogiques. Une intégration en production se cadre et se chiffre séparément. Une formation peut commencer sans audit préalable.'},
  {q:'Un financement OPCO est-il possible ?',a:'Une prise en charge peut être étudiée via notre organisme partenaire, selon votre situation et les conditions du financeur. Elle n’est pas automatique ; la demande se prépare avant la formation.'},

@@ -1,7 +1,13 @@
 /* « À quoi cela ressemble ? » : les trois temps à gauche, ce qui se passe à l’écran à droite. Même cadre et mêmes objets
    que le parcours de l’accueil (JourneySteps.module.css). */
 .demo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border: 1px solid #d5e2f4; border-radius: 13px 42px 13px 13px; background: #fff; box-shadow: 0 24px 60px -38px #14376466; }
-.moments { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 34px 34px 34px 55px; list-style: none; }
+.side { display: flex; flex-direction: column; }
+.caption { padding: 34px 34px 0 55px; }
+.caption span { display: block; color: #2459bd; font-size: 12px; font-weight: 650; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+.caption h3 { margin-top: 3px; }
+.caption + .moments { padding-top: 21px; }
+.caption + .moments li { font-size: 17px; }
+.moments { flex: 1; display: grid; grid-auto-rows: 1fr; margin: 0; padding: 34px 34px 34px 55px; list-style: none; }
 .moments li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 21px; align-items: center; min-height: 55px; color: #101318; font-size: 21px; font-weight: 600; letter-spacing: -.025em; line-height: 1.35; }
 .moments li:not(:last-child)::before { content: ''; position: absolute; top: calc(50% + 17px); bottom: calc(-50% + 17px); left: 16px; width: 2px; background: #cbdaf0; }
 .moments li > span:last-child { text-wrap: balance; }
@@ -68,16 +74,20 @@
 
 @media (max-width: 1100px) {
   .moments { padding: 34px 21px 34px 34px; }
+  .caption { padding: 34px 21px 0 34px; }
   .moments li { gap: 13px; font-size: 19px; }
   .scene { padding: 21px; }
 }
 @media (max-width: 800px) {
   .demo { grid-template-columns: minmax(0, 1fr); }
   .moments { padding: 21px 34px; }
+  .caption { padding: 21px 34px 0; }
   .scene { padding: 34px; }
 }
 @media (max-width: 600px) {
   .moments { padding: 21px; }
+  .caption { padding: 21px 21px 0; }
+  .caption + .moments { padding-top: 13px; }
   .moments li { min-height: 44px; padding-block: 5px; font-size: 17px; }
   .scene { padding: 21px 13px; }
   .stack { gap: 13px; }

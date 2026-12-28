@@ -90,6 +90,15 @@
 .inline li a { display: inline-block; padding-block: 3px; color: #33445c; font-weight: 500; }
 .inline a:hover { color: #2459bd; text-decoration: underline; text-underline-offset: 4px; }
 
+/* « Ce qui vous est remis » : une feuille, pas une carte de plus. */
+.sheet { padding: 34px; border: 1px solid #d5e2f4; border-radius: 13px 42px 13px 13px; background: #fff; box-shadow: 0 24px 60px -38px #14376466; }
+.sheet .sheetHead { display: flex; align-items: center; gap: 13px; color: #101318; font-size: 19px; font-weight: 600; letter-spacing: -.025em; line-height: 1.35; }
+.sheet .sheetHead > :first-child { flex: none; }
+.sheet ul { margin: 21px 0 0; padding: 0; list-style: none; }
+.sheet li { display: flex; align-items: flex-start; gap: 13px; padding-block: 13px; border-top: 1px solid #e1e7ef; color: #283b57; font-size: 16px; line-height: 1.6; }
+.sheet li:last-child { padding-bottom: 0; }
+.sheet li svg { margin-top: 3px; color: #2563eb; }
+
 /* Cas client : la carte de l’accueil, seule. */
 .caseNote { margin-top: 13px; font-size: 14px; }
 
@@ -122,6 +131,7 @@
   .message { left: 21px; bottom: 21px; font-size: 19px; }
   .rows > li { gap: 0 13px; }
   .link { gap: 13px; }
+  .sheet { padding: 21px; }
 }
 @media (max-width: 359px) {
   .container { width: calc(100% - 26px); }

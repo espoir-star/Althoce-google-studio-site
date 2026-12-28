@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import FormationDetailClient from '@/components/formation/FormationDetailClient';
+import TrainingPage from '@/components/formation/TrainingPage';
 import Footer from '@/components/Footer';
+import { trainingViews } from '@/lib/training-pages';
 import { buildFormationJsonLd } from '@/lib/formations';
 import { coachingSolo } from '@/lib/coaching-solo';
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default function CoachingIndependantPage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFormationJsonLd(coachingSolo)).replace(/</g, '\\u003c') }} />
-    <FormationDetailClient formation={coachingSolo} />
+    <TrainingPage view={trainingViews['coaching-independant']} />
     <Footer showCta={false} />
   </>;
 }

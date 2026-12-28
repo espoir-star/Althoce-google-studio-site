@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { cloneElement, isValidElement, type ReactNode } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, type LucideIcon } from 'lucide-react';
 import { PreAuditLink } from '@/components/PreAuditLink';
+import { nb } from '@/lib/typo';
 import s from './Story.module.css';
 
 /**
@@ -19,7 +20,7 @@ export function Question({ children }: { children: ReactNode }) {
  * noire.
  */
 /** « faut-il » ne se coupe pas au trait d’union. */
-const keep = (text: string) => text.split(/(\S+-\S+)/).map((part, i) => i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{part}</span> : part);
+export const keep = (text: string) => nb(text).split(/(\S+-\S+)/).map((part, i) => i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{part}</span> : part);
 export function TwoTone({ text }: { text: string }) {
   const [, first, last] = text.match(/^([^|]+)\|(.+)$/) ?? text.match(/^(.+[.?!])\s+([^.?!]+[.?!])$/) ?? [];
   return last ? <>{keep(first)}{' '}<span className={s.accent}>{keep(last)}</span></> : <>{keep(text)}</>;
@@ -29,10 +30,13 @@ export function Section({ id, titleId, className = '', children }: { id?: string
   return <section id={id} className={`${s.section} ${className}`} aria-labelledby={titleId}><div className={s.container}>{children}</div></section>;
 }
 
+/** Un paragraphe de texte simple reçoit les espaces insécables du français. */
+const tidy = (node: ReactNode) => isValidElement<{ children?: ReactNode }>(node) && typeof node.props.children === 'string' ? cloneElement(node, {}, nb(node.props.children)) : node;
+
 export function SectionHeading({ id, question, title, children }: { id: string; question: string; title: string; children?: ReactNode }) {
   return <div className={s.heading}>
-    <div><Question>{question}</Question><h2 id={id}><TwoTone text={title} /></h2></div>
-    {children && <div>{children}</div>}
+    <div><Question>{nb(question)}</Question><h2 id={id}><TwoTone text={title} /></h2></div>
+    {children && <div>{tidy(children)}</div>}
   </div>;
 }
 
@@ -56,7 +60,7 @@ export function StoryHero({ id, crumbs, title, lead, photo, cta, secondary, chil
       <div>
         <Crumbs items={crumbs} />
         <h1 id={id}>{title}</h1>
-        <p className={s.lead}>{lead}</p>
+        <p className={s.lead}>{nb(lead)}</p>
         <div className={s.actions}><PreAuditLink placement="hero" className={s.primary}>{cta}<ArrowUpRight size={18} aria-hidden="true" /></PreAuditLink>{secondary}</div>
         <p className={s.note}><Check size={16} aria-hidden="true" />Pré-audit offert · 30 min · Sans engagement</p>
       </div>
@@ -73,7 +77,7 @@ export type StoryLink = { title: string; text: string; href: string };
 /** Liste de liens à filets fins. */
 export function LinkRows({ items, single = false }: { items: StoryLink[]; single?: boolean }) {
   return <ul className={`${s.links} ${single ? s.linksOne : ''}`}>{items.map(item => <li key={item.href}>
-    <a className={s.link} href={item.href}><div><h3>{item.title}</h3><p>{item.text}</p></div><span className={s.arrow}><ArrowUpRight size={17} aria-hidden="true" /></span></a>
+    <a className={s.link} href={item.href}><div><h3>{item.title}</h3><p>{nb(item.text)}</p></div><span className={s.arrow}><ArrowUpRight size={17} aria-hidden="true" /></span></a>
   </li>)}</ul>;
 }
 
@@ -81,3 +85,13 @@ export function LinkRows({ items, single = false }: { items: StoryLink[]; single
 export function InlineLinks({ label, name, items }: { label: ReactNode; name: string; items: { title: string; href: string }[] }) {
   return <nav className={s.inline} aria-label={name}>{label}<ul>{items.map(item => <li key={item.href}><a href={item.href}>{item.title}</a></li>)}</ul></nav>;
 }
+
+/** « Ce qui vous est remis » : une feuille à cocher. */
+export function Sheet({ icon: Icon, title, items, children }: { icon: LucideIcon; title: string; items: { key: string; node: ReactNode }[]; children?: ReactNode }) {
+  return <div className={s.sheet}>
+    <p className={s.sheetHead}><span className={s.rowIcon}><Icon size={20} strokeWidth={1.75} aria-hidden="true" /></span>{title}</p>
+    <ul>{items.map(item => <li key={item.key}><Check size={18} strokeWidth={2.25} aria-hidden="true" /><span>{item.node}</span></li>)}</ul>
+    {children}
+  </div>;
+}
+export const textItems = (items: readonly string[]) => items.map(item => ({ key: item, node: nb(item) }));

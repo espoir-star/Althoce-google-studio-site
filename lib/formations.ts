@@ -1,6 +1,9 @@
 import { formationDetailFaq } from './formation-faq';
-import type { FormationInfoItem } from '@/components/formation/FormationInfoGrid';
-import type { TimelineModule } from '@/components/formation/FormationTimeline';
+
+/** Une information clé (durée, public, groupe, format). */
+export interface FormationInfoItem { label: string; value: string }
+/** Un module du programme de la journée. */
+export interface TimelineModule { horaire: string; titre: string; contenu: string[]; atelier?: { label: string; description: string } }
 
 /** Texte avec un lien interne enchâssé, rendu proprement côté page. */
 export interface RichLinkText {
@@ -90,8 +93,8 @@ export const fondamentaux: FormationDetail = {
       "value": "Professionnels et équipes · usage courant d’un ordinateur"
     },
     {
-      "label": "Groupe",
-      "value": "1 à 10 inclus · 12 participants maximum"
+      "label": "Petits groupes",
+      "value": "12 participants maximum par groupe, pour accompagner chacun"
     },
     {
       "label": "Format",
@@ -211,8 +214,8 @@ export const avancee: FormationDetail = {
       "value": "Audit de vos usages · entretien de 1 à 2 h, inclus"
     },
     {
-      "label": "Groupe",
-      "value": "1 à 10 inclus · 12 participants maximum"
+      "label": "Petits groupes",
+      "value": "12 participants maximum par groupe, pour accompagner chacun"
     },
     {
       "label": "Format",
