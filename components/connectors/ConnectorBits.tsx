@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
-import { ArrowUpRight, Bot, Check, Fingerprint, History, KeyRound, LockKeyhole, Plug, ShieldCheck } from 'lucide-react';
+import { AppWindow, ArrowUpRight, Bot, Check, Fingerprint, History, KeyRound, LockKeyhole, Plug, ShieldCheck } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { softwareConnectors } from '@/lib/connectors-software';
-import b from '../brand/Brand.module.css';
+import { nb } from '@/lib/typo';
+import { Question, Section, SectionHeading, TwoTone } from '../story/Story';
+import st from '../story/Story.module.css';
 import s from './Connectors.module.css';
 
 /** Toutes les pages connecteurs, pour les propositions qui défilent en bas de page. */
@@ -22,16 +24,16 @@ function PageCard({ page, hidden }: { page: typeof connectorPages[number]; hidde
 }
 
 /** Propositions de pages connecteurs, qui défilent. */
-export function ConnectorPagesMarquee({ current, soft = false }: { current?: string; soft?: boolean }) {
+export function ConnectorPagesMarquee({ current, className }: { current?: string; className?: string }) {
   const pages = connectorPages.filter(p => p.slug !== current);
-  return <section className={`${b.section} ${soft ? b.soft : ''}`} aria-labelledby="pages-connecteurs-title"><div className={b.container}>
-    <div className={s.sectionHeading}><h2 id="pages-connecteurs-title">Découvrez<br /><span>{current ? 'nos autres connecteurs.' : 'nos pages connecteurs.'}</span></h2><p>Une page par logiciel, pour voir ce que votre IA peut y faire.</p></div>
+  return <Section titleId="pages-connecteurs-title" className={className}>
+    <SectionHeading id="pages-connecteurs-title" question={current ? 'Et vos autres logiciels ?' : 'Et pour votre logiciel ?'} title={`Découvrez|${current ? 'nos autres connecteurs.' : 'nos pages connecteurs.'}`}><p>Une page par logiciel, pour voir ce que votre IA peut y faire.</p></SectionHeading>
     <div className={`${s.marquee} ${s.pagesMarquee}`} role="region" aria-label="Pages connecteurs" style={{ ['--marquee-duration' as string]: '70s' }}>
       <ul className={s.marqueeTrack}>{pages.map(p => <PageCard key={p.slug} page={p} />)}</ul>
       <ul className={s.marqueeTrack} aria-hidden="true">{pages.map(p => <PageCard key={p.slug} page={p} hidden />)}</ul>
     </div>
-    {current && <a className={s.allLink} href="/connecteur-mcp/">Voir tous les connecteurs<ArrowUpRight size={16} aria-hidden="true" /></a>}
-  </div></section>;
+    {current && <a className={st.textLink} href="/connecteur-mcp/">Voir tous les connecteurs<ArrowUpRight size={18} aria-hidden="true" /></a>}
+  </Section>;
 }
 
 /** Où s'utilise un connecteur : vos logiciels, le connecteur Althoce, puis votre IA ; La Centrale en bandeau compact. */
@@ -93,7 +95,7 @@ export function softwareFlowItems(list: { name: string; logo?: string; kind: str
   ];
 }
 
-export function SurfacesSection({ id = 'utiliser', soft = false, current }: { id?: string; soft?: boolean; current?: { name: string; logo?: string } }) {
+export function SurfacesSection({ id = 'utiliser', className, current }: { id?: string; className?: string; current?: { name: string; logo?: string } }) {
   const software = current
     ? [{ ...current, kind: 'Votre logiciel', current: true }, ...flowSoftware.filter(x => !current.name.startsWith(x.name)).slice(0, flowSoftware.length - 1).map(x => ({ ...x, current: false }))]
     : flowSoftware.map(x => ({ ...x, current: false }));
@@ -102,15 +104,15 @@ export function SurfacesSection({ id = 'utiliser', soft = false, current }: { id
     ...flowAi.map(x => ({ key: x.name, content: <><img src={x.logo} alt="" width={24} height={24} /><span>{x.name}</span></> })),
     { key: 'autres', content: <><span className={s.flowBot}><Bot size={16} aria-hidden="true" /></span><span>Autres IA agentiques</span></> },
   ];
-  return <section className={`${b.section} ${soft ? b.soft : ''}`} aria-labelledby={`${id}-title`}><div className={b.container}>
-    <div className={s.sectionHeading}><h2 id={`${id}-title`}>Utilisez-le<br /><span>là où vous travaillez.</span></h2><p>Un même connecteur relie tous vos logiciels à l’IA de vos équipes : Claude, ChatGPT, Copilot ou toute autre IA agentique.</p></div>
+  return <Section titleId={`${id}-title`} className={className}>
+    <SectionHeading id={`${id}-title`} question="Où l’utiliser ?" title="Utilisez-le|là où vous travaillez."><p>Un même connecteur relie tous vos logiciels à l’IA de vos équipes : Claude, ChatGPT, Copilot ou toute autre IA agentique.</p></SectionHeading>
     <FlowDiagram inLabel="Vos logiciels" outLabel="Votre IA" inItems={softwareFlowItems(software, s.flowCurrent)} outItems={aiItems} node={<Plug size={24} />} nodeLabel="Connecteur Althoce" />
     <div className={s.centraleBand}>
       <p className={s.centraleSign}>La Centrale <span>by Althoce</span></p>
-      <p className={s.centraleText}>Vous préférez tout réunir ? Le connecteur fonctionne aussi dans La Centrale, la plateforme IA d’Althoce : vos agents, vos accès et vos règles au même endroit.</p>
+      <p className={s.centraleText}>{nb('Vous préférez tout réunir ? Le connecteur fonctionne aussi dans La Centrale, la plateforme IA d’Althoce : vos agents, vos accès et vos règles au même endroit.')}</p>
       <a className={s.centraleLink} href="/ia-souveraine/">Découvrir La Centrale<ArrowUpRight size={16} aria-hidden="true" /></a>
     </div>
-  </div></section>;
+  </Section>;
 }
 
 /** Sécurité du connecteur, sans jargon : installé dans un environnement sécurisé, accès limités, actions tracées. */
@@ -121,21 +123,20 @@ const securityPoints = [
   { icon: Fingerprint, title: 'Rien ne part sans vous', text: 'Écritures, envois, dépôts : votre accord est requis. Les codes de double authentification restent entre vos mains.' },
 ];
 
-export function SecuritySection({ soft = false }: { soft?: boolean }) {
-  return <section className={`${b.section} ${soft ? b.soft : ''}`} aria-labelledby="securite-title"><div className={`${b.container} ${s.securityGrid}`}>
+const perimeter = [{ icon: AppWindow, label: 'Vos logiciels' }, { icon: Plug, label: 'Le connecteur Althoce' }, { icon: KeyRound, label: 'Vos règles d’accès' }];
+
+export function SecuritySection({ className }: { className?: string }) {
+  return <Section titleId="securite-title" className={className}><div className={s.securityGrid}>
     <div className={s.securityVisual} aria-hidden="true">
       <div className={s.securityHead}><span><ShieldCheck size={18} /></span>Votre environnement</div>
-      <ul>
-        <li><Check size={16} />Vos logiciels</li>
-        <li><Check size={16} />Le connecteur Althoce</li>
-        <li><Check size={16} />Vos règles d’accès</li>
-      </ul>
+      <ul>{perimeter.map(({ icon: Icon, label }) => <li key={label}><span><Icon size={17} strokeWidth={1.75} /></span>{label}<Check size={17} strokeWidth={2.25} /></li>)}</ul>
       <div className={s.securityBadges}><span>Sécurisé</span><span>Réservé à votre entreprise</span></div>
     </div>
     <div>
-      <h2 id="securite-title">Vos données<br /><span>restent chez vous.</span></h2>
-      <p className={b.lead}>La sécurité passe avant tout. Le connecteur travaille dans un environnement sécurisé, avec vos règles.</p>
-      <ul className={s.securityList}>{securityPoints.map(({ icon: Icon, title, text }) => <li key={title}><span className={s.capIcon}><Icon size={20} aria-hidden="true" /></span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul>
+      <Question>{nb('Et vos données ?')}</Question>
+      <h2 id="securite-title"><TwoTone text="Vos données|restent chez vous." /></h2>
+      <p className={st.lead}>La sécurité passe avant tout. Le connecteur travaille dans un environnement sécurisé, avec vos règles.</p>
+      <ul className={`${st.rows} ${s.securityList}`}>{securityPoints.map(({ icon: Icon, title, text }) => <li key={title}><span className={st.rowIcon}><Icon size={20} strokeWidth={1.75} aria-hidden="true" /></span><div><h3>{title}</h3><p>{nb(text)}</p></div></li>)}</ul>
     </div>
-  </div></section>;
+  </div></Section>;
 }
