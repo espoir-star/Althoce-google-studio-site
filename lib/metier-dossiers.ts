@@ -316,7 +316,7 @@ export const metierDossiers: Record<string, MetierDossier> = {
       },
       {
         q: "Les brouillons de l’agent sont-ils des consultations confidentielles ?",
-        a: "Non, pas par eux-mêmes. Le cadre applicable au 1er janvier 2027 vise les consultations d’un juriste d’entreprise qui remplit les conditions prévues, puis leur classement dans un espace séparé. Il ne joue pas en matière pénale ou fiscale. Vos juristes décident de ce qui en relève.",
+        a: "Non, pas par eux-mêmes. Le cadre applicable depuis le 1er janvier 2027 vise les consultations d’un juriste d’entreprise qui remplit les conditions prévues, puis leur classement dans un espace séparé. Il ne joue pas en matière pénale ou fiscale. Vos juristes décident de ce qui en relève.",
       },
       {
         q: "Comment gérer les contrats confidentiels ?",

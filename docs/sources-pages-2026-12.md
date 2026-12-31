@@ -20,8 +20,7 @@ des sources qui ont servi à choisir les activités de chaque ville. Relu le
 
 | Quand | Pages | Pourquoi |
 |---|---|---|
-| Janvier 2027 | Droit, Juridique | Consultations des juristes d’entreprise : passer au présent après le 1er janvier |
-| Janvier 2027 | Agences marketing, Commerce, Opérations, Industrie | Ultra fast-fashion, déforestation importée, règlement machines : dates franchies |
+| 20 janvier 2027 | Industrie | Règlement machines : date franchie, « Dès le » reste juste |
 | Printemps 2027 | Ressources humaines | Transparence des salaires : suivre le vote du projet de loi |
 | Printemps 2027 | Retail et luxe | Loi textile : textes d’application attendus |
 | Septembre 2027 | Toutes celles qui citent la facture électronique | Émission obligatoire pour les PME et les microentreprises |
@@ -45,8 +44,8 @@ des sources qui ont servi à choisir les activités de chaque ville. Relu le
 | [dossier législatif du Sénat](https://www.senat.fr/dossier-legislatif/pjl25-944.html) | Ressources humaines : La transparence des salaires se prépare (en discussion) |
 | [Service Public Entreprendre](https://entreprendre.service-public.gouv.fr/actualites/A15683) | Finance : Chaque entreprise doit pouvoir les recevoir (depuis le 1er septembre 2026)<br>Finance : Les PME devront aussi les émettre (1er septembre 2027)<br>Opérations : Les PME émettront des factures électroniques (1er septembre 2027)<br>Opérations : Des mentions partent de la commande (même calendrier) |
 | [Institut national de la consommation](https://www.inc-conso.fr/content/virements-bancaires-du-nouveau-le-9-octobre) | Finance : Le nom et l’IBAN sont comparés (depuis le 9 octobre 2025) |
-| [Commission européenne](https://trade.ec.europa.eu/access-to-markets/fr/news/retard-jusquen-decembre-2026-et-autres-evolutions-dans-la-mise-en-oeuvre-du-reglement-eudr) | Opérations : Bois, café, cacao : une origine à documenter (30 décembre 2026) |
-| [Journal officiel](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055098521) | Juridique : Des consultations internes confidentielles (1er janvier 2027) |
+| [Commission européenne](https://trade.ec.europa.eu/access-to-markets/fr/news/retard-jusquen-decembre-2026-et-autres-evolutions-dans-la-mise-en-oeuvre-du-reglement-eudr) | Opérations : Bois, café, cacao : une origine à documenter (depuis le 30 décembre 2026) |
+| [Journal officiel](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055098521) | Juridique : Des consultations internes confidentielles (depuis le 1er janvier 2027) |
 | [Journal officiel](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055332485) | Juridique : La loi Résilience est promulguée (23 décembre 2026) |
 | [Commission européenne](https://digital-strategy.ec.europa.eu/en/policies/data-act) | Juridique : Changer de fournisseur cloud est encadré (depuis le 12 septembre 2025) |
 | [Légifrance, Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054335512) | Achats : Les sous-traitants acceptés se vérifient aussi (depuis le 26 décembre 2026) |
@@ -59,7 +58,7 @@ des sources qui ont servi à choisir les activités de chaque ville. Relu le
 |---|---|
 | [Conseil national des barreaux](https://cnb.avocat.fr/actualite/le-cnb-adopte-un-guide-sur-la-deontologie-et-l-intelligence-artificielle) | Droit : Les avocats ont leur guide (mars 2026) |
 | [Petites Affiches](https://www.petitesaffiches.fr/actualites,069/droit,044/le-notariat-mise-sur-une-ia,44669.html) | Droit : Le notariat ouvre son assistant (été 2026) |
-| [Journal officiel](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055098521) | Droit : Vos clients gagnent en confidentialité (1er janvier 2027) |
+| [Journal officiel](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055098521) | Droit : Vos clients gagnent en confidentialité (depuis le 1er janvier 2027) |
 | [HAS et CNIL](https://www.cnil.fr/sites/default/files/2026-11/guide_ia_en_contexte_de_soin.pdf) | Santé : Un guide pour le bon usage de l’IA (novembre 2026) |
 | [Ordre des médecins](https://www.conseil-national.medecin.fr/code-deontologie/devoirs-generaux-medecins-art-2-31/article-13-1-numerique-ia-innovations) | Santé : L’IA entre dans le code de déontologie (juillet 2026) |
 | [Haute Autorité de santé](https://www.has-sante.fr/jcms/p_3579049/fr/certification-des-etablissements-de-sante-un-6e-cycle-s-ouvre-en-2025) | Santé : La certification change de cycle (depuis septembre 2025) |
@@ -69,13 +68,13 @@ des sources qui ont servi à choisir les activités de chaque ville. Relu le
 | [Service Public](https://www.service-public.gouv.fr/particuliers/vosdroits/F37504) | Immobilier : Le DPE collectif s’étend aux petites copropriétés (depuis le 1er janvier 2026) |
 | [CNIL](https://cnil.fr/fr/location-dun-bien-immobilier-quels-justificatifs) | Immobilier : Le dossier du locataire a ses limites (octobre 2025) |
 | [Service Public Entreprendre](https://entreprendre.service-public.gouv.fr/actualites/A15683) | Immobilier : Les factures arrivent en électronique (depuis le 1er septembre 2026)<br>Commerce : La facture électronique est là (depuis le 1er septembre 2026)<br>Finance : La facture électronique est là (depuis le 1er septembre 2026)<br>Hôtellerie : Les factures arrivent en électronique (depuis le 1er septembre 2026) |
-| [Commission européenne](https://trade.ec.europa.eu/access-to-markets/fr/news/retard-jusquen-decembre-2026-et-autres-evolutions-dans-la-mise-en-oeuvre-du-reglement-eudr) | Commerce : Bois, café, cacao : l’origine se trace (dès le 30 décembre 2026) |
+| [Commission européenne](https://trade.ec.europa.eu/access-to-markets/fr/news/retard-jusquen-decembre-2026-et-autres-evolutions-dans-la-mise-en-oeuvre-du-reglement-eudr) | Commerce : Bois, café, cacao : l’origine se trace (depuis le 30 décembre 2026) |
 | [Commission européenne](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en) | Commerce : Acier, aluminium : le carbone se déclare (depuis le 1er janvier 2026)<br>Industrie : Acier, aluminium : le carbone se déclare (depuis le 1er janvier 2026) |
 | [INRS](https://www.inrs.fr/publications/juridique/focus-juridiques/nouveau-reglement-machines.html) | Industrie : La notice peut devenir numérique (dès le 20 janvier 2027) |
 | [Commission européenne](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act) | Industrie : Une faille exploitée se signale (depuis le 11 septembre 2026) |
 | [Commission européenne](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) | Agences marketing : Un hypertrucage doit être signalé (depuis le 2 août 2026)<br>Hôtellerie : Un assistant IA doit se présenter (depuis le 2 août 2026) |
 | [ARPP](https://www.arpp.org/actualite/arpp-fiche-pratique-etiquetage-contenus-publicitaires-intelligence-artificielle/) | Agences marketing : L’ARPP aide à choisir la mention (août 2026) |
-| [ministère de la Transition écologique](https://www.ecologie.gouv.fr/politiques-publiques/reduire-limpact-environnemental-lindustrie-textile-loi-du-8-juillet-2026) | Agences marketing : L’ultra fast-fashion perd la publicité (dès le 1er janvier 2027)<br>Retail et luxe : Le textile devra montrer ses origines (juillet 2026) |
+| [ministère de la Transition écologique](https://www.ecologie.gouv.fr/politiques-publiques/reduire-limpact-environnemental-lindustrie-textile-loi-du-8-juillet-2026) | Agences marketing : L’ultra fast-fashion perd la publicité (depuis le 1er janvier 2027)<br>Retail et luxe : Le textile devra montrer ses origines (juillet 2026) |
 | [étude France générosités, Carenews](https://www.carenews.com/carenews-info/news/ia-dans-les-associations-et-fondations-un-usage-massif-mais-encore-peu-encadre) | Associations : L’IA s’utilise souvent sans cadre (juin 2026) |
 | [associations.gouv.fr](https://associations.gouv.fr/saisir-les-comptes-rendus-financiers) | Associations : Une subvention se justifie (chaque année) |
 | [associations.gouv.fr](https://associations.gouv.fr/organismes-beneficiaires-de-dons-obligations-declaratives) | Associations : Les reçus fiscaux se déclarent (chaque année) |

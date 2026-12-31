@@ -195,7 +195,7 @@ export const metierPages: Record<string, MetierPageSetup> = {
       facts: [
         { when: '1er septembre 2027', title: 'Les PME émettront des factures électroniques', text: 'Les grandes entreprises et les ETI le font depuis septembre 2026, par une plateforme agréée.', source: { label: 'Service Public Entreprendre', href: 'https://entreprendre.service-public.gouv.fr/actualites/A15683' } },
         { when: 'Même calendrier', title: 'Des mentions partent de la commande', text: 'SIREN du client, adresse de livraison si elle diffère, biens ou services : ces données se préparent dès maintenant.', source: { label: 'Service Public Entreprendre', href: 'https://entreprendre.service-public.gouv.fr/actualites/A15683' } },
-        { when: '30 décembre 2026', title: 'Bois, café, cacao : une origine à documenter', text: 'Le règlement européen contre la déforestation s’applique aux grandes et moyennes entreprises concernées.', source: { label: 'Commission européenne', href: 'https://trade.ec.europa.eu/access-to-markets/fr/news/retard-jusquen-decembre-2026-et-autres-evolutions-dans-la-mise-en-oeuvre-du-reglement-eudr' } },
+        { when: 'Depuis le 30 décembre 2026', title: 'Bois, café, cacao : une origine à documenter', text: 'Le règlement européen contre la déforestation s’applique aux grandes et moyennes entreprises concernées.', source: { label: 'Commission européenne', href: 'https://trade.ec.europa.eu/access-to-markets/fr/news/retard-jusquen-decembre-2026-et-autres-evolutions-dans-la-mise-en-oeuvre-du-reglement-eudr' } },
       ],
     },
     cycle: { title: 'De la commande à la facture,|vous tranchez les exceptions.', text: 'Quatre moments de l’administration des ventes, et ce qu’un agent peut y préparer.' },
@@ -218,7 +218,7 @@ export const metierPages: Record<string, MetierPageSetup> = {
       title: 'Les textes changent.|Vos contrats doivent suivre.',
       text: 'Données, cybersécurité, confidentialité : chaque nouveau texte renvoie à des contrats déjà signés. Encore faut-il savoir lesquels.',
       facts: [
-        { when: '1er janvier 2027', title: 'Des consultations internes confidentielles', text: 'Sous conditions, celles des juristes d’entreprise seront protégées, sauf en matière pénale ou fiscale.', source: { label: 'Journal officiel', href: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055098521' } },
+        { when: 'Depuis le 1er janvier 2027', title: 'Des consultations internes confidentielles', text: 'Sous conditions, celles des juristes d’entreprise sont protégées, sauf en matière pénale ou fiscale.', source: { label: 'Journal officiel', href: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055098521' } },
         { when: '23 décembre 2026', title: 'La loi Résilience est promulguée', text: 'Elle porte sur les infrastructures critiques et la cybersécurité. Ses effets sur vos contrats sont à étudier.', source: { label: 'Journal officiel', href: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055332485' } },
         { when: 'Depuis le 12 septembre 2025', title: 'Changer de fournisseur cloud est encadré', text: 'Le règlement européen sur les données, ou Data Act, prévoit des règles pour faciliter ce changement.', source: { label: 'Commission européenne', href: 'https://digital-strategy.ec.europa.eu/en/policies/data-act' } },
       ],
